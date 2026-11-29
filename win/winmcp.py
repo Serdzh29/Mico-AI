@@ -11,16 +11,18 @@
   danger — только после «да»; для PowerShell скрипт проверяется заранее (запрещённое не выполняем).
 
 Серверы запускаются отдельными процессами и получают от Mico только вызовы. Телеметрия Windows-MCP выключена.
+Node.js (для npx) и uv (для uvx) Mico скачивает сама в свою папку — см. win/runtime.py.
 Работают только при включённом агенте и принятом соглашении (win/agentaccess.py); каждый сервер включается отдельно.
 Чистая логика проверяется на любой машине; запуск и работа на Windows — проверка владельца."""
 import re, shlex, sys, threading, time
 
-from win import agentaccess, mcpclient
+from win import agentaccess, mcpclient, runtime
 
 OPEN, CHANGE, DANGER = "open", "change", "danger"        # те же значения, что в osagent
 RESULT_MAX = 6000               # результат, который видит модель (дерево элементов и страницы — длинные)
 VALUE_MAX = 4000                # самое длинное значение аргумента
 ABOUT_MAX = 160                 # описание инструмента в подсказке модели, в символах
+CONFIRM_TEXT_MAX = 300          # сколько вводимого текста показываем в вопросе «да/нет»
 NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,40}")
 
 SERVERS = {
@@ -31,8 +33,10 @@ SERVERS = {
 }
 
 WIN_RISK = {
-    "Snapshot": OPEN, "Screenshot": OPEN, "Scrape": OPEN, "DisplayInventory": OPEN,
+    "Snapshot": OPEN, "Screenshot": OPEN, "DisplayInventory": OPEN,
     "ControlStatus": OPEN, "Wait": OPEN, "WaitFor": OPEN,
+    # Scrape сам ходит в интернет по адресу от модели: через адрес можно унести данные — только после «да»
+    "Scrape": CHANGE,
     "Click": CHANGE, "Type": CHANGE, "Scroll": CHANGE, "Move": CHANGE, "Shortcut": CHANGE,
     "MultiSelect": CHANGE, "MultiEdit": CHANGE, "Notification": CHANGE, "Clipboard": CHANGE, "App": CHANGE,
     "PowerShell": DANGER, "FileSystem": DANGER, "Registry": DANGER, "Process": DANGER,
@@ -54,7 +58,7 @@ WEB_RISK = {
     "browser_network_request": DANGER,
 }
 
-# Аргументы, которые нельзя печатать в подтверждении и журнале (текст может быть паролем).
+# Аргументы, которые нельзя печатать в журнале (текст может быть паролем).
 HIDDEN_ARGS = {"text", "content", "value", "values", "fields", "command", "script", "password"}
 
 # Фразы, по которым просьба похожа на задачу для агента (как wants_action в osagent).
@@ -187,14 +191,20 @@ def validate_args(spec, args):
     return out
 
 
-def describe(tool, args):
-    """Фраза для подтверждения и журнала. Текст, пароли и скрипты не печатаем, кроме PowerShell:
-    его показываем целиком, потому что без «да» он не выполняется (в журнал не пишем — см. brain)."""
+def describe(tool, args, full=False):
+    """Фраза для подтверждения и журнала. PowerShell показываем целиком: без «да» он не выполняется
+    (в журнал не пишем — см. brain). full=True — вопрос «да/нет»: вводимый текст показываем (до 300 символов),
+    иначе человек подтверждает вслепую, а через Win+R и ввод можно выполнить любую команду. Пароль не показываем.
+    full=False — журнал и «Уже сделал»: текст скрыт."""
     if tool == "PowerShell":
         return "выполнить команду PowerShell в Windows:\n" + str((args or {}).get("command", ""))
     parts = []
     for k, v in (args or {}).items():
-        if k in HIDDEN_ARGS:
+        if k in HIDDEN_ARGS and full and k != "password":
+            text = str(v)
+            more = f" (и ещё {len(text) - CONFIRM_TEXT_MAX} симв.)" if len(text) > CONFIRM_TEXT_MAX else ""
+            parts.append(f"{k}: «{text[:CONFIRM_TEXT_MAX]}»{more}")
+        elif k in HIDDEN_ARGS:
             parts.append(f"{k}: скрыто, {len(str(v))} симв.")
         else:
             parts.append(f"{k}={' '.join(str(v).split())[:60]}")
@@ -204,9 +214,10 @@ def describe(tool, args):
 # --- запуск серверов и их состояние (по одному на сервер) ---
 
 # t0 — когда начался запуск, total — сколько строк вывода пришло всего (в log хранится только хвост):
-# по ним окно агента считает этапы и шкалу скачивания (win/agentsetup.py)
+# по ним окно агента считает этапы и шкалу скачивания (win/agentsetup.py).
+# own — клиент создан здесь (а не подставлен тестом): перед запуском готовим Node.js или uv (win/runtime.py)
 _state = {s: {"client": None, "tools": None, "error": "", "starting": False, "stage": "", "log": [], "t0": 0.0,
-              "total": 0, "run": 0} for s in SERVERS}
+              "total": 0, "run": 0, "own": False} for s in SERVERS}
 LOG_SHOWN = 8                    # сколько последних строк вывода показываем в окне агента
 _lock = threading.Lock()
 
@@ -227,9 +238,9 @@ def enabled(cfg, server="win"):
 
 
 def set_client(client, server="win"):
-    """Подставляет клиент (тесты или своя команда). Сбрасывает список инструментов."""
+    """Подставляет клиент (тесты или своя команда). Сбрасывает список инструментов. Такой клиент не готовим."""
     with _lock:
-        _state[server].update(client=client, tools=None, error="")
+        _state[server].update(client=client, tools=None, error="", own=False)
 
 
 def last_error(server="win"):
@@ -252,10 +263,13 @@ def warm_up(cfg, on_ready=None, on_error=None, server="win"):
             st["client"] = mcpclient.StdioClient(command(cfg, server), label=SERVERS[server]["title"],
                                                  on_stage=lambda t, s=server: _set_stage(s, t),
                                                  on_log=lambda l, s=server: _add_log(s, l))
+            st["own"] = True
         st.update(starting=True, error="", stage="запускаю", log=[], t0=time.time(), total=0)
         st["run"] += 1
         run_id = st["run"]
         client = st["client"]
+        own = bool(st.get("own"))
+        launch = command(cfg, server) if own else None   # каждый раз из настроек: команду могли поменять
 
     def _callback(fn, arg):
         """Ошибка в колбэке (например, окно настроек уже закрыто) не должна помечать сервер как сломанный."""
@@ -268,6 +282,14 @@ def warm_up(cfg, on_ready=None, on_error=None, server="win"):
     def run():
         tools, err = None, ""
         try:
+            if own:                     # свой процесс: найти или скачать Node.js и uv (первый раз — минута)
+                argv, paths = runtime.prepare(launch, on_stage=lambda t: _set_stage(server, t),
+                                              on_log=lambda l: _add_log(server, l))
+                with _lock:
+                    stopped = st["run"] != run_id
+                if stopped:
+                    return                              # пока качали, сервер выключили: процесс не запускаем
+                client.argv, client.env = argv, runtime.env(mcpclient.server_env(), paths)
             tools = [s for s in (spec_of(t, server) for t in client.start()) if s]
         except Exception as e:
             err = str(e) or e.__class__.__name__
