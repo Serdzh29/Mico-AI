@@ -1,0 +1,79 @@
+ЛИЦЕНЗИЯ / LICENSE
+
+=== Русский ===
+
+ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ НА ИСПОЛЬЗОВАНИЕ Mico AI
+Версия от 28.11.2026
+
+Правообладатель: Serdzh29 (далее — «Правообладатель»).
+Программа: Mico AI, включая исполняемые файлы, установщик, код, интерфейс, тексты, изображения, голоса, анимации, названия «Mico», «Mico AI», «Mico Code», «Mico Cloud», а также всю документацию (далее — «Программа»).
+
+1. Все права защищены
+Программа и все связанные с ней права принадлежат Правообладателю и охраняются законодательством об авторском праве и смежных правах и о товарных знаках. Никакие права, кроме прямо перечисленных в разделе 2, вам не передаются.
+
+2. Что разрешено
+Вам разрешено только пользоваться Программой: устанавливать её и запускать на своих устройствах и работать с ней в обычном порядке, как описано в официальных материалах Mico AI.
+
+3. Что запрещено
+Без отдельного письменного разрешения Правообладателя запрещается:
+а) изменять Программу в любой форме, в том числе исправлять, дополнять, переупаковывать, пересобирать и переводить её код или ресурсы;
+б) создавать на основе Программы производные программы, модификации, форки, плагины, моды и любые другие работы;
+в) декомпилировать, дизассемблировать, обратно инжинирить и иным способом пытаться получить исходный код, алгоритмы или внутреннее устройство Программы, кроме случаев, когда такое действие прямо разрешено законом и не может быть ограничено договором;
+г) копировать Программу или её части и распространять их, передавать третьим лицам, публиковать, выкладывать в открытый доступ, размещать на других сайтах, в магазинах приложений, на торрент-трекерах и в любых других источниках;
+д) выдавать Программу или её части за свою, а также выдавать за свою любые изменения, доработки и производные работы;
+е) менять название, логотип, иконки, тексты, авторские указания и лицензионные уведомления, удалять или скрывать их;
+ж) сдавать Программу в аренду, продавать, сублицензировать, передавать права на использование, предоставлять доступ к ней как к сервису или встраивать в свои продукты;
+з) обходить, отключать или изменять механизмы защиты, проверки лицензии, ограничения и учёт использования;
+и) использовать Программу или её результаты для обучения моделей машинного обучения, для создания конкурирующего продукта и для массового автоматического доступа (скрейпинга, ботов);
+к) использовать Программу в противоправных целях или для нарушения прав третьих лиц.
+
+4. Сторонние сервисы и модели
+Программа может обращаться к сторонним сервисам (например, Mico Cloud, погода, поиск, модели ИИ сторонних поставщиков). Их условия использования и политики конфиденциальности определяются самими этими сервисами. Правообладатель не отвечает за их работу.
+
+5. Отказ от гарантий
+Программа предоставляется «как есть» (AS IS), без каких-либо явных или подразумеваемых гарантий, в том числе гарантий пригодности для определённой цели, отсутствия ошибок и бесперебойной работы. Правообладатель не отвечает за любые прямые или косвенные убытки, связанные с использованием Программы, в пределах, допускаемых законом.
+
+6. Прекращение действия
+Лицензия действует до тех пор, пока вы соблюдаете её условия. При нарушении любого пункта право пользования Программой прекращается автоматически, и вы обязаны удалить все её копии.
+
+7. Прочее
+Изменение условий и новые версии Программы могут публиковаться на официальном сайте Mico AI. Продолжение использования Программы означает согласие с действующей версией соглашения. Если какое-либо положение признано недействительным, остальные положения остаются в силе.
+
+=== English ===
+
+MICO AI END USER LICENSE AGREEMENT
+Version of 28.11.2026
+
+Rights holder: Serdzh29 (the "Rights Holder").
+Software: Mico AI, including executable files, installer, code, interface, texts, images, voices, animations, the names "Mico", "Mico AI", "Mico Code", "Mico Cloud", and all documentation (the "Software").
+
+1. All rights reserved
+The Software and all related rights belong to the Rights Holder and are protected by copyright, related-rights and trademark laws. No rights other than those expressly listed in Section 2 are granted to you.
+
+2. What is permitted
+You may only use the Software: install it and run it on your own devices and work with it in the ordinary way described in the official Mico AI materials.
+
+3. What is prohibited
+Without the Rights Holder's separate written permission, you may NOT:
+a) modify the Software in any form, including fixing, extending, repackaging, rebuilding or translating its code or resources;
+b) create derivative software, modifications, forks, plugins, mods or any other works based on the Software;
+c) decompile, disassemble, reverse engineer or otherwise attempt to obtain the source code, algorithms or internal structure of the Software, except where this is expressly permitted by law and cannot be restricted by contract;
+d) copy the Software or any part of it and distribute, transfer, publish, upload, host on other websites, app stores, torrent trackers or any other sources;
+e) present the Software or any part of it as your own, or present any changes, improvements or derivative works as your own;
+f) change the name, logo, icons, texts, author credits and license notices, or remove or hide them;
+g) rent, sell, sublicense, transfer usage rights, offer the Software as a service, or embed it in your own products;
+h) bypass, disable or alter protection mechanisms, license checks, limits or usage tracking;
+i) use the Software or its outputs to train machine learning models, to build a competing product, or for mass automated access (scraping, bots);
+j) use the Software for unlawful purposes or to infringe the rights of third parties.
+
+4. Third-party services and models
+The Software may connect to third-party services (for example Mico Cloud, weather, search, and AI models of third-party providers). Their terms of use and privacy policies are set by those services. The Rights Holder is not responsible for their operation.
+
+5. Disclaimer
+The Software is provided "AS IS", without any express or implied warranties, including warranties of fitness for a particular purpose, absence of errors and uninterrupted operation. To the extent permitted by law, the Rights Holder is not liable for any direct or indirect damages arising from the use of the Software.
+
+6. Termination
+This license remains in effect as long as you comply with its terms. If you breach any provision, your right to use the Software terminates automatically, and you must delete all copies of it.
+
+7. General
+Changes to these terms and new versions of the Software may be published on the official Mico AI website. Continued use of the Software means you accept the current version of this agreement. If any provision is found invalid, the remaining provisions stay in force.
