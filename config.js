@@ -1,54 +1,56 @@
 /* Настройки сайта Mico AI. Меняется только этот файл: новая версия, ссылка на загрузку, список выпусков.
    Номер версии в "version" должен совпадать с version.json: именно его проверяет сама программа при каждом запуске. */
 window.MICOSITE = {
-  version: 1201,
+  version: 2512,
   /* Откуда скачивается программа. Сейчас: файл Mico.exe лежит рядом с сайтом.
      Если он хранится в другом месте (облако, хранилище R2, GitHub), впиши сюда полный адрес, например "https://…/Mico.exe". */
   download: "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe",
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
-    { version: 1201, date: "2026-12-01", current: true,
+    { version: 2512, date: "2026-12-10", current: true,
       ru: [
-        "Голоса Coqui XTTS снова в строю: Устранена ошибка генерации речи с новыми версиями transformers — все 8 локальных студийных нейроголосов звучат чисто и работают офлайн.",
-        "Облачные голоса Edge TTS и темп речи: Исправлено декодирование MP3-потока и настройка скорости — голоса Microsoft звучат без тишины и с выбранным темпом.",
-        "Живая потоковая озвучка: Сохранены пробелы между частями ответа, а блоки программного кода больше не зачитываются голосом.",
-        "Полоска загрузки в цвет Mico: Индикатор скачивания окрашивается в выбранный тобой цвет Mico и бесшовно движется по кругу, а повторный клик по кнопке выбора модели закрывает меню.",
+        "Умный агент Mico Flow: надёжный ввод русского и английского текста в любых приложениях Windows (Telegram, MAX, WhatsApp, браузеры), плавная прокрутка списков без ложных остановок и закреплённая панель «✓ Разрешить / ✕ Отклонить» прямо над полем ввода чата.",
+        "Тёплый графитовый дизайн настроек: карточки и боковая панель переведены в чистый тёплый графит без синего оттенка, переработаны все анимации переключателей, детализированы зимний колпак Mico и праздничное оформление.",
+        "Удобство настроек: смена языка интерфейса сразу аккуратно перезапускает Mico AI, кнопка «О программе» открывает карточку версии и изменений, а смена модели в настройках мгновенно обновляет индикатор модели внизу чата.",
+        "Производительность и лёгкий вес (~50 МБ): быстрый запуск и отклик интерфейса, плавный стриминг ответов, ноль лагов при открытии «Спросить Mico»."
+      ],
+      en: [
+        "Smarter Mico Flow agent: reliable Russian & English text typing across Windows apps (Telegram, MAX, WhatsApp, browsers), smooth list scrolling without false loop stops, and a pinned “✓ Allow / ✕ Decline” confirmation bar right above the chat input.",
+        "Warm graphite Settings palette: cards and sidebar redesigned in clean warm charcoal without blue tint, all switch animations refreshed, plus a more detailed winter Santa hat and festive effects.",
+        "Smoother Settings UX: changing interface language cleanly restarts Mico AI automatically, the About button opens the release card, and switching models in Settings immediately syncs the chat model pill.",
+        "Speed & lightweight ~50 MB build: faster startup and UI responsiveness, smooth response streaming, and lag-free “Ask Mico” explanations."
+      ]
+    },
+    { version: 1201, date: "2026-12-01", current: false,
+      ru: [
+        "Лёгкий и быстрый релиз: убраны тяжёлые локальные модули, сборка Mico.exe уменьшилась до ~50 МБ, а запуск и отклик стали заметно быстрее.",
         "Карточка PC Doctor прямо в чате: Скажи «проверь мой ПК» — процессор, память, диски и советы появятся наглядной карточкой прямо в переписке, ничего не меняя в системе.",
         "Команды и сценарии в «Действия на ПК» и обновлённая База знаний: Быстрые фразы и многошаговые сценарии объединены в современном редакторе, а окно Базы знаний получило чистый дизайн с открытием файлов прямо из результатов.",
-        "Подключения с защитой секретов: Почта IMAP/SMTP, календарь ICS, Telegram-бот и ленты RSS/Atom; ключи защищены Windows DPAPI, а отправка всегда ждёт твоего «да».",
         "Точный поиск, темы и безопасность: Слово «отмени» надёжно останавливает опасное действие или выключение ПК, поиск по чатам учитывает «е/ё», а смена темы сразу обновляет открытые окна."
       ],
       en: [
-        "Coqui XTTS voices restored: Fixed the speech generation error with newer transformers versions — all 8 local studio neural voices speak clearly and work offline.",
-        "Edge TTS cloud voices & speech rate: Fixed MP3 stream decoding and speed tuning — Microsoft voices now play cleanly at your chosen pace.",
-        "Smooth streaming speech: Spaces between streamed chunks are preserved, and code blocks are never read aloud.",
-        "Download bar in Mico’s color: The download progress bar uses your chosen Mico accent color with a seamless wrap-around animation, and clicking the model picker button again toggles it closed.",
+        "Lightweight & fast release: removed heavy local modules, slimming Mico.exe down to ~50 MB with noticeably faster startup and UI responsiveness.",
         "PC Doctor card right in chat: Say “check my PC” — CPU, memory, disk metrics and tips appear as a rich card right in the chat without changing anything in Windows.",
         "Commands & Scenarios in PC Actions + refreshed Knowledge Base: Quick phrases and multi-step scenarios are now unified in a clean editor, and Knowledge Base features a modern design with one-click file opening.",
-        "Connectors with protected secrets: IMAP/SMTP mail, ICS calendar, Telegram bot and RSS/Atom feeds; secrets are encrypted via Windows DPAPI, and sending always asks for your “yes”.",
         "Accurate search, themes & safety: Saying “cancel” reliably aborts pending confirmations or shutdown timers, chat search handles “е/ё”, and theme changes update open windows immediately."
       ]
     },
     { version: 1131, date: "2026-11-30",
       ru: [
         "Плавное окно «Что нового»: Мягкое появление Mico, прокручиваемые широкие карточки изменений и последовательная анимация.",
-        "Обновлённые Skills Studio и Knowledge Base: Удобная библиотека навыков со счётчиком шагов, карточки результатов поиска по документам и кнопки «В чат» прямо из настроек инструментов.",
-        "Голос и единая шкала загрузки: Явная сборка аудио-модулей Coqui XTTS и общая плавная шкала загрузки голоса и распознавания Whisper без скачков к началу."
+        "Обновлённые Skills Studio и Knowledge Base: Удобная библиотека навыков со счётчиком шагов, карточки результатов поиска по документам и кнопки «В чат» прямо из настроек инструментов."
       ],
       en: [
         "Smoother What’s New window: Gentle Mico entrance, wide scrollable release cards and staggered reveal animations.",
-        "Refined Skills Studio & Knowledge Base: Clean skill library with step counter, source-cited document search cards and “To chat” shortcuts in Tools settings.",
-        "Voice & unified loading bar: Explicit packaging of Coqui XTTS audio modules and one smooth progress scale across voice and Whisper loading without resets."
+        "Refined Skills Studio & Knowledge Base: Clean skill library with step counter, source-cited document search cards and “To chat” shortcuts in Tools settings."
       ]
     },
     { version: 1129, date: "2026-11-29",
       ru: [
-        "Mico Flow без лишних повторов: Запуск безопасных программ (Блокнот, Калькулятор, Paint, Проводник) без лишнего подтверждения и защита от повторных вызовов.",
-        "Честная проверка голосов Coqui: Проверка дикторов XTTS и запрет говорить старым голосом, пока загружается новый."
+        "Mico Flow без лишних повторов: Запуск безопасных программ (Блокнот, Калькулятор, Paint, Проводник) без лишнего подтверждения и защита от повторных вызовов."
       ],
       en: [
-        "Cleaner Mico Flow execution: Safe launch for Notepad, Calculator, Paint and Explorer without extra prompts, plus duplicate-step protection.",
-        "Strict Coqui speaker checks: Verified XTTS speaker list and ensured the previous voice never speaks while a newly selected engine loads."
+        "Cleaner Mico Flow execution: Safe launch for Notepad, Calculator, Paint and Explorer without extra prompts, plus duplicate-step protection."
       ]
     },
     { version: 1128, date: "2026-11-28",
