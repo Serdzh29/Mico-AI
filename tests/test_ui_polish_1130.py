@@ -112,10 +112,10 @@ class UIPolish1130Tests(unittest.TestCase):
     def test_release_version_and_changelog(self):
         version = read("setup/version.py")
         changelog = read("CHANGELOG.md")
-        self.assertIn('USER_VERSION = "2512"', version)
-        self.assertIn('APP_VERSION = "M26.12.10"', version)
-        self.assertIn('UPDATE_BUILD = 2512', version)
-        self.assertIn("Текущая версия: **2512**", changelog)
+        self.assertIn('USER_VERSION = "2612"', version)
+        self.assertIn('APP_VERSION = "M26.12.11"', version)
+        self.assertIn('UPDATE_BUILD = 2612', version)
+        self.assertIn("Текущая версия: **2612**", changelog)
         self.assertIn("Mico Flow: карточка прогресса ограничивает высоту", changelog)
 
 

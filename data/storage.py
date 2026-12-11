@@ -63,6 +63,8 @@ class Store:
         self.db.execute("CREATE INDEX IF NOT EXISTS i_screen ON screen(ts)")
         self.db.execute("CREATE TABLE IF NOT EXISTS fchunks(fkey TEXT, mtime INTEGER, n INTEGER, path BLOB, text BLOB)")
         self.db.execute("CREATE INDEX IF NOT EXISTS i_fkey ON fchunks(fkey)")  # индекс своих файлов
+        self.db.execute("CREATE TABLE IF NOT EXISTS workday_snapshots(ts INTEGER, payload BLOB)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS i_ws_ts ON workday_snapshots(ts)")  # Машина времени рабочего дня
         self.db.commit()
 
     def _enc(self, s: str) -> bytes:
@@ -341,6 +343,7 @@ class Store:
             self.db.execute("DELETE FROM conv_msgs WHERE ts>=?", (cut,))
             self.db.execute("DELETE FROM convs WHERE id NOT IN (SELECT conv FROM conv_msgs)")
             self.db.execute("DELETE FROM screen WHERE ts>=?", (cut,))
+            self.db.execute("DELETE FROM workday_snapshots WHERE ts>=?", (cut,))
             self.db.execute("DELETE FROM day_summary WHERE day>=?", (time.strftime("%Y-%m-%d", time.localtime(cut)),))
             self.db.commit()
 
@@ -356,6 +359,7 @@ class Store:
             self.db.execute("DELETE FROM day_summary WHERE day<?", (time.strftime("%Y-%m-%d", time.localtime(cut)),))
             self.db.execute("DELETE FROM conv_msgs WHERE ts<?", (cut,))
             self.db.execute("DELETE FROM convs WHERE id NOT IN (SELECT conv FROM conv_msgs)")
+            self.db.execute("DELETE FROM workday_snapshots WHERE ts<?", (cut,))
             self.db.commit()
 
     # ---- просмотр того, что Mico AI знает (раздел «Что Mico AI знает») ----
@@ -379,6 +383,41 @@ class Store:
             cur = self.db.execute("DELETE FROM screen WHERE ts<?", (int(before),))
             self.db.commit()
             return cur.rowcount
+
+    # ---- Машина времени рабочего дня (локальные зашифрованные снимки открытых окон и папок) ----
+    def add_workday_snapshot(self, ts, windows):
+        payload = json.dumps(list(windows or []), ensure_ascii=False)
+        with self.lock:
+            self.db.execute("INSERT INTO workday_snapshots VALUES(?,?)", (int(ts), self._enc(payload)))
+            self.db.commit()
+
+    def workday_snapshots_between(self, t0, t1, limit=250):
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT ts, payload FROM workday_snapshots WHERE ts>=? AND ts<=? ORDER BY ts DESC LIMIT ?",
+                (int(t0), int(t1), int(limit)),
+            ).fetchall()
+        out = []
+        for ts, blob in reversed(rows):
+            raw = self._dec(blob, "[]")
+            try:
+                wins = json.loads(raw)
+                if isinstance(wins, list):
+                    out.append({"ts": int(ts), "windows": wins})
+            except Exception:
+                continue
+        return out
+
+    def purge_workday_snapshots(self, before_ts):
+        with self.lock:
+            cur = self.db.execute("DELETE FROM workday_snapshots WHERE ts<?", (int(before_ts),))
+            self.db.commit()
+            return cur.rowcount
+
+    def clear_workday_snapshots(self):
+        with self.lock:
+            self.db.execute("DELETE FROM workday_snapshots")
+            self.db.commit()
 
     def replace_file_chunks(self, fkey, path, mtime, chunks):
         """Куски одного файла заменяются целиком. Пустой файл — одна запись без текста, чтобы не переиндексировать."""
@@ -454,5 +493,6 @@ class Store:
             self.db.execute("DELETE FROM conv_msgs")
             self.db.execute("DELETE FROM convs")
             self.db.execute("DELETE FROM screen")
+            self.db.execute("DELETE FROM workday_snapshots")
             self.db.execute("DELETE FROM fchunks")
             self.db.commit()

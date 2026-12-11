@@ -36,7 +36,8 @@ def _stub_windows():
 
 
 def test_examples_reach_a_handler():
-    from core import sorter
+    from core import lens, routines, sorter
+    from data import timemachine
     from win import audiomixer, cleanup, commands, fileops, hogs, smartpower, windowmgr
     _stub_windows()
     commands.os.startfile = lambda *a, **k: None
@@ -50,7 +51,8 @@ def test_examples_reach_a_handler():
             pl = phrase.lower()
             if (windowmgr.parse_command(pl) or audiomixer.parse_command(pl) or smartpower.parse_command(pl)
                     or fileops.parse_command(pl) or sorter.command(pl) or cleanup.command(pl)
-                    or hogs.is_startup_query(pl)):
+                    or hogs.is_startup_query(pl) or lens.parse_command(pl) or timemachine.parse_command(pl)
+                    or routines.parse_command(pl, routines.DEFAULT_ROUTINES)):
                 continue
             try:
                 r = commands.handle(phrase, lambda t: None, lambda: None)

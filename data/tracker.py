@@ -44,6 +44,8 @@ class Tracker(threading.Thread):
         self._cur = None
 
     def run(self):
+        my_pid = os.getpid()
+        cached_hwnd, cached_pid, cached_proc = 0, 0, ""
         while True:
             time.sleep(2)
             try:
@@ -51,10 +53,16 @@ class Tracker(threading.Thread):
                     self._flush()
                     continue
                 hwnd = win32gui.GetForegroundWindow()
-                pid = win32process.GetWindowThreadProcessId(hwnd)[1]
-                if not hwnd or pid == os.getpid():
+                if not hwnd:
                     continue
-                proc = psutil.Process(pid).name()
+                if hwnd == cached_hwnd and cached_proc:
+                    pid, proc = cached_pid, cached_proc
+                else:
+                    pid = win32process.GetWindowThreadProcessId(hwnd)[1]
+                    if pid == my_pid:
+                        continue
+                    proc = psutil.Process(pid).name()
+                    cached_hwnd, cached_pid, cached_proc = hwnd, pid, proc
                 title = win32gui.GetWindowText(hwnd)
                 blocked = self.is_blocked(proc, title)
                 self.last_hwnd, self.last_blocked = hwnd, blocked
@@ -65,4 +73,4 @@ class Tracker(threading.Thread):
                     self._flush()
                     self._cur = (key, time.time(), proc, title)
             except Exception:
-                pass
+                cached_hwnd, cached_pid, cached_proc = 0, 0, ""

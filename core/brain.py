@@ -133,6 +133,9 @@ class Brain:
         self.channel = "chat"                                  # откуда пришёл запрос: chat | telegram
         self._steps_done = []
         self.on_agent_progress = lambda event: None       # UI: карточка прогресса прямо в ленте чата
+        self.open_lens = None                             # main.py: запуск «Живой линзы» (Mico Lens)
+        self.open_timemachine = None                      # main.py: открыть окно «Машины времени рабочего дня»
+        self.tm_recorder = None                           # main.py: фоновый сборщик снимков рабочего дня
         self.pomo = pomodoro.Pomodoro(lambda t: self.notify(t), self._pomo_cycle)
         self._handled = False
         commands.preferred_browser_name = self._preferred_browser_name   # «открой браузер» → тот, которым пользуются
@@ -1733,7 +1736,126 @@ class Brain:
                     f"Переименовать {len(moves)} фото в «{label}» по дате (например, «{ex_src}» → «{ex_dst}»)?",
                     _run_ren,
                 )
+
+        # ---- Живая линза (Mico Lens) ----
+        from core import lens as lens_logic
+        lcmd = lens_logic.parse_command(rql) or lens_logic.parse_command(ql)
+        if lcmd:
+            mode = lcmd.get("mode", "explain")
+            if callable(self.open_lens):
+                try:
+                    self.open_lens(mode)
+                    return Reply("Открываю Mico Lens 🔍 Обведи нужную область экрана — я сразу покажу разбор прямо здесь в чате.", "curious")
+                except Exception:
+                    pass
+            return Reply("Mico Lens открывается сочетанием Alt+Shift+L или из меню Mico 🔍", "curious")
+
+        # ---- Машина времени рабочего дня (локально и приватно — карточка прямо в чате) ----
+        from data import timemachine as tm
+        tcmd = tm.parse_command(rql) or tm.parse_command(ql)
+        if tcmd:
+            kind = tcmd["kind"]
+            def _tm_card(period_key="today", query=""):
+                return {
+                    "type": "timemachine",
+                    "store": self.store,
+                    "cfg": self.cfg,
+                    "recorder": self.tm_recorder,
+                    "period_key": period_key,
+                    "query": query,
+                }
+            def _period_key(text):
+                low = str(text or "").lower().replace("ё", "е")
+                if "недел" in low or "позавчера" in low:
+                    return "week"
+                if "вчера" in low:
+                    return "yesterday"
+                return "today"
+            if kind == "open_ui":
+                return Reply("Открыл Машину времени рабочего дня прямо в чате 🕰", "happy", card=_tm_card("today"))
+            if kind == "snapshot_now":
+                snap = self.tm_recorder.take_snapshot(force=True) if self.tm_recorder is not None else None
+                if snap is None:
+                    wins = tm.capture_workspace(self.cfg)
+                    if wins:
+                        ts = int(time.time())
+                        self.store.add_workday_snapshot(ts, wins)
+                        snap = {"ts": ts, "windows": wins}
+                if not snap:
+                    return Reply("Сейчас не вижу открытых пользовательских окон для снимка 🤔", "curious")
+                return Reply(f"Сохранил снимок рабочего дня: {tm.describe_snapshot(snap)} 🕰", "happy", card=_tm_card("today"))
+            if kind == "clear":
+                return commands._ask(
+                    "Удалить все локальные снимки Машины времени?",
+                    lambda: (self.store.clear_workday_snapshots(), Reply("Снимки Машины времени очищены 🧹", None))[1],
+                )
+            if kind == "summary":
+                if not self.cfg.get("timemachine_on", True):
+                    return Reply("Машина времени выключена в настройках («Инструменты → Машина времени»). Включи её, чтобы я помнил окна рабочего дня.", "curious")
+                period_s = tcmd.get("period", "сегодня")
+                t0, t1, _target, lbl = tm.parse_period(period_s)
+                return Reply(tm.summarize_period(self.store, t0, t1, lbl), "curious", card=_tm_card(_period_key(period_s)))
+            if kind == "search":
+                q_s = tcmd.get("query", "")
+                p_s = tcmd.get("period", "")
+                hits = tm.search_timeline(self.store, q_s)
+                pk = _period_key(p_s) if any(w in p_s.lower() for w in ("сегодня", "вчера")) else "week"
+                return Reply(tm.format_search_hits(hits, q_s), "curious", card=_tm_card(pk, q_s))
+            if kind == "restore":
+                t0, t1, target, lbl = tm.parse_period(tcmd.get("period", "сегодня"))
+                snap = tm.find_snapshot(self.store, t0, t1, target_ts=target)
+                if not snap:
+                    return Reply(f"Снимков рабочего стола за «{lbl}» пока нет 🕰 Скажи «сохрани снимок рабочего дня» или просто поработай — я сохраню их автоматически.", "curious")
+                desc = tm.describe_snapshot(snap)
+                return commands._ask(
+                    f"Восстановить рабочие окна за {desc}?",
+                    lambda s=snap: Reply(tm.restore_snapshot(s)[1], "happy"),
+                )
+
+        # ---- Mico Routines (суперкоманды одной фразой — карточка прямо в чате) ----
+        if not getattr(self, "_in_routine", False):
+            from core import routines as routines_mod
+            all_routines = routines_mod.load_list(self.cfg)
+            rcmd = routines_mod.parse_command(rql, all_routines) or routines_mod.parse_command(ql, all_routines)
+            if rcmd:
+                if rcmd["kind"] == "list":
+                    active = [r for r in all_routines if r.get("enabled", True)]
+                    return Reply(
+                        f"Mico Routines ({len(active)} активных) ⚡ Выбери рутину ниже или напиши её триггер в чат.",
+                        "happy",
+                        card={"type": "routines", "mode": "list", "routines": active},
+                    )
+                if rcmd["kind"] == "run":
+                    routine = rcmd["routine"]
+                    rep = routines_mod.execute_routine(routine, self._run_routine_step)
+                    mood = "happy" if rep["done"] == rep["total"] and rep["total"] > 0 else "curious"
+                    return Reply(
+                        f"Выполнил рутину «{rep['name']}» ({rep['done']}/{rep['total']}) ⚡",
+                        mood,
+                        card={"type": "routines", "mode": "report", "report": rep},
+                    )
         return None
+
+    def _run_routine_step(self, step):
+        """Безопасно выполняет один локальный шаг Mico Routine без обращения к облачной модели."""
+        s = str(step or "").strip()
+        sl = s.lower()
+        if not s:
+            return False, "Пустой шаг"
+        if sl in ("помодоро", "запусти помодоро", "включи помодоро"):
+            return True, self.pomo.start()
+        r = commands.handle(s, self.notify, lambda: self.last_hwnd())
+        if r is not None:
+            return True, r.text
+        prev = getattr(self, "_in_routine", False)
+        self._in_routine = True
+        try:
+            r2 = self._beta_more(s, sl, sl)
+        finally:
+            self._in_routine = prev
+        if r2 is not None:
+            return True, r2.text
+        return False, "Команда не распознана"
 
     def _schedulable(self, action):
         """Можно ли поставить действие в расписание: это переключатель без подтверждения или тема."""

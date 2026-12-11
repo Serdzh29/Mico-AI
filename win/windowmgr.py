@@ -292,23 +292,28 @@ def _move_window(hwnd, rect_xywh):
 
 
 def _enum_visible_hwnds():
-    """Надёжный перебор видимых окон через ctypes user32.EnumWindows (без сбоев pywin32 LastError)."""
+    """Надёжный перебор видимых окон через ctypes user32.EnumWindows (64-битно безопасно, без сбоев pywin32)."""
     import ctypes
     from ctypes import wintypes
-    hwnds = []
+    u = ctypes.windll.user32
     WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    u.IsWindowVisible.argtypes = [wintypes.HWND]
+    u.IsWindowVisible.restype = wintypes.BOOL
+    u.EnumWindows.argtypes = [WNDENUMPROC, wintypes.LPARAM]
+    u.EnumWindows.restype = wintypes.BOOL
+    hwnds = []
 
     @WNDENUMPROC
     def _cb(h, _lp):
         try:
-            if ctypes.windll.user32.IsWindowVisible(h):
+            if u.IsWindowVisible(h):
                 hwnds.append(int(h))
         except Exception:
             pass
         return True
 
     try:
-        ctypes.windll.user32.EnumWindows(_cb, 0)
+        u.EnumWindows(_cb, 0)
     except Exception:
         pass
     return hwnds

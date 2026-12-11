@@ -140,7 +140,7 @@ def test_website_sync_and_no_jump():
     p404 = (SITE / "404.html").read_text(encoding="utf-8")
     ml = (SITE / "mico-live.js").read_text(encoding="utf-8")
 
-    assert parse_build(idx) == 2512
+    assert parse_build(idx) == 2612
     assert len(re.findall(r'id=["\']cloud["\']', idx)) == 1, "Duplicate #cloud section!"
     for banned in ("Edge TTS", "Piper", "DuckDuckGo", "Cloudflare Workers"):
         assert banned.lower() not in idx.lower(), f"{banned} still in site/index.html"
@@ -356,10 +356,10 @@ def test_agent_fallback_and_ask_mico_question_mark():
     assert len(spawned) == 1 and "--autostart" not in spawned[0][0]
     assert quit_called == [True]
 
-    # 10. Settings dark palette uses warm neutral graphite (no blue cast) & version is 2512
+    # 10. Settings dark palette uses warm neutral graphite (no blue cast) & version is 2612
     from ui import settingslook as _sl, theme as _th
     from setup import version as _ver
-    assert _ver.USER_VERSION == "2512" and _ver.UPDATE_BUILD == 2512
+    assert _ver.USER_VERSION == "2612" and _ver.UPDATE_BUILD == 2612
     for key in ("bg", "card", "card2", "row_bg", "side_top", "stroke"):
         hx = _sl.PALETTE[True][key].lstrip("#")
         r, g, b = int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)

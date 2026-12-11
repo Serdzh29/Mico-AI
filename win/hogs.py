@@ -99,22 +99,25 @@ def describe(s):
     return f"{s['name']}: процессор {s.get('cpu', 0):.0f}%, память {s.get('mem', 0) / 1024 ** 3:.1f} ГБ"
 
 
-def sample(wait=0.45):
-    """Нагрузка по программам за короткий промежуток. Только чтение."""
+def sample(wait=0.28):
+    """Быстрый замер нагрузки пользовательских программ за короткий промежуток. Только чтение."""
     import psutil
     procs = []
-    for p in psutil.process_iter(["name"]):
+    for p in psutil.process_iter(["name", "pid"]):
         try:
+            nm = p.info.get("name") or ""
+            if is_protected(nm, p.info.get("pid")):
+                continue
             p.cpu_percent(None)
-            procs.append(p)
+            procs.append((p, nm))
         except psutil.Error:
             pass
     time.sleep(wait)
     cores = psutil.cpu_count() or 1
     out = []
-    for p in procs:
+    for p, nm in procs:
         try:
-            out.append({"name": p.info.get("name") or p.name(), "pid": p.pid,
+            out.append({"name": nm or p.name(), "pid": p.pid,
                         "cpu": p.cpu_percent(None) / cores, "mem": p.memory_info().rss})
         except psutil.Error:
             continue

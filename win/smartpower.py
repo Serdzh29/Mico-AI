@@ -9,7 +9,7 @@ import time
 _TIMED_RE = re.compile(
     r"^(?P<act>выключи\w*|выруби\w*|усыпи\w*|переведи\s+в\s+сон|перезагрузи\w*)\s+"
     r"(?:(?:пк|компьютер\w*|комп|ноутбук\w*|систему)\s+)?через\s+"
-    r"(?P<dur>(?:\d+\s*(?:сек\w*|мин\w*|час\w*|ч\b)\s*)+|полчаса|час)\W*$",
+    r"(?P<dur>(?:\d+(?:[.,]\d+)?\s*(?:сек\w*|мин\w*|час\w*|ч\b)\s*)+|полтора\s+часа|полчаса|час)\W*$",
     re.IGNORECASE,
 )
 _ON_IDLE_DL_RE = re.compile(
@@ -24,21 +24,23 @@ _CANCEL_RE = re.compile(
     re.IGNORECASE,
 )
 _STATUS_RE = re.compile(
-    r"^(?:статус\s+(?:выключени\w*|сна)|когда\s+(?:выключится|усн[её]т)\s+(?:пк|компьютер))\W*$",
+    r"^(?:статус\s+(?:таймера\s+)?(?:выключени\w*|перезагрузк\w*|сна)|когда\s+(?:выключится|усн[её]т|перезагрузится)\s+(?:пк|компьютер\w*|комп))\W*$",
     re.IGNORECASE,
 )
 
 
 def parse_duration(text):
-    s = (text or "").strip().lower()
+    s = (text or "").strip().lower().replace(",", ".")
     if s == "полчаса":
         return 1800
+    if s == "полтора часа":
+        return 5400
     if s == "час":
         return 3600
-    pairs = re.findall(r"(\d+)\s*(сек\w*|мин\w*|час\w*|ч\b)", s)
+    pairs = re.findall(r"(\d+(?:\.\d+)?)\s*(сек\w*|мин\w*|час\w*|ч\b)", s)
     if not pairs:
         return 0
-    return sum(int(n) * (1 if u.startswith("сек") else 60 if u.startswith("мин") else 3600) for n, u in pairs)
+    return int(round(sum(float(n) * (1 if u.startswith("сек") else 60 if u.startswith("мин") else 3600) for n, u in pairs)))
 
 
 def _act_key(raw):

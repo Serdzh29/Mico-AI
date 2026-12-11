@@ -79,7 +79,7 @@ from ui.controls import ClickLabel, Switch, WrapCheck      # переключа�
 from ui.controls import RoundSlider                       # круглые ползунки — тоже общие с установщиком
 from ui import settingslook as settings_look   # оформление окна настроек (карточки, акцент Mico AI)
 from PyQt6.QtCore import QAbstractAnimation, QPoint, QRectF, QEasingCurve, QObject, QPropertyAnimation, QSize, Qt, QTime, QTimer, QUrl, QVariantAnimation, pyqtSignal
-from PyQt6.QtGui import QPainter, QColor, QAction, QColor, QGuiApplication, QIcon, QImage, QTextDocument
+from PyQt6.QtGui import QPainter, QColor, QAction, QGuiApplication, QIcon, QImage, QTextDocument
 from PyQt6.QtWidgets import (QProgressBar, QAbstractButton, QApplication, QCheckBox, QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QFrame, QGraphicsOpacityEffect, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMenu, QMessageBox, QPushButton, QPlainTextEdit, QScrollArea, QSizePolicy, QSlider, QSpinBox, QStackedWidget, QTextBrowser, QTimeEdit, QToolButton, QVBoxLayout, QWidget)
 import psutil
 from ui import icons as uiicons
@@ -185,6 +185,9 @@ DEFAULTS = {
     "chat_snow": True,                    # медленный снежок и снежная шапка с инеем на поле ввода в чате
     "dance_music": True, "eat_trash": True,   # Mico танцует под музыку и ест файлы из корзины
     "hotkey_chat": "f8",           # глобальная клавиша: F8 открывает чат из любого окна (нужен перезапуск)
+    "hotkey_lens": "alt+shift+l",  # глобальная клавиша: «Живая линза» (Mico Lens)
+    "timemachine_on": True,        # «Машина времени рабочего дня» (локально и зашифрованно, без видео)
+    "timemachine_days": 7,         # сколько дней хранить снимки рабочего стола локально
     "wi_thickness": intel.THICK_DEFAULT, "wi_waves": True, "wi_glow_style": intel.GLOW_DEFAULT,
     "anim_sleep_fps": 20,                 # частота анимации Mico AI во сне, кадров в секунду (выбирается в настройках); 20 — экономно, движение плавное
     "wi_wave_height": intel.WAVE_HEIGHT_DEFAULT, "wi_edge_width": intel.EDGE_W_DEFAULT,
@@ -199,6 +202,7 @@ DEFAULTS = {
     "workspace": {},                     # рабочее место (бета): запомненные программы
     "update_check": True, "update_checked_at": 0,   # проверка новой версии раз в сутки (только сообщает)
     "custom_phrases": [],                          # свои фразы-команды: [{"say": "...", "do": "...; ..."}]
+    "routines": None,                              # Mico Routines (суперкоманды одной фразой; None → готовые шаблоны)
     "user_skills": [],                              # пользовательские навыки Mico Skills Studio
     "knowledge_folders": [],                       # папки, выбранные для локальной базы знаний
     "greet_items": ["recap"],                      # что показывать при входе (до 3), см. greeting.py
@@ -1462,8 +1466,36 @@ class Panel(QWidget):
         self._scroll_bottom(animate=True)
 
     def _add_chat_card(self, spec):
-        """Вставляет структурированный отчёт в ленту. Карточка не заменяет текстовый итог ответа."""
+        """Вставляет структурированную интерактивную карточку (PC Doctor, Mico Lens, Машина времени) прямо в ленту чата."""
         spec = dict(spec or {})
+        kind = spec.get("type")
+        if kind in ("micolens", "timemachine", "routines"):
+            if kind == "routines" and not callable(spec.get("on_trigger")):
+                spec["on_trigger"] = lambda phrase: self.submit(phrase)
+            if self.intel is not None and self.intel.on():
+                self.mico_card.emit(spec)
+                return
+            try:
+                accent = self.cfg.get("color", "#FFCFA3")
+                dark = theme.is_dark(self.cfg)
+                if kind == "micolens":
+                    from ui.chatcards import MicoLensChatCard
+                    widget = MicoLensChatCard(spec, accent, dark, self.msg_host)
+                elif kind == "routines":
+                    from ui.chatcards import MicoRoutineChatCard
+                    widget = MicoRoutineChatCard(spec, accent, dark, self.msg_host)
+                else:
+                    from ui.chatcards import TimeMachineChatCard
+                    widget = TimeMachineChatCard(spec, accent, dark, self.msg_host)
+                widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+                self.msgs.insertWidget(self.msgs.indexOf(self.typing), widget)
+                from ui import motion
+                motion.fade_slide_in(widget, dy=10, ms=320)
+                self._scroll_bottom(animate=True)
+            except Exception as exc:
+                self._add_row("mico", rich_html(f"Не удалось показать карточку: {exc}"))
+                self._scroll_bottom(animate=True)
+            return
         self.mico_card.emit(spec)
         if spec.get("type") != "pcdoctor":
             return
@@ -2632,8 +2664,24 @@ class SettingsDialog(QDialog):
                          (self._anim_box(cfg), i18n.t("Танцы и корзина"), i18n.t("Танец под музыку и поедание файлов из корзины"), "s_dance"),
                          title=i18n.t("Mico на экране")),
                     i18n.t("Mico на экране"), "s_screen")
-        # 4. Действия на ПК: команды и сценарии + Mico Flow
-        self._phrase_tab = tabs.addTab(page((ph, i18n.t("Команды и сценарии"), i18n.t("Быстрые фразы и многошаговые сценарии без кода"), "s_phrase"),
+        # 4. Действия на ПК: Mico Routines + команды и сценарии + Mico Flow
+        from ui.routines_ui import RoutinesSettingsPane
+
+        def _run_routine_from_settings(item):
+            trig = str((item or {}).get("trigger") or (item or {}).get("name") or "").strip()
+            if not trig:
+                return
+            try:
+                save_cfg(self.cfg)
+            except Exception:
+                pass
+            self.close()
+            QTimer.singleShot(120, lambda t=trig: self._run_skill_in_chat(f"рутина {t}"))
+
+        self._routines_pane = RoutinesSettingsPane(cfg, on_run_in_chat=_run_routine_from_settings, parent=self)
+        self._phrase_tab = tabs.addTab(page(
+                         (self._routines_pane, i18n.t("Mico Routines"), i18n.t("Суперкоманды одной фразой: одно слово перестраивает весь ПК"), "s_action"),
+                         (ph, i18n.t("Команды и сценарии"), i18n.t("Быстрые фразы и многошаговые сценарии без кода"), "s_phrase"),
                          (self._agent_box(cfg), i18n.t("Mico Flow"), i18n.t("Управляет окнами Windows и браузером по твоей просьбе в чате"), "s_agent"),
                          title=i18n.t("Действия на ПК")),
                     i18n.t("Действия на ПК"), "s_action")
@@ -2719,6 +2767,27 @@ class SettingsDialog(QDialog):
             row.addLayout(actions)
             tools_v.addWidget(wrap)
 
+        def _launch_lens_from_settings():
+            fn = getattr(self.hooks, "open_lens", None)
+            if callable(fn):
+                self.close()
+                QTimer.singleShot(140, lambda: fn("explain"))
+
+        def _launch_tm_from_settings():
+            fn = getattr(self.hooks, "open_timemachine", None)
+            if callable(fn):
+                self.close()
+                QTimer.singleShot(100, fn)
+
+        feature_button("Mico Lens",
+                       "Обведи любую область экрана (Alt+Shift+L): локальный OCR, перевод, объяснение ошибок и ответы прямо рядом.",
+                       _launch_lens_from_settings, "search", "Mico Lens", open_label="Запустить")
+        feature_button("Машина времени рабочего дня",
+                       "Локально и зашифрованно помнит открытые окна, документы и папки без записи видео. Возвращает окна на нужный момент дня.",
+                       _launch_tm_from_settings, "s_memory", "что я сегодня открывал?", open_label="Открыть")
+        self.tm_on = WrapCheck(i18n.t("Запоминать рабочие окна локально (Машина времени)"))
+        self.tm_on.setChecked(bool(cfg.get("timemachine_on", True)))
+        tools_v.addWidget(self.tm_on)
         feature_button("База знаний", "Индексируй выбранные папки с документами и ищи ответы с указанием исходного файла.",
                        self._open_knowledge_base, "s_data", "найди в моих документах")
         tools_v.addStretch(1)
@@ -3989,6 +4058,9 @@ class SettingsDialog(QDialog):
         self.cfg.update(agent_mode=False, dance_music=self.dance_on.isChecked(),   # старый агент выключен, его заменил агент Windows-MCP
                         eat_trash=self.eat_on.isChecked())
         self.cfg.update(custom_phrases=list(self._phrases))
+        _rp = getattr(self, "_routines_pane", None)
+        if callable(getattr(_rp, "routines_data", None)):
+            self.cfg["routines"] = _rp.routines_data()
         self.cfg.update(greet_on_start=self.greet.isChecked(), silent_until_asked=self.silent.isChecked(),
                         retention_days=self.keep.currentData())
         self.cfg.update(language=self.lang.currentData() or "en")
@@ -4007,7 +4079,8 @@ class SettingsDialog(QDialog):
                         chat_scale=self.cfg.get("chat_scale", 1.0), chat_ratio=self.cfg.get("chat_ratio", 1.0),
                         weather_on=False, weather_on_start=False,
                         greet_items=[i for i in self._greet_ids() if i != "weather"],
-                        memory_on=self.mem.isChecked())
+                        memory_on=self.mem.isChecked(),
+                        timemachine_on=bool(getattr(self, "tm_on", None).isChecked()) if getattr(self, "tm_on", None) is not None else bool(self.cfg.get("timemachine_on", True)))
         # включённый флажок всегда переписываем задачу: так чинится и отсутствующая, и устаревшая (старый путь)
         # ошибка автозапуска не должна мешать сохранить остальные настройки: сохраняем сначала, сообщаем потом
         try:
@@ -4053,6 +4126,8 @@ class Bus(QObject):
     playing = pyqtSignal(bool)          # звук играет (или стих): Mico танцует — из фонового потока soundwatch
     emptied = pyqtSignal()              # корзину очистили: Mico ест файлы — из фонового потока soundwatch
     pc_event = pyqtSignal(str, str)     # живые реакции на события ПК из фонового потока (текст, настроение)
+    open_lens = pyqtSignal(str)         # запуск «Живой линзы» (из чата/потока)
+    open_timemachine = pyqtSignal()     # открыть окно «Машины времени рабочего дня»
 
 
 def main():
@@ -4189,6 +4264,8 @@ def main():
             intel_ctl.window_hotkey(active_title())
         elif hid == 5:                                       # переписать выделенное короче
             rewrite_selection()
+        elif hid == 6:                                       # Alt+Shift+L: «Живая линза» (Mico Lens)
+            open_lens("explain")
     bus.hotkey.connect(on_hotkey)
 
     def offer_update(info):
@@ -4338,9 +4415,78 @@ def main():
                 bus.info.emit(record("Переписать выделенное не получилось", e))
         threading.Thread(target=work, daemon=True).start()
 
+    # --- Mico Lens и Машина времени рабочего дня (встроенные карточки прямо в чате) ---
+    _lens_ctl = [None]
+    from data import timemachine as _tm_mod
+    tm_recorder = _tm_mod.WorkdayRecorder(store, cfg, pause_fn=lambda: tracker.paused)
+    tm_timer = QTimer(panel)
+    tm_timer.timeout.connect(tm_recorder.tick_async)
+    tm_timer.start(_tm_mod.SNAPSHOT_INTERVAL_SEC * 1000)
+    QTimer.singleShot(12000, tm_recorder.tick_async)
+
+    def _show_inline_card(spec):
+        if intel_ctl is not None and intel_ctl.on():
+            intel_ctl.show_aichat(activate=True)
+        else:
+            panel.show_near(activate=True)
+        panel._add_chat_card(spec)
+
+    def _on_lens_captured(pil_crop, mode, win_info):
+        _show_inline_card({
+            "type": "micolens",
+            "pil_crop": pil_crop,
+            "mode": mode,
+            "window_info": win_info,
+            "ask_fn": lambda prompt, on_delta: panel.brain._chat(prompt, use_history=False, on_delta=on_delta),
+            "on_reselect": lambda m="explain": QTimer.singleShot(80, lambda: open_lens(m)),
+        })
+
+    def open_lens(mode="explain"):
+        if intel_ctl is not None and getattr(intel_ctl, "update_locked", False):
+            intel_ctl.show_aichat()
+            return
+        try:
+            if _lens_ctl[0] is None:
+                from ui.lens_ui import LensController
+                _lens_ctl[0] = LensController(
+                    cfg,
+                    ask_fn=lambda prompt, on_delta: panel.brain._chat(prompt, use_history=False, on_delta=on_delta),
+                    active_app_fn=active_app,
+                    on_captured=_on_lens_captured,
+                    parent=panel,
+                )
+            _lens_ctl[0].start(mode)
+        except Exception as e:
+            from core.errlog import record
+            bus.info.emit(record("Mico Lens не открылся", e))
+
+    def open_timemachine(period_key="today", query=""):
+        if intel_ctl is not None and getattr(intel_ctl, "update_locked", False):
+            intel_ctl.show_aichat()
+            return
+        try:
+            _show_inline_card({
+                "type": "timemachine",
+                "store": store,
+                "cfg": cfg,
+                "recorder": tm_recorder,
+                "period_key": period_key,
+                "query": query,
+            })
+        except Exception as e:
+            from core.errlog import record
+            bus.info.emit(record("Машина времени не открылась", e))
+
+    bus.open_lens.connect(open_lens)
+    bus.open_timemachine.connect(open_timemachine)
+    brain.open_lens = lambda mode="explain": bus.open_lens.emit(mode)
+    brain.open_timemachine = lambda: bus.open_timemachine.emit()
+    brain.tm_recorder = tm_recorder
+
     hk = hotkeys.HotkeyThread({1: "f8", 2: cfg.get("hotkey_screen", "ctrl+alt+s"),
                                3: cfg.get("hotkey_window", "ctrl+alt+h"),
-                               5: cfg.get("hotkey_rewrite", "ctrl+alt+r")}, bus.hotkey.emit)
+                               5: cfg.get("hotkey_rewrite", "ctrl+alt+r"),
+                               6: cfg.get("hotkey_lens", "alt+shift+l")}, bus.hotkey.emit)
     hk.start()
 
     hk.ready.wait(3)
@@ -4374,6 +4520,8 @@ def main():
             tray.setToolTip("Mico AI")
             tray_menu = QMenu()
             tray_menu.addAction(i18n.t("Открыть чат"), _blob_clicked)
+            tray_menu.addAction(i18n.t("Mico Lens (Alt+Shift+L)"), lambda: open_lens("explain"))
+            tray_menu.addAction(i18n.t("Машина времени"), open_timemachine)
             tray_menu.addAction(i18n.t("Настройки"), lambda: blob.settings_requested.emit())
             tray_menu.addSeparator()
             tray_menu.addAction(i18n.t("Выйти"), app.quit)
@@ -4472,7 +4620,7 @@ def main():
     except Exception:
         pass
 
-    hooks = SimpleNamespace(apply_theme=apply_theme)
+    hooks = SimpleNamespace(apply_theme=apply_theme, open_lens=open_lens, open_timemachine=open_timemachine)
 
     def open_settings(start_tab=None):
         """Открывает настройки во весь доступный экран."""
@@ -4507,7 +4655,11 @@ def main():
     def menu_action(item, m):
         """Один пункт меню. Пункты с галочкой отражают текущее состояние."""
         a = QAction(menu_items.LABELS[item], m)
-        if item == "settings":
+        if item == "lens":
+            a.triggered.connect(lambda *_: open_lens("explain"))
+        elif item == "timemachine":
+            a.triggered.connect(lambda *_: open_timemachine())
+        elif item == "settings":
             a.triggered.connect(lambda *_: open_settings())
         elif item == "capabilities":
             a.triggered.connect(lambda *_: (panel.show_near(), panel.submit("что ты умеешь?")))

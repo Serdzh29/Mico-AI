@@ -705,15 +705,42 @@ class AIChat(QWidget):
         self._add(wrap, animate=True)
 
     def add_chat_card(self, spec):
-        """Структурированная карточка отчёта (например PC Doctor) прямо в чате Mico AI."""
+        """Структурированная интерактивная карточка (PC Doctor, Mico Lens, Машина времени) прямо в чате Mico AI."""
         spec = dict(spec or {})
-        if spec.get("type") != "pcdoctor":
+        kind = spec.get("type")
+        accent = getattr(self, "_accent", None) or "#FFCFA3"
+        dark = bool(theme.is_dark(self.cfg))
+        if kind == "micolens":
+            from ui.chatcards import MicoLensChatCard
+            self._has_msgs = True
+            self._update_greeting()
+            card = MicoLensChatCard(spec, accent, dark, self.box)
+            card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+            self._add(card, animate=True)
+            return
+        if kind == "timemachine":
+            from ui.chatcards import TimeMachineChatCard
+            self._has_msgs = True
+            self._update_greeting()
+            card = TimeMachineChatCard(spec, accent, dark, self.box)
+            card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+            self._add(card, animate=True)
+            return
+        if kind == "routines":
+            from ui.chatcards import MicoRoutineChatCard
+            self._has_msgs = True
+            self._update_greeting()
+            spec["on_trigger"] = self.send.emit
+            card = MicoRoutineChatCard(spec, accent, dark, self.box)
+            card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+            self._add(card, animate=True)
+            return
+        if kind != "pcdoctor":
             return
         from ui.chatcards import PCDoctorChatCard
         self._has_msgs = True
         self._update_greeting()
-        card = PCDoctorChatCard(spec.get("report") or {}, getattr(self, "_accent", None) or "#FFCFA3",
-                                bool(theme.is_dark(self.cfg)), self.box)
+        card = PCDoctorChatCard(spec.get("report") or {}, accent, dark, self.box)
         card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self._add(card, animate=True)
 

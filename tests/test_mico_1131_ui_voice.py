@@ -31,9 +31,9 @@ class Mico1131Tests(unittest.TestCase):
     def test_release_metadata(self):
         version = source("setup/version.py")
         changelog = source("CHANGELOG.md")
-        self.assertIn('USER_VERSION = "2512"', version)
-        self.assertIn('APP_VERSION = "M26.12.10"', version)
-        self.assertIn("Текущая версия: **2512**", changelog)
+        self.assertIn('USER_VERSION = "2612"', version)
+        self.assertIn('APP_VERSION = "M26.12.11"', version)
+        self.assertIn("Текущая версия: **2612**", changelog)
 
     def test_load_bar_uses_mico_accent_for_indeterminate(self):
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")

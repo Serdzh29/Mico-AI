@@ -3,6 +3,8 @@
 
 # (id, подпись по умолчанию, группа)
 ITEMS = [
+    ("lens", "Mico Lens (Alt+Shift+L)", "main"),
+    ("timemachine", "Машина времени", "main"),
     ("settings", "Настройки…", "main"),
     ("capabilities", "Что ты умеешь?", "main"),
     ("quiet", "Режим тишины", "mode"),
@@ -13,7 +15,7 @@ ITEMS = [
 ]
 LABELS = {i: l for i, l, _ in ITEMS}
 GROUP = {i: g for i, _, g in ITEMS}
-DEFAULT_ON = ["settings", "capabilities", "quiet", "exit"]
+DEFAULT_ON = ["lens", "timemachine", "settings", "capabilities", "quiet", "exit"]
 MIN_MAX, MAX_MAX, DEFAULT_MAX = 3, len(ITEMS), 8
 
 

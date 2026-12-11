@@ -7,7 +7,7 @@
 **Живой ИИ-компаньон для Windows 11 — управляет ПК одной фразой, помнит контекст, мгновенно запускается и работает на нейросетях 4-го поколения.**
 
 [![Tests](https://github.com/Serdzh29/Mico-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/Serdzh29/Mico-AI/actions/workflows/tests.yml)
-![Version](https://img.shields.io/badge/version-2512-FFCFA3?style=flat)
+![Version](https://img.shields.io/badge/version-2612-FFCFA3?style=flat)
 ![Platform](https://img.shields.io/badge/platform-Windows%2011%20(64--bit)-0078D6?style=flat)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat)
 ![Models](https://img.shields.io/badge/Mico%20Cloud-7%20моделей-6C63FF?style=flat)

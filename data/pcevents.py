@@ -23,6 +23,8 @@ class PCEventWatcher:
         self._dl_high_ticks = 0
         self._dl_low_ticks = 0
         self._dl_active = False
+        self._poll_count = 0
+        self._cached_disk_gb = None
 
     def check(self, battery=None, disk_free_gb=None, net_bytes_recv=None,
               fg_proc="", fg_title="", quiet=False, now=None, focus_guard=None):
@@ -89,8 +91,11 @@ class PCEventWatcher:
             b = psutil.sensors_battery()
             if b is not None:
                 battery = (float(b.percent), bool(b.power_plugged))
-            drive = os.environ.get("SystemDrive", "C:") + "\\"
-            disk_free_gb = psutil.disk_usage(drive).free / (1024 ** 3)
+            if self._poll_count % 4 == 0 or self._cached_disk_gb is None:
+                drive = os.environ.get("SystemDrive", "C:") + "\\"
+                self._cached_disk_gb = psutil.disk_usage(drive).free / (1024 ** 3)
+            self._poll_count += 1
+            disk_free_gb = self._cached_disk_gb
             net = psutil.net_io_counters()
             if net is not None:
                 net_recv = int(net.bytes_recv)
