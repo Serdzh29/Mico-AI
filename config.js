@@ -1,13 +1,27 @@
 /* Настройки сайта Mico AI. Меняется только этот файл: новая версия, ссылка на загрузку, список выпусков.
    Номер версии в "version" должен совпадать с version.json: именно его проверяет сама программа при каждом запуске. */
 window.MICOSITE = {
-  version: 2512,
+  version: 2612,
   /* Откуда скачивается программа. Сейчас: файл Mico.exe лежит рядом с сайтом.
      Если он хранится в другом месте (облако, хранилище R2, GitHub), впиши сюда полный адрес, например "https://…/Mico.exe". */
   download: "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe",
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
-    { version: 2512, date: "2026-12-10", current: true,
+    { version: 2612, date: "2026-12-11", current: true,
+      ru: [
+        "Живая линза (Mico Lens): нажми Alt+Shift+L и обведи любую область экрана — встроенный локальный двуязычный Windows OCR (RU + EN) мгновенно читает текст, а компактная карточка рядом объясняет ошибку, переводит, вытаскивает текст или подсказывает решение без открытия чата.",
+        "Машина времени рабочего дня (локально и приватно): зашифрованная лента открытых окон, документов, папок и снимков дня без записи видео. Отвечает на вопросы («что я вчера открывал по учёбе?») и восстанавливает окна («верни окна, которые были до обеда»).",
+        "Умные функции для ПК: раскладка окон и рабочие сцены, микшер звука по приложениям, дробные таймеры выключения («1.5 часа», «полтора часа»), порядок в Загрузках и на Рабочем столе, конвертация фото и склейка PDF.",
+        "Глубокая оптимизация и единая иконка: в 2.4× ускорен анализ нагрузки ПК, сокращены лишние системные вызовы в трекере и проверках диска, а фирменная иконка Mico строго закреплена во всех окнах, трее и ярлыках."
+      ],
+      en: [
+        "Mico Lens: press Alt+Shift+L and drag over any screen area — built-in local bilingual Windows OCR (RU + EN) reads the text instantly while a compact floating card explains errors, translates, copies text or solves tasks right next to your selection.",
+        "Workday Time Machine (local & private): encrypted timeline of open windows, folders, documents and workspace snapshots with no video recording. Ask what you opened yesterday or restore windows from before lunch in one click.",
+        "Smart PC suite polish: window tiling & scenes, per-app audio mixer, fractional shutdown timers (1.5 hours), Downloads & Desktop organizer, image conversion and PDF merge.",
+        "Deep performance optimization & unified icon: 2.4× faster PC load sampling, 95% fewer background tracker calls, and one consistent official Mico icon across windows, tray and shortcuts."
+      ]
+    },
+    { version: 2512, date: "2026-12-10", current: false,
       ru: [
         "Умный агент Mico Flow: надёжный ввод русского и английского текста в любых приложениях Windows (Telegram, MAX, WhatsApp, браузеры), плавная прокрутка списков без ложных остановок и закреплённая панель «✓ Разрешить / ✕ Отклонить» прямо над полем ввода чата.",
         "Тёплый графитовый дизайн настроек: карточки и боковая панель переведены в чистый тёплый графит без синего оттенка, переработаны все анимации переключателей, детализированы зимний колпак Mico и праздничное оформление.",
