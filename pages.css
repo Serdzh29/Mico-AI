@@ -1,0 +1,17 @@
+@import url('type.css');
+:root{--f:Manrope,system-ui,sans-serif}
+html body{font-family:var(--f);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+html h1,html h2{letter-spacing:-.045em;line-height:1.13}
+html .brand{letter-spacing:-.045em;white-space:nowrap}
+.top{border-bottom:1px solid #ffffff14}
+html .top .r{display:flex;align-items:center}
+html .card{border-radius:24px}
+@media(max-width:420px){
+ html .top{padding-inline:12px;gap:4px}html .top .r{gap:6px}
+ html .top .btn.sm{font-size:12px;padding:8px 11px}
+ html .top .lang button{font-size:11px;padding:7px}
+ html .brand img{margin-right:5px!important}
+ html .top .brand{font-size:16px}
+}
+@media(max-width:355px){html .top .brand img{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,538 @@
+/* Modern Agent-grade orbital canvas + live interactive terminal controller
+   for #cloud (Mico Cloud) and #ultra (First Launch), synchronized with
+   native tabs and RU/EN language switching. */
+(() => {
+  'use strict'
+
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const isEn = () => document.documentElement.lang === 'en'
+
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+  const bz = (a, b, c, u) => {
+    const v = 1 - u
+    return v * v * a + 2 * v * u * b + u * u * c
+  }
+  const rgba = (rgb, a) => `rgba(${rgb[0] | 0},${rgb[1] | 0},${rgb[2] | 0},${a.toFixed(3)})`
+
+  function accentRgb() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--rgb').trim()
+    const parts = raw.split(',').map((s) => parseInt(s.trim(), 10))
+    return parts.length === 3 && parts.every((n) => !Number.isNaN(n)) ? parts : [255, 207, 163]
+  }
+
+  function hexRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '')
+    if (!m) return accentRgb()
+    const h = m[1]
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]
+  }
+
+  const SCENARIOS = {
+    cloud: {
+      ru: [
+        {
+          label: 'GigaChat-4-37B',
+          color: '#ffcfa3',
+          ask: '«Выдели решения, сроки и ответственных из заметок»',
+          steps: ['Разбираю заметки со встречи', 'Выделяю сроки и владельцев', 'Собираю готовый план'],
+          done: 'План готов к отправке',
+          tag: 'Готово ✓',
+        },
+        {
+          label: 'GigaChat-4-708B',
+          color: '#ff9f8a',
+          ask: '«Сравни два предложения: как изменится стоимость за год?»',
+          steps: ['Считываю цену и условия', 'Усиливаю глубину рассуждений', 'Считаю итоговую разницу за год'],
+          done: 'Сравнение с выводами готово',
+          tag: 'Анализ ✓',
+        },
+        {
+          label: 'GigaChat-3.5-Omni',
+          color: '#f6d365',
+          ask: '«Почему на этом графике резкий спад?»',
+          steps: ['Смотрю на прикреплённый скриншот', 'Сопоставляю оси и подписи', 'Объясняю причину скачка'],
+          done: 'Разбор изображения готов',
+          tag: 'Vision ✓',
+        },
+      ],
+      en: [
+        {
+          label: 'GigaChat-4-37B',
+          color: '#ffcfa3',
+          ask: '“List decisions, deadlines and owners from these notes”',
+          steps: ['Reading meeting notes', 'Extracting deadlines and owners', 'Building a structured plan'],
+          done: 'Action plan is ready',
+          tag: 'Done ✓',
+        },
+        {
+          label: 'GigaChat-4-708B',
+          color: '#ff9f8a',
+          ask: '“Compare both offers: how will the annual cost change?”',
+          steps: ['Reading pricing and terms', 'Increasing reasoning depth', 'Calculating annual difference'],
+          done: 'Comparison summary ready',
+          tag: 'Analysis ✓',
+        },
+        {
+          label: 'GigaChat-3.5-Omni',
+          color: '#f6d365',
+          ask: '“Why does this chart drop so sharply here?”',
+          steps: ['Inspecting attached screenshot', 'Checking axes and labels', 'Explaining the sudden drop'],
+          done: 'Visual breakdown ready',
+          tag: 'Vision ✓',
+        },
+      ],
+    },
+    ultra: {
+      ru: [
+        {
+          label: 'AI Studio',
+          color: '#ffcfa3',
+          ask: 'AI Studio → API-ключ → Создать',
+          steps: ['Открываю кабинет AI Studio', 'Создаю личный API-ключ', 'Копирую и не отправляю в чат'],
+          done: 'Ключ создан и скопирован',
+          tag: 'Шаг 1 ✓',
+        },
+        {
+          label: '••••  ••••  ••••',
+          color: '#ffad7a',
+          ask: 'Настройки → API-ключи → Добавить ключ',
+          steps: ['Ввожу название ключа', 'Вставляю ключ в поле настроек', 'Отправляю тестовый запрос'],
+          done: 'Подключение подтверждено',
+          tag: 'Проверено ✓',
+        },
+        {
+          label: 'Mico AI',
+          color: '#ffb98a',
+          ask: 'Настройки → Модели и ИИ · Голос и речь',
+          steps: ['Выбираю глубину рассуждений', 'Подбираю один из 6 голосов', 'Проверяю память и разрешения'],
+          done: 'Mico настроен под тебя',
+          tag: 'Готово ✓',
+        },
+      ],
+      en: [
+        {
+          label: 'AI Studio',
+          color: '#ffcfa3',
+          ask: 'AI Studio → API key → Create',
+          steps: ['Opening AI Studio dashboard', 'Creating a personal API key', 'Copying it safely outside chat'],
+          done: 'Key created and copied',
+          tag: 'Step 1 ✓',
+        },
+        {
+          label: '••••  ••••  ••••',
+          color: '#ffad7a',
+          ask: 'Settings → API keys → Add key',
+          steps: ['Entering a name for the key', 'Pasting it into settings', 'Sending a verification request'],
+          done: 'Connection verified',
+          tag: 'Verified ✓',
+        },
+        {
+          label: 'Mico AI',
+          color: '#ffb98a',
+          ask: 'Settings → Models and AI · Voice and speech',
+          steps: ['Choosing reasoning depth', 'Picking one of 6 voices', 'Checking memory and permissions'],
+          done: 'Mico is ready to work',
+          tag: 'Ready ✓',
+        },
+      ],
+    },
+  }
+
+  function mountStory(section) {
+    const id = section.id
+    const data = SCENARIOS[id]
+    if (!data) return
+
+    const pin = section.querySelector('.mx-pin')
+    const cv = section.querySelector('.mx-cv')
+    const ctx = cv ? cv.getContext('2d') : null
+    const tabs = [...section.querySelectorAll('.mx-tabs button')]
+    const steps = [...section.querySelectorAll('.mx-step')]
+    const nodes = [...section.querySelectorAll('.mx-node')]
+    const bars = [...section.querySelectorAll('.mx-steps b')]
+    const dots = [...section.querySelectorAll('.mx-steps i')]
+    const orbit = section.querySelector('.mx-orbit')
+    const modelName = section.querySelector('.mx-model-name')
+    const modelDot = section.querySelector('.mx-dot')
+    const counter = section.querySelector('.mx-counter')
+    const askEl = section.querySelector('.mx-ask')
+    const listItems = [...section.querySelectorAll('.mx-list li')]
+    const doneEl = section.querySelector('.mx-done')
+    const doneText = doneEl ? doneEl.querySelector('span') : null
+    const doneTag = doneEl ? doneEl.querySelector('.mx-done-tag') : null
+
+    let active = -1
+    let actTime = -99
+    let runId = 0
+    let timers = []
+    let visible = false
+    let rafId = 0
+    let cw = 0
+    let ch = 0
+    let cdpr = 0
+    let lastT = 0
+    let sparks = []
+    let waveTimer = 0
+
+    const stars = Array.from({ length: window.innerWidth < 960 ? 36 : 74 }, () => ({
+      a: Math.random() * Math.PI * 2,
+      r: 0.08 + Math.random() * 0.92,
+      s: 0.25 + Math.random() * 0.95,
+      z: Math.random(),
+    }))
+
+    function clearTimers() {
+      timers.forEach((t) => clearTimeout(t))
+      timers = []
+    }
+
+    function later(ms, fn, myRun) {
+      const t = setTimeout(() => {
+        if (myRun === runId) fn()
+      }, ms)
+      timers.push(t)
+    }
+
+    function triggerWave() {
+      if (reduce()) return
+      section.classList.remove('pulse')
+      void section.offsetWidth
+      section.classList.add('pulse')
+      clearTimeout(waveTimer)
+      waveTimer = setTimeout(() => section.classList.remove('pulse'), 1200)
+    }
+
+    function spawnSparks(cx, cy, colorHex) {
+      if (reduce()) return
+      const rgb = hexRgb(colorHex)
+      const count = window.innerWidth < 960 ? 18 : 34
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2
+        const vel = 85 + Math.random() * 300
+        sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, l: 1, c: rgb })
+      }
+    }
+
+    function corePoint(W, H) {
+      if (orbit && orbit.offsetParent && orbit.offsetWidth > 40 && orbit.offsetHeight > 40) {
+        const pr = pin.getBoundingClientRect()
+        const or = orbit.getBoundingClientRect()
+        return { x: or.left - pr.left + or.width / 2, y: or.top - pr.top + or.height / 2 }
+      }
+      return { x: W > 960 ? W * 0.72 : W * 0.5, y: W > 960 ? H * 0.34 : H * 0.62 }
+    }
+
+    function playTerminal(idx) {
+      clearTimers()
+      const myRun = ++runId
+      const lang = isEn() ? 'en' : 'ru'
+      const item = data[lang][idx]
+      if (!item) return
+
+      if (modelName) modelName.textContent = item.label
+      if (modelDot) modelDot.style.setProperty('--mx-c', item.color)
+      if (counter) counter.textContent = `0${idx + 1} / 0${data[lang].length}`
+      if (doneText) doneText.textContent = item.done
+      if (doneTag) doneTag.textContent = item.tag
+
+      listItems.forEach((li, k) => {
+        const sp = li.querySelector('span')
+        if (sp) sp.textContent = item.steps[k] || ''
+        li.classList.remove('on', 'ok')
+      })
+      if (doneEl) doneEl.classList.remove('on')
+
+      if (reduce()) {
+        if (askEl) askEl.textContent = item.ask
+        listItems.forEach((li) => li.classList.add('on', 'ok'))
+        if (doneEl) doneEl.classList.add('on')
+        return
+      }
+
+      if (askEl) askEl.textContent = ''
+      let pos = 0
+      const q = item.ask
+      const typeStep = () => {
+        if (myRun !== runId || !askEl) return
+        if (pos <= q.length) {
+          askEl.textContent = q.slice(0, pos++)
+          later(22, typeStep, myRun)
+        } else {
+          listItems.forEach((li, k) => {
+            later(180 + k * 420, () => li.classList.add('on'), myRun)
+            later(480 + k * 420, () => li.classList.add('ok'), myRun)
+          })
+          later(180 + listItems.length * 420 + 180, () => {
+            if (doneEl) doneEl.classList.add('on')
+          }, myRun)
+        }
+      }
+      later(60, typeStep, myRun)
+    }
+
+    function setActive(i, fromScroll = false) {
+      const clamped = Math.max(0, Math.min(tabs.length - 1, i))
+      if (clamped === active) return
+      const prev = active
+      active = clamped
+      actTime = performance.now() / 1000
+
+      tabs.forEach((tab, k) => {
+        const on = k === clamped
+        tab.setAttribute('aria-pressed', String(on))
+        tab.setAttribute('aria-selected', String(on))
+        tab.tabIndex = on ? 0 : -1
+        tab.classList.toggle('active', on)
+        if (steps[k]) steps[k].hidden = !on
+      })
+
+      nodes.forEach((n, k) => n.classList.toggle('act', k === clamped))
+
+      if (prev >= 0 && !reduce()) {
+        triggerWave()
+        if (pin) {
+          const cp = corePoint(pin.clientWidth, pin.clientHeight)
+          const item = data[isEn() ? 'en' : 'ru'][clamped]
+          if (item) spawnSparks(cp.x, cp.y, item.color)
+        }
+      }
+      if (visible || !fromScroll) playTerminal(clamped)
+    }
+
+    const distance = () => Math.max(1, section.offsetHeight - pin.offsetHeight)
+
+    function updateProgress() {
+      const rect = section.getBoundingClientRect()
+      const dist = distance()
+      const p = clamp(-rect.top / dist, 0, 0.9999)
+      bars.forEach((b, j) => {
+        b.style.transform = `scaleX(${clamp(p * tabs.length - j, 0, 1).toFixed(3)})`
+      })
+      const idx = Math.floor(p * tabs.length)
+      if (idx !== active) setActive(idx, true)
+    }
+
+    function jumpToStep(i) {
+      const dist = distance()
+      const targetTop = window.scrollY + section.getBoundingClientRect().top + (dist * (i + 0.5)) / tabs.length
+      setActive(i, false)
+      window.scrollTo({ top: targetTop, behavior: reduce() ? 'instant' : 'smooth' })
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => jumpToStep(i))
+      tab.addEventListener('keydown', (event) => {
+        let next
+        if (event.key === 'ArrowRight') next = (i + 1) % tabs.length
+        else if (event.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length
+        else if (event.key === 'Home') next = 0
+        else if (event.key === 'End') next = tabs.length - 1
+        else return
+        event.preventDefault()
+        jumpToStep(next)
+        tabs[next].focus({ preventScroll: true })
+      })
+    })
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const idx = parseInt(node.dataset.step || '0', 10)
+        jumpToStep(idx)
+      })
+    })
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => jumpToStep(i))
+    })
+
+    function drawFrame(nowMs) {
+      if (!visible || document.hidden || !ctx || !cv) {
+        rafId = 0
+        return
+      }
+      rafId = requestAnimationFrame(drawFrame)
+      const t = nowMs / 1000
+      const dt = Math.min(0.05, t - (lastT || t))
+      lastT = t
+
+      const W = cv.clientWidth
+      const H = cv.clientHeight
+      if (!W || !H) return
+      const dpr = window.innerWidth < 960 ? 1 : Math.min(1.5, window.devicePixelRatio || 1)
+      if (cw !== W || ch !== H || cdpr !== dpr) {
+        cw = W
+        ch = H
+        cdpr = dpr
+        cv.width = Math.round(W * dpr)
+        cv.height = Math.round(H * dpr)
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, W, H)
+
+      const acc = accentRgb()
+      const lang = isEn() ? 'en' : 'ru'
+      const curItem = data[lang][Math.max(0, active)] || data[lang][0]
+      const curRgb = hexRgb(curItem.color)
+      const cp = corePoint(W, H)
+      const since = Math.max(0, t - actTime)
+      const flash = Math.max(0, 1 - since / 0.9)
+
+      // Ambient nebula
+      const neb = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, Math.max(W, H) * 0.62)
+      neb.addColorStop(0, rgba(curRgb, 0.14 + 0.1 * flash))
+      neb.addColorStop(0.4, rgba(acc, 0.05))
+      neb.addColorStop(1, 'rgba(11,9,8,0)')
+      ctx.fillStyle = neb
+      ctx.fillRect(0, 0, W, H)
+
+      ctx.globalCompositeOperation = 'lighter'
+
+      // Luminous drifting star streaks
+      const maxR = Math.hypot(W, H) * 0.56
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i]
+        if (!reduce()) {
+          s.r += (0.015 + flash * 0.25) * s.s * dt
+          s.a += 0.02 * s.s * dt
+          if (s.r > 1) s.r = 0.06 + Math.random() * 0.2
+        }
+        const x = cp.x + Math.cos(s.a) * s.r * maxR
+        const y = cp.y + Math.sin(s.a) * s.r * maxR * 0.68
+        const tail = 0.008 + flash * 0.025
+        const x2 = cp.x + Math.cos(s.a) * (s.r + tail) * maxR
+        const y2 = cp.y + Math.sin(s.a) * (s.r + tail) * maxR * 0.68
+        ctx.strokeStyle = rgba(i % 3 === 0 ? curRgb : acc, 0.12 + 0.3 * s.z)
+        ctx.lineWidth = 0.6 + s.z * 1.15
+        ctx.beginPath()
+        ctx.moveTo(x, y)
+        ctx.lineTo(x2, y2)
+        ctx.stroke()
+      }
+
+      // Central orbital energy core (visible when orbit stage is shown)
+      if (orbit && orbit.offsetParent && W > 960) {
+        const baseR = 26 * (1 + 0.06 * Math.sin(t * 2.6)) * (1 + 0.22 * flash)
+        const glow = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, baseR * 4.2)
+        glow.addColorStop(0, `rgba(255,255,255,${(0.55 + 0.3 * flash).toFixed(3)})`)
+        glow.addColorStop(0.18, rgba(curRgb, 0.45 + 0.28 * flash))
+        glow.addColorStop(0.5, rgba(acc, 0.14))
+        glow.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.fillStyle = glow
+        ctx.beginPath()
+        ctx.arc(cp.x, cp.y, baseR * 4.2, 0, Math.PI * 2)
+        ctx.fill()
+
+        ctx.lineCap = 'round'
+        for (let k = 0; k < 3; k++) {
+          const rr = baseR * (1.35 + k * 0.52)
+          const sp = (k % 2 ? -1 : 1) * (0.45 + k * 0.22) * (reduce() ? 0 : t)
+          ctx.strokeStyle = rgba(k === 0 ? curRgb : acc, 0.36 + (k === 0 ? 0.25 : 0))
+          ctx.lineWidth = k === 0 ? 2 : 1.15
+          for (let seg = 0; seg < 3; seg++) {
+            const a0 = sp + seg * ((Math.PI * 2) / 3)
+            ctx.beginPath()
+            ctx.arc(cp.x, cp.y, rr, a0, a0 + 1.18)
+            ctx.stroke()
+          }
+        }
+
+        // Quadratic bezier energy beams from core to each node
+        const pr = pin.getBoundingClientRect()
+        nodes.forEach((node, i) => {
+          const nr = node.getBoundingClientRect()
+          if (!nr.width) return
+          const nx = nr.left - pr.left + nr.width / 2
+          const ny = nr.top - pr.top + nr.height / 2
+          const mx = (cp.x + nx) / 2 + (ny - cp.y) * 0.24
+          const my = (cp.y + ny) / 2 - (nx - cp.x) * 0.12
+          const isAct = i === active
+          const nRgb = hexRgb(node.style.getPropertyValue('--c').trim())
+
+          ctx.strokeStyle = isAct ? rgba(nRgb, 0.72) : rgba(acc, 0.2)
+          ctx.lineWidth = isAct ? 2 : 1
+          ctx.beginPath()
+          ctx.moveTo(cp.x, cp.y)
+          ctx.quadraticCurveTo(mx, my, nx, ny)
+          ctx.stroke()
+
+          // Continuous data pulse dot
+          const pu = ((reduce() ? 0.45 : t * 0.38) + i * 0.33) % 1
+          ctx.fillStyle = rgba(isAct ? nRgb : acc, isAct ? 0.85 : 0.48)
+          ctx.beginPath()
+          ctx.arc(bz(cp.x, mx, nx, pu), bz(cp.y, my, ny, pu), isAct ? 2.4 : 1.7, 0, Math.PI * 2)
+          ctx.fill()
+
+          // Shooting light comet + ripple on active transition
+          if (isAct && !reduce()) {
+            const travel = clamp(since / 0.52)
+            const ease = 1 - Math.pow(1 - travel, 3)
+            for (let tr = 0; tr < 6; tr++) {
+              const uu = Math.max(0, ease - tr * 0.03)
+              ctx.fillStyle = `rgba(255,255,255,${(0.92 * (1 - tr / 6)).toFixed(3)})`
+              ctx.beginPath()
+              ctx.arc(bz(cp.x, mx, nx, uu), bz(cp.y, my, ny, uu), 4.2 - tr * 0.55, 0, Math.PI * 2)
+              ctx.fill()
+            }
+            const rp = (since - 0.45) / 0.85
+            if (rp > 0 && rp < 1) {
+              ctx.strokeStyle = rgba(nRgb, 1 - rp)
+              ctx.lineWidth = 1.8
+              ctx.beginPath()
+              ctx.arc(nx, ny, 12 + rp * 54, 0, Math.PI * 2)
+              ctx.stroke()
+            }
+          }
+        })
+      }
+
+      // Sparks burst on switch
+      sparks = sparks.filter((p) => {
+        p.l -= dt * 1.15
+        if (p.l <= 0) return false
+        p.x += p.vx * dt
+        p.y += p.vy * dt
+        const drag = Math.pow(0.08, dt)
+        p.vx *= drag
+        p.vy *= drag
+        ctx.fillStyle = rgba(p.c, p.l)
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, 1.2 + p.l * 2.1, 0, Math.PI * 2)
+        ctx.fill()
+        return true
+      })
+
+      ctx.globalCompositeOperation = 'source-over'
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nowVis = entries[0].isIntersecting
+        if (nowVis === visible) return
+        visible = nowVis
+        if (visible) {
+          lastT = 0
+          playTerminal(Math.max(0, active))
+          if (!rafId) rafId = requestAnimationFrame(drawFrame)
+        } else {
+          clearTimers()
+        }
+      },
+      { threshold: 0 }
+    )
+    io.observe(section)
+
+    document.querySelectorAll('.lang button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (active >= 0) playTerminal(active)
+        }, 0)
+      })
+    })
+
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    window.addEventListener('resize', updateProgress, { passive: true })
+    setActive(0, true)
+    updateProgress()
+  }
+
+  document.querySelectorAll('.mx-story').forEach(mountStory)
+})()

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#10141e" name="theme-color"/><title>Mico Companion · Архив / Archive</title>
+<link href="favicon.svg" rel="icon"/>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:740px;padding:32px 20px 70px;background:radial-gradient(ellipse at top right,#513c2f,transparent 380px),#1e1510;color:#f8f6f1;font:16px/1.55 system-ui;min-height:100vh}
+header{display:flex;align-items:center;gap:12px}a{color:inherit;text-decoration:none}header button{margin-left:auto}h1{font-size:clamp(34px,8vw,60px);letter-spacing:-.05em;line-height:1.04;margin:36px 0 16px}
+p,small{color:#d2cbc6}section,article{background:#ffffff08;border:1px solid #ffffff1a;border-radius:22px;padding:18px;margin:17px 0}
+article{white-space:pre-wrap;overflow-wrap:anywhere}article b{display:block;color:#ffcfaa;font-size:13px}
+article.user{background:#ffcfaa14;margin-left:10%}
+button,label{font:600 14px system-ui;background:#ffffff0e;color:inherit;padding:12px 16px;border:1px solid #ffffff26;border-radius:16px;cursor:pointer;display:inline-block}label,#save{background:#ffcfaa;color:#231610}
+textarea{display:block;border:1px solid #ffffff24;background:#110c0966;color:inherit;font:inherit;width:100%;margin:12px 0;padding:14px;border-radius:14px;resize:vertical;min-height:140px}#messages:empty{display:none}#messages{max-height:56vh;overflow:auto}
+</style><link href="pages.css" rel="stylesheet"/><meta content="noindex" name="robots"/></head>
+<body><header><img alt="" src="favicon-48.png" width="38"/><a href="./">Mico AI — Reborn</a><button id="lang">EN</button></header>
+<h1>Mico Companion · Archive</h1>
+<p data-en="Open a chat exported as JSON in an earlier version. This web archive is separate from the native iPhone client.">Здесь можно прочитать чат, сохранённый в JSON в прежней версии. Этот веб-архив не заменяет нативный клиент для iPhone.</p>
+<label data-en="Open chat" for="file" tabindex="0">Открыть чат</label> <input accept=".json,application/json" hidden="" id="file" type="file"/>
+<button data-en="Clear" id="clear">Очистить</button>
+<p id="status" role="status"></p><div id="messages"></div>
+<section><strong data-en="Note for your computer">Заметка для компьютера</strong>
+<textarea id="note" maxlength="50000"></textarea><button data-en="Save note" id="save">Сохранить заметку</button>
+<p data-en="Notes download as separate files. To continue in Mico, copy the text into a chat on your PC.">Скачанная заметка сохраняется отдельным файлом. Чтобы продолжить в Mico, скопируй текст в чат на ПК.</p></section>
+<small data-en="Files are processed in this tab. The downloaded JSON is not encrypted. No automatic sync.">Файлы обрабатываются в этой вкладке. Скачанный JSON не зашифрован. Автоматической синхронизации нет.</small>
+<script>
+const $=id=>document.getElementById(id)
+let en=false
+function toggle(){en=!en;document.documentElement.lang=en?'en':'ru';$('lang').textContent=en?'RU':'EN'
+document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.ru??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.ru})}
+$('lang').onclick=toggle
+if(location.search.includes('lang=en'))toggle()
+document.querySelector('label').onkeydown=e=>{if(e.key==='Enter')$('file').click()}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+ if(file.size>50000000)throw Error()
+ const d=JSON.parse(await file.text())
+ if(d.format!=='mico-2812'||!Array.isArray(d.messages))throw Error()
+ const items=d.messages.slice(-100).map(row=>{
+ const el=document.createElement('article'),who=document.createElement('b')
+ who.textContent=row.role==='user'?(en?'You':'Ты'):'Mico';el.className=row.role==='user'?'user':'mico'
+ el.append(who,document.createTextNode(String(row.text)));return el})
+ $('messages').replaceChildren(...items);$('status').textContent=file.name+' · '+items.length
+ }catch{$('status').textContent=en?'Invalid chat file':'Не удалось прочитать чат'}
+}
+$('clear').onclick=()=>{$('messages').replaceChildren();$('status').textContent='';$('file').value='';$('note').value=''}
+$('save').onclick=()=>{const text=$('note').value.trim();if(!text)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'mico-note',text})],{type:'application/json'}));a.download='Mico-note.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+</script></body></html>
