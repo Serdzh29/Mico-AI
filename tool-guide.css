@@ -25,7 +25,7 @@
 #ucmp .tg-heading-slot { min-width: 0; margin: 0; font: inherit; }
 #ucmp .tg-heading-slot.tg-1 { grid-column:1; grid-row:1; }
 #ucmp .tg-heading-slot.tg-2 { grid-column:2; grid-row:1; }
-#ucmp .tg-row:last-child .tg-heading-slot { grid-column:1/-1; }
+#ucmp .tg-row:last-child .tg-heading-slot:only-of-type { grid-column:1/-1; }
 #ucmp .tg-trigger {
   text-align: left; width:100%; min-height: 76px; height:100%; border:1px solid var(--tg-line); border-radius: 13px;
   background:var(--tg-surface); color: #f0eef2; cursor:pointer; padding: 13px 15px; display:flex; align-items:center; gap:13px;
@@ -165,3 +165,10 @@
   #ucmp .tg-demo.is-playing *, #ucmp .tg-trigger:active { animation:none!important; transform:none; }
   #ucmp .tg-replay { visibility:hidden; }
 }
+
+/* A deliberately non-scannable, static mockup: no network/code is exposed. */
+#ucmp .tg-phone-connect { display:flex; flex:1; align-items:center; justify-content:space-between; gap:7px; min-width:0; }
+#ucmp .tg-phone-connect > div { display:grid; gap:3px; min-width:0; }
+#ucmp .tg-qr-illustration { display:flex; align-items:center; gap:13px; padding:13px; min-height:82px; background:var(--tg-accent-bg); border:1px solid var(--tg-accent-line); border-radius:8px; color:var(--tg-accent); }
+#ucmp .tg-qr-illustration svg { width:48px; height:48px; flex:none; }
+#ucmp .tg-qr-illustration > div { display:grid; gap:4px; }

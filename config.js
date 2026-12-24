@@ -35,7 +35,7 @@ window.MICOSITE = {
     "«Мой день» показывает сводку по программам. «Машина времени» позволяет выбрать дату, искать и сохранять снимки окон и папок.",
     "База знаний показывает ход индексации и причины пропуска файлов. Для обновления результатов после изменений повтори индексацию.",
     "Права на просмотр экрана и ввод для агента настраиваются отдельно. Постоянные разрешения можно отозвать.",
-    "Из каталога убран «Телефон». Осталось 17 инструментов по Ctrl+J. Сохранённые ранее JSON можно прочитать в архивном Companion."
+    "В предварительной сборке 2812 по Ctrl+J доступны 17 инструментов Windows и «Телефон», ведущий в настройки «iPhone по Wi-Fi» для закрытого тестирования. Публичная 2612 не включает это подключение; старые JSON по-прежнему читаются в архивном Companion."
   ],
   "en": [
     "Mico starts a new conversation and can pick up today’s discussions or yesterday’s topics at the start of the day.",
@@ -60,7 +60,7 @@ window.MICOSITE = {
     "My Day summarizes app use. Time Machine lets you pick a date, search and save window and folder snapshots.",
     "Knowledge Base shows progress and reasons for skipped files. Reindex after changes.",
     "Agent screen and input permissions are separate. Persistent access can be revoked.",
-    "Phone has been removed. Ctrl+J opens 17 tools. The legacy Companion reader still opens old JSON exports."
+    "The 2812 preview catalogue has 17 Windows tools and Phone, which opens iPhone over Wi-Fi settings for private testing. The public 2612 release does not provide this connection; the legacy Companion reader still opens old JSON exports."
   ]
 },
     { version: 2712, date: "2026-12-17", preview: true,
