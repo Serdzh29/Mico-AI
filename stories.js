@@ -4,7 +4,8 @@
 (() => {
   'use strict'
 
-  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const reduce = () => motion.matches
   const isEn = () => document.documentElement.lang === 'en'
 
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
@@ -145,12 +146,13 @@
 
     const pin = section.querySelector('.mx-pin')
     const cv = section.querySelector('.mx-cv')
-    const ctx = cv ? cv.getContext('2d') : null
+    const ctx = cv ? cv.getContext('2d', { alpha: true }) : null
     const tabs = [...section.querySelectorAll('.mx-tabs button')]
     const steps = [...section.querySelectorAll('.mx-step')]
     const nodes = [...section.querySelectorAll('.mx-node')]
     const bars = [...section.querySelectorAll('.mx-steps b')]
     const dots = [...section.querySelectorAll('.mx-steps i')]
+    const wave = section.querySelector('.mx-wave')
     const orbit = section.querySelector('.mx-orbit')
     const modelName = section.querySelector('.mx-model-name')
     const modelDot = section.querySelector('.mx-dot')
@@ -160,11 +162,25 @@
     const doneEl = section.querySelector('.mx-done')
     const doneText = doneEl ? doneEl.querySelector('span') : null
     const doneTag = doneEl ? doneEl.querySelector('.mx-done-tag') : null
+    if (!pin || !tabs.length) return
+
+    const storyCopy = document.createElement('div')
+    storyCopy.className = 'mx-step-stack'
+    if (steps.length) {
+      steps[0].before(storyCopy)
+      steps.forEach((step) => storyCopy.appendChild(step))
+    }
+    const typed = document.createElement('span')
+    typed.className = 'mx-typing'
+    if (askEl) askEl.replaceChildren(typed)
+
+    const nodeColors = nodes.map((node) => hexRgb(node.style.getPropertyValue('--c').trim()))
+    const scenarioColors = data.ru.map((item) => hexRgb(item.color))
 
     let active = -1
     let actTime = -99
     let runId = 0
-    let timers = []
+    const timers = new Set()
     let visible = false
     let rafId = 0
     let cw = 0
@@ -172,9 +188,19 @@
     let cdpr = 0
     let lastT = 0
     let sparks = []
-    let waveTimer = 0
+    let waveAnim = null
+    let jump = null
+    let jumpTimer = 0
+    let progressRAF = 0
+    let geometryDirty = true
+    let geometry = null
+    let backdrop = null
+    let colorCache = null
+    let lastProgress = -1
+    let lastAccent = ''
+    const compact = window.matchMedia('(max-width: 960px)')
 
-    const stars = Array.from({ length: window.innerWidth < 960 ? 36 : 74 }, () => ({
+    const stars = Array.from({ length: 60 }, () => ({
       a: Math.random() * Math.PI * 2,
       r: 0.08 + Math.random() * 0.92,
       s: 0.25 + Math.random() * 0.95,
@@ -182,30 +208,33 @@
     }))
 
     function clearTimers() {
-      timers.forEach((t) => clearTimeout(t))
-      timers = []
+      timers.forEach(clearTimeout)
+      timers.clear()
     }
 
     function later(ms, fn, myRun) {
       const t = setTimeout(() => {
+        timers.delete(t)
         if (myRun === runId) fn()
       }, ms)
-      timers.push(t)
+      timers.add(t)
     }
 
     function triggerWave() {
-      if (reduce()) return
-      section.classList.remove('pulse')
-      void section.offsetWidth
-      section.classList.add('pulse')
-      clearTimeout(waveTimer)
-      waveTimer = setTimeout(() => section.classList.remove('pulse'), 1200)
+      if (reduce() || !wave?.animate) return
+      waveAnim?.cancel()
+      // WAAPI restarts the pulse without removing/re-adding a class or forcing layout.
+      waveAnim = wave.animate([
+        { opacity: 0.9, transform: 'scale(0.12)' },
+        { opacity: 0, transform: 'scale(2.8)' },
+      ], { duration: 850, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
     }
 
-    function spawnSparks(cx, cy, colorHex) {
+    function spawnSparks(cx, cy, rgb) {
       if (reduce()) return
-      const rgb = hexRgb(colorHex)
-      const count = window.innerWidth < 960 ? 18 : 34
+      // Only the most recent burst matters during fast switching.
+      sparks = []
+      const count = compact.matches ? 14 : 26
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2
         const vel = 85 + Math.random() * 300
@@ -213,16 +242,56 @@
       }
     }
 
-    function corePoint(W, H) {
-      if (orbit && orbit.offsetParent && orbit.offsetWidth > 40 && orbit.offsetHeight > 40) {
-        const pr = pin.getBoundingClientRect()
-        const or = orbit.getBoundingClientRect()
-        return { x: or.left - pr.left + or.width / 2, y: or.top - pr.top + or.height / 2 }
+    function measure() {
+      if (!geometryDirty && geometry) return geometry
+      // Batch all layout reads. Canvas frames use only this cached geometry.
+      const W = cv?.clientWidth || pin.clientWidth
+      const H = cv?.clientHeight || pin.clientHeight
+      const sectionRect = section.getBoundingClientRect()
+      const pinRect = pin.getBoundingClientRect()
+      const orbitRect = orbit?.getBoundingClientRect()
+      const hasOrbit = !!(orbitRect && orbitRect.width > 40 && orbitRect.height > 40)
+      const cp = hasOrbit
+        ? { x: orbitRect.left - pinRect.left + orbitRect.width / 2, y: orbitRect.top - pinRect.top + orbitRect.height / 2 }
+        : { x: W > 960 ? W * 0.72 : W * 0.5, y: W > 960 ? H * 0.34 : H * 0.62 }
+      const nodePoints = hasOrbit && W > 960 ? nodes.map((node, i) => {
+        const r = node.getBoundingClientRect()
+        return r.width ? { x: r.left - pinRect.left + r.width / 2, y: r.top - pinRect.top + r.height / 2, i } : null
+      }).filter(Boolean) : []
+      geometry = {
+        W, H, cp, nodePoints,
+        top: sectionRect.top + window.scrollY,
+        dist: Math.max(1, sectionRect.height - pinRect.height),
+        dpr: Math.min(compact.matches ? 0.9 : 1, window.devicePixelRatio || 1),
       }
-      return { x: W > 960 ? W * 0.72 : W * 0.5, y: W > 960 ? H * 0.34 : H * 0.62 }
+      geometryDirty = false
+      backdrop = null
+      return geometry
     }
 
-    function playTerminal(idx) {
+    function requestMeasure() {
+      geometryDirty = true
+      scheduleProgress()
+      if (visible && !document.hidden && !rafId) rafId = requestAnimationFrame(drawFrame)
+    }
+
+    function getColors() {
+      // Accent is set by a user action, not an animation. Read computed styles once.
+      const accentKey = document.documentElement.style.getPropertyValue('--rgb')
+      if (!colorCache || accentKey !== lastAccent || colorCache.active !== active) {
+        const acc = accentRgb()
+        const curRgb = scenarioColors[Math.max(0, active)] || acc
+        colorCache = {
+          active, acc, curRgb,
+          starStyles: stars.map((star, i) => rgba(i % 3 === 0 ? curRgb : acc, 0.12 + 0.3 * star.z)),
+        }
+        lastAccent = accentKey
+        backdrop = null
+      }
+      return colorCache
+    }
+
+    function playTerminal(idx, animate = !reduce()) {
       clearTimers()
       const myRun = ++runId
       const lang = isEn() ? 'en' : 'ru'
@@ -242,27 +311,32 @@
       })
       if (doneEl) doneEl.classList.remove('on')
 
-      if (reduce()) {
-        if (askEl) askEl.textContent = item.ask
+      if (askEl) {
+        // Reserve the complete prompt's line wraps so typing never resizes the terminal.
+        askEl.dataset.reserve = item.ask + '  '
+        typed.textContent = animate ? '' : item.ask
+      }
+      if (!animate || reduce()) {
         listItems.forEach((li) => li.classList.add('on', 'ok'))
         if (doneEl) doneEl.classList.add('on')
         return
       }
 
-      if (askEl) askEl.textContent = ''
-      let pos = 0
       const q = item.ask
+      let pos = 0
+      const started = performance.now() + 60
       const typeStep = () => {
         if (myRun !== runId || !askEl) return
-        if (pos <= q.length) {
-          askEl.textContent = q.slice(0, pos++)
-          later(22, typeStep, myRun)
+        const target = Math.min(q.length, Math.max(0, Math.floor((performance.now() - started) / 22) + 1))
+        if (target !== pos) { pos = target; typed.textContent = q.slice(0, pos) }
+        if (pos < q.length) {
+          later(40, typeStep, myRun)
         } else {
           listItems.forEach((li, k) => {
-            later(180 + k * 420, () => li.classList.add('on'), myRun)
-            later(480 + k * 420, () => li.classList.add('ok'), myRun)
+            later(160 + k * 380, () => li.classList.add('on'), myRun)
+            later(420 + k * 380, () => li.classList.add('ok'), myRun)
           })
-          later(180 + listItems.length * 420 + 180, () => {
+          later(200 + listItems.length * 380, () => {
             if (doneEl) doneEl.classList.add('on')
           }, myRun)
         }
@@ -270,10 +344,11 @@
       later(60, typeStep, myRun)
     }
 
-    function setActive(i, fromScroll = false) {
+    function setActive(i, animate = true) {
       const clamped = Math.max(0, Math.min(tabs.length - 1, i))
       if (clamped === active) return
       const prev = active
+      const g = measure()
       active = clamped
       actTime = performance.now() / 1000
 
@@ -283,40 +358,64 @@
         tab.setAttribute('aria-selected', String(on))
         tab.tabIndex = on ? 0 : -1
         tab.classList.toggle('active', on)
-        if (steps[k]) steps[k].hidden = !on
+        if (steps[k]) {
+          steps[k].hidden = !on
+          steps[k].setAttribute('aria-hidden', String(!on))
+        }
       })
 
       nodes.forEach((n, k) => n.classList.toggle('act', k === clamped))
-
-      if (prev >= 0 && !reduce()) {
+      if (visible && animate && prev >= 0 && !reduce()) {
         triggerWave()
-        if (pin) {
-          const cp = corePoint(pin.clientWidth, pin.clientHeight)
-          const item = data[isEn() ? 'en' : 'ru'][clamped]
-          if (item) spawnSparks(cp.x, cp.y, item.color)
-        }
+        spawnSparks(g.cp.x, g.cp.y, scenarioColors[clamped])
       }
-      if (visible || !fromScroll) playTerminal(clamped)
+      playTerminal(clamped, visible && animate && !reduce())
+      geometryDirty = true
+      if (visible && !rafId) rafId = requestAnimationFrame(drawFrame)
     }
 
-    const distance = () => Math.max(1, section.offsetHeight - pin.offsetHeight)
-
     function updateProgress() {
-      const rect = section.getBoundingClientRect()
-      const dist = distance()
-      const p = clamp(-rect.top / dist, 0, 0.9999)
-      bars.forEach((b, j) => {
-        b.style.transform = `scaleX(${clamp(p * tabs.length - j, 0, 1).toFixed(3)})`
-      })
+      progressRAF = 0
+      if (!visible && !jump) return
+      const g = measure()
+      const p = clamp((window.scrollY - g.top) / g.dist, 0, 0.9999)
+      if (Math.abs(p - lastProgress) > 0.0004) {
+        lastProgress = p
+        bars.forEach((b, j) => {
+          b.style.transform = `scaleX(${clamp(p * tabs.length - j, 0, 1).toFixed(3)})`
+        })
+      }
+      // A click changes the selection immediately. Smooth scrolling through
+      // intervening indices must not restart their terminal/particles.
+      if (jump) {
+        if (Math.abs(window.scrollY - jump.top) < 3 || performance.now() > jump.expires) { jump = null; clearTimeout(jumpTimer) }
+        else return
+      }
       const idx = Math.floor(p * tabs.length)
       if (idx !== active) setActive(idx, true)
     }
 
+    function scheduleProgress() {
+      if (!progressRAF && (visible || jump)) progressRAF = requestAnimationFrame(updateProgress)
+    }
+
+    function cancelJump() {
+      if (!jump) return
+      jump = null
+      clearTimeout(jumpTimer)
+      scheduleProgress()
+    }
+
     function jumpToStep(i) {
-      const dist = distance()
-      const targetTop = window.scrollY + section.getBoundingClientRect().top + (dist * (i + 0.5)) / tabs.length
-      setActive(i, false)
-      window.scrollTo({ top: targetTop, behavior: reduce() ? 'instant' : 'smooth' })
+      const g = measure()
+      const top = g.top + (g.dist * (i + 0.5)) / tabs.length
+      // The newest input replaces any pending browser scroll, not a queued sequence.
+      jump = { top, expires: performance.now() + 1600 }
+      clearTimeout(jumpTimer)
+      jumpTimer = setTimeout(cancelJump, 1650)
+      setActive(i, true)
+      window.scrollTo({ top, behavior: reduce() ? 'instant' : 'smooth' })
+      scheduleProgress()
     }
 
     tabs.forEach((tab, i) => {
@@ -344,53 +443,50 @@
     })
 
     function drawFrame(nowMs) {
-      if (!visible || document.hidden || !ctx || !cv) {
-        rafId = 0
-        return
-      }
-      rafId = requestAnimationFrame(drawFrame)
+      rafId = 0
+      if (!visible || document.hidden || !ctx || !cv) return
+      const still = reduce()
       const t = nowMs / 1000
-      const dt = Math.min(0.05, t - (lastT || t))
+      const interval = compact.matches ? 1 / 30 : 1 / 60
+      if (!still && lastT && t - lastT < interval - 0.002) {
+        rafId = requestAnimationFrame(drawFrame); return
+      }
+      const dt = Math.min(0.07, t - (lastT || t))
       lastT = t
-
-      const W = cv.clientWidth
-      const H = cv.clientHeight
+      const { W, H, cp, dpr, nodePoints } = measure()
       if (!W || !H) return
-      const dpr = window.innerWidth < 960 ? 1 : Math.min(1.5, window.devicePixelRatio || 1)
       if (cw !== W || ch !== H || cdpr !== dpr) {
-        cw = W
-        ch = H
-        cdpr = dpr
+        cw = W; ch = H; cdpr = dpr
         cv.width = Math.round(W * dpr)
         cv.height = Math.round(H * dpr)
+        backdrop = null
       }
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, W, H)
 
-      const acc = accentRgb()
-      const lang = isEn() ? 'en' : 'ru'
-      const curItem = data[lang][Math.max(0, active)] || data[lang][0]
-      const curRgb = hexRgb(curItem.color)
-      const cp = corePoint(W, H)
-      const since = Math.max(0, t - actTime)
+      const { acc, curRgb, starStyles } = getColors()
+      const since = still ? 10 : Math.max(0, t - actTime)
       const flash = Math.max(0, 1 - since / 0.9)
 
-      // Ambient nebula
-      const neb = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, Math.max(W, H) * 0.62)
-      neb.addColorStop(0, rgba(curRgb, 0.14 + 0.1 * flash))
-      neb.addColorStop(0.4, rgba(acc, 0.05))
-      neb.addColorStop(1, 'rgba(11,9,8,0)')
-      ctx.fillStyle = neb
+      // Cache the fullscreen gradient; only the glow intensity animates.
+      if (!backdrop) {
+        backdrop = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, Math.max(W, H) * 0.62)
+        backdrop.addColorStop(0, rgba(curRgb, 0.22))
+        backdrop.addColorStop(0.4, rgba(acc, 0.075))
+        backdrop.addColorStop(1, 'rgba(11,9,8,0)')
+      }
+      ctx.globalAlpha = 0.65 + 0.35 * flash
+      ctx.fillStyle = backdrop
       ctx.fillRect(0, 0, W, H)
+      ctx.globalAlpha = 1
 
       ctx.globalCompositeOperation = 'lighter'
 
       // Luminous drifting star streaks
       const maxR = Math.hypot(W, H) * 0.56
-      for (let i = 0; i < stars.length; i++) {
+      for (let i = 0, count = compact.matches ? 28 : stars.length; i < count; i++) {
         const s = stars[i]
-        if (!reduce()) {
+        if (!still) {
           s.r += (0.015 + flash * 0.25) * s.s * dt
           s.a += 0.02 * s.s * dt
           if (s.r > 1) s.r = 0.06 + Math.random() * 0.2
@@ -400,7 +496,7 @@
         const tail = 0.008 + flash * 0.025
         const x2 = cp.x + Math.cos(s.a) * (s.r + tail) * maxR
         const y2 = cp.y + Math.sin(s.a) * (s.r + tail) * maxR * 0.68
-        ctx.strokeStyle = rgba(i % 3 === 0 ? curRgb : acc, 0.12 + 0.3 * s.z)
+        ctx.strokeStyle = starStyles[i]
         ctx.lineWidth = 0.6 + s.z * 1.15
         ctx.beginPath()
         ctx.moveTo(x, y)
@@ -409,8 +505,8 @@
       }
 
       // Central orbital energy core (visible when orbit stage is shown)
-      if (orbit && orbit.offsetParent && W > 960) {
-        const baseR = 26 * (1 + 0.06 * Math.sin(t * 2.6)) * (1 + 0.22 * flash)
+      if (nodePoints.length) {
+        const baseR = 26 * (1 + 0.06 * Math.sin((still ? 0 : t) * 2.6)) * (1 + 0.22 * flash)
         const glow = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, baseR * 4.2)
         glow.addColorStop(0, `rgba(255,255,255,${(0.55 + 0.3 * flash).toFixed(3)})`)
         glow.addColorStop(0.18, rgba(curRgb, 0.45 + 0.28 * flash))
@@ -424,7 +520,7 @@
         ctx.lineCap = 'round'
         for (let k = 0; k < 3; k++) {
           const rr = baseR * (1.35 + k * 0.52)
-          const sp = (k % 2 ? -1 : 1) * (0.45 + k * 0.22) * (reduce() ? 0 : t)
+          const sp = (k % 2 ? -1 : 1) * (0.45 + k * 0.22) * (still ? 0 : t)
           ctx.strokeStyle = rgba(k === 0 ? curRgb : acc, 0.36 + (k === 0 ? 0.25 : 0))
           ctx.lineWidth = k === 0 ? 2 : 1.15
           for (let seg = 0; seg < 3; seg++) {
@@ -436,16 +532,11 @@
         }
 
         // Quadratic bezier energy beams from core to each node
-        const pr = pin.getBoundingClientRect()
-        nodes.forEach((node, i) => {
-          const nr = node.getBoundingClientRect()
-          if (!nr.width) return
-          const nx = nr.left - pr.left + nr.width / 2
-          const ny = nr.top - pr.top + nr.height / 2
+        nodePoints.forEach(({ x: nx, y: ny, i }) => {
           const mx = (cp.x + nx) / 2 + (ny - cp.y) * 0.24
           const my = (cp.y + ny) / 2 - (nx - cp.x) * 0.12
           const isAct = i === active
-          const nRgb = hexRgb(node.style.getPropertyValue('--c').trim())
+          const nRgb = nodeColors[i]
 
           ctx.strokeStyle = isAct ? rgba(nRgb, 0.72) : rgba(acc, 0.2)
           ctx.lineWidth = isAct ? 2 : 1
@@ -455,14 +546,14 @@
           ctx.stroke()
 
           // Continuous data pulse dot
-          const pu = ((reduce() ? 0.45 : t * 0.38) + i * 0.33) % 1
+          const pu = ((still ? 0.45 : t * 0.38) + i * 0.33) % 1
           ctx.fillStyle = rgba(isAct ? nRgb : acc, isAct ? 0.85 : 0.48)
           ctx.beginPath()
           ctx.arc(bz(cp.x, mx, nx, pu), bz(cp.y, my, ny, pu), isAct ? 2.4 : 1.7, 0, Math.PI * 2)
           ctx.fill()
 
           // Shooting light comet + ripple on active transition
-          if (isAct && !reduce()) {
+          if (isAct && !still && since < 1.3) {
             const travel = clamp(since / 0.52)
             const ease = 1 - Math.pow(1 - travel, 3)
             for (let tr = 0; tr < 6; tr++) {
@@ -501,37 +592,87 @@
       })
 
       ctx.globalCompositeOperation = 'source-over'
+      // The reduced-motion view renders once per state or layout change.
+      if (!still) rafId = requestAnimationFrame(drawFrame)
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        const nowVis = entries[0].isIntersecting
-        if (nowVis === visible) return
-        visible = nowVis
-        if (visible) {
-          lastT = 0
-          playTerminal(Math.max(0, active))
-          if (!rafId) rafId = requestAnimationFrame(drawFrame)
-        } else {
-          clearTimers()
-        }
-      },
-      { threshold: 0 }
-    )
-    io.observe(section)
+    function syncVisibility(nowVis) {
+      if (nowVis === visible) return
+      visible = nowVis
+      section.classList.toggle('mx-visible', visible)
+      if (visible) {
+        lastT = 0
+        requestMeasure()
+        const before = active
+        updateProgress()
+        if (before === active) playTerminal(Math.max(0, active), !reduce())
+        if (!rafId) rafId = requestAnimationFrame(drawFrame)
+      } else {
+        clearTimers()
+        waveAnim?.cancel()
+        sparks = []
+        jump = null
+        clearTimeout(jumpTimer)
+        if (rafId) cancelAnimationFrame(rafId)
+        if (progressRAF) cancelAnimationFrame(progressRAF)
+        rafId = progressRAF = 0
+      }
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[0]
+      syncVisibility(e.isIntersecting && e.intersectionRatio > 0.015)
+    }, { threshold: [0, 0.015] })
+    io.observe(pin)
+
+    new ResizeObserver(requestMeasure).observe(pin)
+    const grid = section.querySelector('.mx-grid')
+    if (grid) new ResizeObserver(requestMeasure).observe(grid)
+    const main = document.querySelector('main')
+    if (main) new ResizeObserver(requestMeasure).observe(main)
 
     document.querySelectorAll('.lang button').forEach((btn) => {
       btn.addEventListener('click', () => {
         setTimeout(() => {
-          if (active >= 0) playTerminal(active)
+          requestMeasure()
+          if (active >= 0) playTerminal(active, visible && !document.hidden && !reduce())
         }, 0)
       })
     })
+    document.querySelectorAll('.sw').forEach((btn) => btn.addEventListener('click', () => {
+      setTimeout(requestMeasure, 650)
+    }))
 
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress, { passive: true })
-    setActive(0, true)
-    updateProgress()
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimers()
+        if (rafId) cancelAnimationFrame(rafId)
+        rafId = 0
+      } else if (visible) {
+        lastT = 0
+        playTerminal(Math.max(0, active), false)
+        requestMeasure()
+      }
+    })
+    motion.addEventListener('change', () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      rafId = 0
+      lastT = 0
+      waveAnim?.cancel()
+      sparks = []
+      playTerminal(Math.max(0, active), visible && !reduce())
+      requestMeasure()
+    })
+    ;['wheel', 'touchstart'].forEach((name) => window.addEventListener(name, cancelJump, { passive: true }))
+    window.addEventListener('pointerdown', (event) => {
+      if (jump && !section.contains(event.target)) cancelJump()
+    }, { passive: true })
+    window.addEventListener('keydown', (event) => {
+      if (jump && !section.contains(event.target) && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) cancelJump()
+    })
+    window.addEventListener('scroll', scheduleProgress, { passive: true })
+    window.addEventListener('resize', requestMeasure, { passive: true })
+    setActive(0, false)
   }
 
   document.querySelectorAll('.mx-story').forEach(mountStory)

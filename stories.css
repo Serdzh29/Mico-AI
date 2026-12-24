@@ -28,6 +28,7 @@
   padding: clamp(78px, 10vh, 106px) clamp(20px, 7vw, 110px) clamp(48px, 7vh, 72px);
   overflow: hidden;
   background: var(--bg, #0b0908);
+  contain: paint;
 }
 
 .mx-cv {
@@ -76,14 +77,6 @@
     inset 0 0 40px rgba(var(--rgb, 255, 207, 163), 0.35);
   opacity: 0;
 }
-.mx-story.pulse .mx-wave {
-  animation: mxShock 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes mxShock {
-  0% { opacity: 0.9; transform: scale(0.12); }
-  100% { opacity: 0; transform: scale(2.8); }
-}
-
 /* 2-column layout */
 .mx-grid {
   position: relative;
@@ -183,6 +176,20 @@
 }
 .mx-tabs button:focus-visible { outline: 2px solid var(--acc, #ffcfa3); outline-offset: 2px; }
 
+.mx-step-stack {
+  display: grid;
+  min-width: 0;
+}
+.mx-step-stack .mx-step {
+  grid-area: 1 / 1;
+}
+.mx-step-stack .mx-step[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mx-step-stack .mx-step[hidden] > * { animation: none; }
+
 .mx-step {
   margin-top: 26px;
 }
@@ -220,6 +227,8 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+
+.mx-story:not(.mx-visible) * { animation-play-state: paused; }
 
 /* Progress segments */
 .mx-steps {
@@ -431,8 +440,15 @@
   min-height: 46px;
   line-height: 1.45;
   word-break: break-word;
+  display: grid;
 }
-.mx-ask::after {
+.mx-ask::before,
+.mx-ask .mx-typing { grid-area: 1 / 1; min-width: 0; align-self: start; }
+.mx-ask::before {
+  content: attr(data-reserve);
+  visibility: hidden;
+}
+.mx-typing::after {
   content: "";
   display: inline-block;
   width: 2px;
@@ -519,7 +535,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mx-step > * {
+  .mx-step:not([hidden]) > * {
     animation: mxEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes mxEnter {
