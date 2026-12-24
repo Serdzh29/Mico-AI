@@ -116,9 +116,6 @@
   background: #171411;
   border: 1px solid #39312b;
 
-
-
-
 }
 .mx-kick i {
   width: 7px;
@@ -163,12 +160,6 @@
   border: 1px solid #39312b;
   max-width: 100%;
   flex-wrap: wrap;
-
-
-
-
-
-
 
 }
 .mx-tabs button {
@@ -376,10 +367,6 @@
   background: #191512;
   border: 1px solid #39312b;
   box-shadow: 0 26px 56px -28px rgba(0, 0, 0, 0.8);
-
-
-
-
 
   transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
   transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease;

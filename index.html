@@ -2756,23 +2756,28 @@ justify-content:flex-start!important;overflow:visible!important;transform:none!i
 
     });
 
-    if('IntersectionObserver' in window){
-
-      var io=new IntersectionObserver(function(es){
-
-        es.forEach(function(e){if(e.isIntersecting) setNav('#'+e.target.id)});
-
-      },{rootMargin:'-35% 0px -55% 0px',threshold:0});
-
-      links.forEach(function(a){
-
-        var sec=document.querySelector(a.getAttribute('href'));
-
-        if(sec) io.observe(sec);
-
-      });
-
+    var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+    var pending=false;
+    function updateCurrent(){
+      pending=false;
+      var marker=window.innerHeight*.4,current='';
+      for(var i=0;i<sections.length;i++){
+        var section=sections[i];
+        if(!section)continue;
+        var bounds=section.getBoundingClientRect();
+        if(bounds.top<=marker && bounds.bottom>marker){current='#'+section.id;break}
+      }
+      setNav(current);
     }
+    function scheduleCurrent(){
+      if(!pending){pending=true;requestAnimationFrame(updateCurrent)}
+    }
+    setNav(location.hash || '');
+    addEventListener('scroll',scheduleCurrent,{passive:true});
+    addEventListener('resize',scheduleCurrent,{passive:true});
+    addEventListener('pageshow',scheduleCurrent);
+    scheduleCurrent();
+
 
   }
 
