@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="424" viewBox="0 0 1200 424" role="img" aria-labelledby="title description">
+  <title id="title">Mico AI — живой помощник для Windows 11</title>
+  <desc id="description">На графитовом фоне персиковый персонаж Mico и условные значки чата, экрана и действий.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16171D"/><stop offset="0.62" stop-color="#202127"/><stop offset="1" stop-color="#191B22"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="76%" cy="48%" r="53%">
+      <stop offset="0" stop-color="#F09A6A" stop-opacity=".20"/><stop offset="1" stop-color="#F09A6A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1E0"/><stop offset=".46" stop-color="#FFD2AE"/><stop offset=".78" stop-color="#FFB898"/><stop offset="1" stop-color="#E9B5A5"/>
+    </linearGradient>
+    <radialGradient id="highlight" cx="26%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#FFF8EC" stop-opacity=".7"/><stop offset="1" stop-color="#FFF8EC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#FFF" opacity=".045"/></pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="1198" height="422" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="424" fill="url(#bg)"/>
+    <rect width="1200" height="424" fill="url(#warm)"/>
+    <rect width="1200" height="424" fill="url(#dots)"/>
+    <path d="M624 428C694 330 570 178 692 -3" fill="none" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1.5"/>
+    <g fill="none" stroke="#FFD0AA">
+      <ellipse cx="927" cy="205" rx="202" ry="176" opacity=".08"/>
+      <ellipse cx="927" cy="205" rx="174" ry="149" opacity=".12"/>
+      <path d="M728 257C729 349 860 391 999 334C1120 285 1166 201 1105 124" stroke-dasharray="3 11" stroke-linecap="round" opacity=".34"/>
+    </g>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif">
+      <rect x="54" y="41" width="246" height="32" rx="16" fill="#24262D" stroke="#383A43"/>
+      <circle cx="72" cy="57" r="5" fill="#6AD6B0"/>
+      <text x="86" y="62" fill="#DCDFE7" font-size="13" font-weight="600" letter-spacing="1.1">DESKTOP AI · WINDOWS 11</text>
+      <text x="51" y="159" fill="#F8F9FC" font-size="89" font-weight="760" letter-spacing="-4">Mico <tspan fill="#FFD0A8">AI</tspan></text>
+      <text x="55" y="218" fill="#F2F1EE" font-size="34" font-weight="650" letter-spacing="-.5">Живой помощник</text>
+      <text x="55" y="257" fill="#F2F1EE" font-size="34" font-weight="650" letter-spacing="-.5">рядом с тобой.</text>
+      <text x="55" y="297" fill="#B7BBC8" font-size="19">Общайся, учись, работай и управляй ПК.</text>
+      <g transform="translate(55 337)">
+        <rect width="147" height="43" rx="12" fill="#2B2A31" stroke="#4A4140"/>
+        <g transform="translate(13 12)" fill="none" stroke="#FFD0AA" stroke-width="1.7" stroke-linejoin="round"><path d="M3 0H19Q22 0 22 3V11Q22 14 19 14H11L5 19V14H3Q0 14 0 11V3Q0 0 3 0Z"/><path d="M6 5H16M6 9H13" stroke-linecap="round"/></g>
+        <text x="43" y="27" fill="#F7F1EB" font-size="17" font-weight="620">Чат</text>
+      </g>
+      <g transform="translate(214 337)">
+        <rect width="152" height="43" rx="12" fill="#262B35" stroke="#3B4658"/>
+        <g transform="translate(13 12)" fill="none" stroke="#9BC4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 0H0V7M15 0H22V7M22 13V20H15M0 13V20H7"/><path d="M5 10H17"/></g>
+        <text x="43" y="27" fill="#F1F4FD" font-size="17" font-weight="620">Экран</text>
+      </g>
+      <g transform="translate(378 337)">
+        <rect width="169" height="43" rx="12" fill="#272D30" stroke="#3B504A"/>
+        <g transform="translate(13 11)" fill="none" stroke="#83E1B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4" r="3.5"/><circle cx="4" cy="17" r="3.5"/><circle cx="20" cy="11" r="3.5"/><path d="M8 4H12Q14 4 14 7V11H16M8 17H12Q14 17 14 14V11"/></g>
+        <text x="43" y="27" fill="#EBF7F2" font-size="17" font-weight="620">Действия</text>
+      </g>
+    </g>
+    <g transform="translate(768 57) scale(.64)">
+      <ellipse cx="235" cy="462" rx="149" ry="22" fill="#0C0D11" opacity=".44"/>
+      <path d="M255 55C335 67 402 90 455 158C505 221 516 284 470 343C428 395 369 421 286 443C213 463 159 439 101 398C41 353 8 291 20 218C28 157 62 91 121 62C173 35 218 46 255 55Z" fill="#F0A27C" opacity=".12" stroke="#F0A27C" stroke-width="34" stroke-linejoin="round"/>
+      <path d="M255 55C335 67 402 90 455 158C505 221 516 284 470 343C428 395 369 421 286 443C213 463 159 439 101 398C41 353 8 291 20 218C28 157 62 91 121 62C173 35 218 46 255 55Z" fill="url(#orb)" stroke="#FFE7D2" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M255 55C335 67 402 90 455 158C505 221 516 284 470 343C428 395 369 421 286 443C213 463 159 439 101 398C41 353 8 291 20 218C28 157 62 91 121 62C173 35 218 46 255 55Z" fill="url(#highlight)"/>
+      <ellipse cx="142" cy="222" rx="15.5" ry="23" fill="#302221"/><ellipse cx="302" cy="222" rx="15.5" ry="23" fill="#302221"/>
+      <circle cx="148" cy="215" r="5" fill="#FFF8F0"/><circle cx="308" cy="215" r="5" fill="#FFF8F0"/>
+      <path d="M123 183Q144 172 163 182M283 182Q303 172 322 183M192 282Q223 310 255 280" stroke="#302221" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="112" cy="271" rx="26" ry="15" fill="#FE9986" opacity=".82"/>
+      <ellipse cx="331" cy="271" rx="26" ry="15" fill="#FE9986" opacity=".82"/>
+    </g>
+    <g transform="translate(695 82) rotate(-8 29 28)">
+      <rect width="58" height="58" rx="17" fill="#2E3039" stroke="#5B5B70"/>
+      <path d="M19 18H39Q43 18 43 22V33Q43 37 39 37H28L20 43V37H19Q15 37 15 33V22Q15 18 19 18Z" stroke="#C1B8FF" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+      <circle cx="22" cy="28" r="1.8" fill="#C1B8FF"/><circle cx="29" cy="28" r="1.8" fill="#C1B8FF"/><circle cx="36" cy="28" r="1.8" fill="#C1B8FF"/>
+    </g>
+    <g transform="translate(1077 69) rotate(9 29 29)">
+      <rect width="58" height="58" rx="17" fill="#2C3039" stroke="#465B72"/>
+      <path d="M24 17H16V25M34 17H42V25M42 34V42H34M16 34V42H24M23 30H35" fill="none" stroke="#9BC8FF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1077 320) rotate(9 29 29)">
+      <rect width="58" height="58" rx="17" fill="#273330" stroke="#4A665B"/>
+      <path d="M30 13L33 24L44 28L33 32L30 44L26 32L15 28L26 24Z" fill="none" stroke="#8BE6BF" stroke-linejoin="round" stroke-width="2.4"/>
+    </g>
+    <g fill="#F4CAAA">
+      <circle cx="672" cy="190" r="3.5" opacity=".6"/><circle cx="1115" cy="236" r="5" opacity=".75"/><circle cx="748" cy="365" r="3.5" opacity=".64"/><circle cx="976" cy="30" r="3" opacity=".48"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1198" height="422" rx="26" fill="none" stroke="#53545E" stroke-width="2"/>
+</svg>

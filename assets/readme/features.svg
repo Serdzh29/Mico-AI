@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title description">
+  <title id="title">Три направления Mico AI: общение, помощь с экраном и действия на ПК</title>
+  <desc id="description">Три условные иллюстрации возможностей, не скриншоты интерфейса.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29232F"/><stop offset="1" stop-color="#1D1D27"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202B38"/><stop offset="1" stop-color="#1B222D"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21352E"/><stop offset="1" stop-color="#1D2729"/></linearGradient>
+  </defs>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <g transform="translate(1 1)">
+      <rect width="388" height="248" rx="22" fill="url(#pink)" stroke="#59465D" stroke-width="1.5"/>
+      <text x="23" y="31" font-size="14" font-weight="650" fill="#F2BBF1" letter-spacing="1.4">01 / ДИАЛОГ</text>
+      <path d="M57 55H289Q306 55 306 72V95Q306 111 289 111H95L73 126V111H57Q40 111 40 95V72Q40 55 57 55Z" fill="#353041" stroke="#66506B" stroke-width="1.4"/>
+      <path d="M218 128H341Q358 128 358 145V159Q358 174 341 174H331V186L313 174H218Q201 174 201 159V145Q201 128 218 128Z" fill="#FED0C1"/>
+      <rect x="65" y="76" width="153" height="6" rx="3" fill="#CEACDB"/><rect x="65" y="91" width="112" height="6" rx="3" fill="#846E95"/>
+      <rect x="222" y="147" width="110" height="6" rx="3" fill="#916D69"/>
+      <circle cx="59" cy="151" r="14" fill="#FFD3AD"/><path d="M54 151Q59 157 64 151" fill="none" stroke="#50352F" stroke-width="1.8" stroke-linecap="round"/><circle cx="54" cy="146" r="1.6" fill="#50352F"/><circle cx="64" cy="146" r="1.6" fill="#50352F"/>
+      <text x="23" y="210" font-size="26" font-weight="700" fill="#FBF8FD">Общайся</text>
+      <text x="23" y="232" font-size="14" fill="#BFAEC9">Объяснения, идеи и код</text>
+    </g>
+    <g transform="translate(406 1)">
+      <rect width="388" height="248" rx="22" fill="url(#blue)" stroke="#415469" stroke-width="1.5"/>
+      <text x="23" y="31" font-size="14" font-weight="650" fill="#A4CAFF" letter-spacing="1.4">02 / MICO LENS</text>
+      <rect x="36" y="52" width="316" height="126" rx="13" fill="#293342" stroke="#4A6178"/>
+      <rect x="36" y="52" width="316" height="20" rx="11" fill="#37475A"/>
+      <g fill="#8EA9BE"><circle cx="49" cy="62" r="2.5"/><circle cx="59" cy="62" r="2.5"/><circle cx="69" cy="62" r="2.5"/></g>
+      <rect x="51" y="87" width="63" height="73" rx="6" fill="#344152"/>
+      <rect x="132" y="90" width="186" height="8" rx="4" fill="#738BA8"/>
+      <rect x="132" y="111" width="151" height="7" rx="3.5" fill="#475D79"/>
+      <rect x="132" y="130" width="174" height="7" rx="3.5" fill="#475D79"/>
+      <rect x="129" y="103" width="199" height="43" rx="5" fill="#84BFFF" opacity=".1"/>
+      <path d="M142 103H129V115M315 103H328V115M328 134V146H315M129 134V146H142" fill="none" stroke="#A7CBFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="320" cy="153" r="20" fill="#ABC9FF"/>
+      <path d="M314 153L319 158L327 149" fill="none" stroke="#26364D" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="23" y="210" font-size="26" font-weight="700" fill="#F4F8FF">Выделяй</text>
+      <text x="23" y="232" font-size="14" fill="#B0C7E0">Распознавание и помощь с текстом</text>
+    </g>
+    <g transform="translate(811 1)">
+      <rect width="388" height="248" rx="22" fill="url(#green)" stroke="#46685D" stroke-width="1.5"/>
+      <text x="23" y="31" font-size="14" font-weight="650" fill="#A4E8CB" letter-spacing="1.4">03 / MICO FLOW</text>
+      <g fill="none" stroke="#83DAB8" stroke-width="2.4"><path d="M75 85H158Q176 85 176 103V126H214"/><path d="M75 152H158Q176 152 176 134V126"/></g>
+      <g transform="translate(32 58)">
+        <rect width="83" height="56" rx="11" fill="#2B4841" stroke="#527F70"/>
+        <rect x="15" y="16" width="54" height="35" rx="6" fill="none" stroke="#AEEAD4" stroke-width="1.6"/>
+        <path d="M16 24H68" stroke="#AEEAD4" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(32 124)">
+        <rect width="83" height="55" rx="11" fill="#2B4841" stroke="#527F70"/>
+        <path d="M21 13H40L45 20H62Q66 20 66 24V40H17V17Q17 13 21 13Z" fill="none" stroke="#AEEAD4" stroke-width="1.9" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(214 79)">
+        <rect width="143" height="94" rx="14" fill="#AAF0D0"/>
+        <circle cx="71.5" cy="34" r="16" fill="#437D67"/>
+        <path d="M64 34L69 39L79 29" stroke="#F6FFFB" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="71.5" y="68" text-anchor="middle" fill="#2B5547" font-size="13" font-weight="700">Подтверждение</text>
+      </g>
+      <text x="23" y="210" font-size="26" font-weight="700" fill="#F3FDF8">Управляй</text>
+      <text x="23" y="232" font-size="14" fill="#B3D8C8">Окна, программы и сценарии</text>
+    </g>
+  </g>
+</svg>

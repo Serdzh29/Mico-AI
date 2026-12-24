@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Экспериментальное локальное подключение iPhone к Mico на ПК</title>
+  <desc id="desc">Схематичное изображение компьютера и смартфона, соединённых через доверенную локальную сеть. Это не скриншот и не QR-код.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1B222A"/><stop offset="1" stop-color="#251F2A"/></linearGradient>
+    <radialGradient id="orb"><stop stop-color="#FFE7CD"/><stop offset="1" stop-color="#FFBD9E"/></radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="328" rx="24" fill="url(#bg)" stroke="#4B4654" stroke-width="2"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <rect x="38" y="26" width="190" height="29" rx="14.5" fill="#332B3B" stroke="#62536F"/>
+    <circle cx="54" cy="40.5" r="4.5" fill="#D9B3FF"/>
+    <text x="66" y="45" fill="#E5D3F9" font-size="12" font-weight="650" letter-spacing="1.35">PRIVATE PREVIEW</text>
+    <g transform="translate(55 92)">
+      <rect width="335" height="179" rx="15" fill="#303744" stroke="#657384" stroke-width="2"/>
+      <rect x="9" y="9" width="317" height="160" rx="9" fill="#171C23"/>
+      <rect x="17" y="17" width="74" height="144" rx="5" fill="#252D38"/>
+      <g fill="#4B586A"><rect x="28" y="32" width="49" height="5" rx="2.5"/><rect x="28" y="45" width="40" height="5" rx="2.5"/><rect x="28" y="58" width="46" height="5" rx="2.5"/></g>
+      <path d="M224 53C247 58 258 72 249 89C240 108 213 114 196 104C181 95 179 78 187 65C197 50 210 50 224 53Z" fill="url(#orb)" stroke="#FFE7D3" stroke-width="2"/>
+      <ellipse cx="204" cy="78" rx="2.4" ry="4" fill="#42302E"/><ellipse cx="223" cy="78" rx="2.4" ry="4" fill="#42302E"/><path d="M210 89Q214 92 218 89" fill="none" stroke="#42302E" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="137" y="124" width="140" height="5" rx="2.5" fill="#3C4652"/>
+      <rect x="127" y="139" width="160" height="12" rx="5" fill="#2A333C"/>
+      <path d="M148 180H187V193H212Q218 193 218 199H117Q117 193 123 193H148Z" fill="#5A6474"/>
+      <text x="167" y="228" text-anchor="middle" fill="#D9E7F5" font-size="18" font-weight="650">ПК с Mico</text>
+    </g>
+    <g transform="translate(852 52)">
+      <rect width="144" height="244" rx="25" fill="#303442" stroke="#746B81" stroke-width="2"/>
+      <rect x="7" y="7" width="130" height="230" rx="19" fill="#171C23"/>
+      <rect x="49" y="15" width="46" height="8" rx="4" fill="#080A0F"/>
+      <path d="M80 47C103 53 114 66 105 85C96 102 73 108 56 98C41 89 39 73 47 60C55 47 66 43 80 47Z" fill="url(#orb)" stroke="#FFE7D3" stroke-width="2"/>
+      <ellipse cx="62" cy="72" rx="2.4" ry="4" fill="#42302E"/><ellipse cx="80" cy="72" rx="2.4" ry="4" fill="#42302E"/>
+      <path d="M68 83Q72 86 76 83" fill="none" stroke="#42302E" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="20" y="120" width="91" height="22" rx="8" fill="#393143"/>
+      <rect x="31" y="151" width="94" height="22" rx="8" fill="#F9CBB0"/>
+      <rect x="21" y="197" width="102" height="22" rx="10" fill="#333D45"/>
+      <rect x="35" y="205" width="59" height="4" rx="2" fill="#687481"/>
+      <circle cx="109" cy="208" r="6" fill="#FFD0AA"/>
+      <text x="72" y="267" text-anchor="middle" fill="#E8DFEF" font-size="18" font-weight="650">iPhone</text>
+    </g>
+    <path d="M404 173H842" fill="none" stroke="#7CBDAD" stroke-width="2" stroke-dasharray="5 9" stroke-linecap="round"/>
+    <circle cx="404" cy="173" r="4" fill="#B8EDD6"/>
+    <circle cx="842" cy="173" r="4" fill="#B8EDD6"/>
+    <rect x="512" y="101" width="220" height="143" rx="20" fill="#252E34" stroke="#59786F" stroke-width="1.5"/>
+    <g transform="translate(598 121)" stroke="#AAE6D0" stroke-width="2.7" fill="none" stroke-linecap="round">
+      <path d="M0 12Q23 -9 46 12M8 21Q23 6 38 21M16 29Q23 22 30 29"/>
+      <circle cx="23" cy="36" r="2.5" fill="#AAE6D0" stroke="none"/>
+    </g>
+    <text x="622" y="185" text-anchor="middle" fill="#DDF5EA" font-size="18" font-weight="700">Одна сеть Wi-Fi</text>
+    <text x="622" y="208" text-anchor="middle" fill="#B9D2C9" font-size="14">TLS + код сопряжения</text>
+    <g transform="translate(1040 112)" fill="none" stroke="#CAA9F8" stroke-width="2" stroke-linecap="round">
+      <rect x="4" y="19" width="24" height="23" rx="5"/><path d="M9 19V13Q9 5 16 5Q23 5 23 13V19M16 29V34"/>
+    </g>
+    <text x="1031" y="176" fill="#D7C6EB" font-size="14" font-weight="600">Без доступа</text>
+    <text x="1031" y="195" fill="#BCB0C7" font-size="13">к другим</text>
+    <text x="1031" y="213" fill="#BCB0C7" font-size="13">чатам и файлам</text>
+  </g>
+</svg>
