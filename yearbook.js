@@ -1,3 +1,60 @@
+/* Eight original performances for the yearbook, using the shared Mico canvas.
+   Time curves are local to each chapter; all values use the renderer's radius
+   and degrees, not screen pixels. No timers, extra loops or external assets.
+   The normal product-story renderer remains the owner of drawing and easing. */
+window.MICO_YEAR_MOTION=(function(){
+ 'use strict';
+ var PI=Math.PI,sin=Math.sin,cos=Math.cos;
+ function clamp(v){return Math.max(0,Math.min(1,v))}
+ function ease(v){v=clamp(v);return v*v*(3-2*v)}
+ function bell(t,a,b){return sin(PI*clamp((t-a)/(b-a)))}
+ function wave(t,period){return sin(t*2*PI/period)}
+ function sample(i,t){
+  t=Math.max(0,t);
+  var v={x:0,y:0,sx:1,sy:1,tilt:0,gx:0,gy:0,gaze:1,wob:1,mood:'idle'},p,q;
+  switch(i){
+   case 0: // A tiny drop wakes up, notices the typing, and explores.
+    p=ease(t/1.8);q=wave(t,4.7);v.mood=t<.55?'shy':'curious';
+    v.x=.025*q;v.y=.11*(1-p)-.024*bell(t,.4,1.8);
+    v.sx=.93+.07*p+.04*bell(t,.35,1.1);v.sy=.94+.06*p-.05*bell(t,.35,1.1);
+    v.tilt=3*q;v.gx=.03+.06*wave(t,4.8);v.gy=.055-.07*bell(t,1.4,3.4);v.wob=1.2;break;
+   case 1: // First EXE: a confident little spring upward, then a proud smile.
+    p=bell(t,.15,1.05);q=bell(t,1.04,1.55);v.mood=t<.55?'happy':'proud';
+    v.y=-.13*p+.035*q;v.x=.023*wave(t,5.1);
+    v.sx=1-.035*p+.065*q;v.sy=1+.095*p-.035*q;
+    v.tilt=-2-2*bell(t,1.4,2.5);v.gy=-.025;v.wob=.85;break;
+   case 2: // New expressions: a delighted wink, a morph into a heart, then joy.
+    p=t%7.8;q=wave(t,3.4);v.mood=p<1.45?'playful':p<4.6?'love':'excited';
+    v.x=.06*q;v.y=-.035*cos(t*PI*.6)-.035*bell(p,4.7,5.6);
+    v.sx=1+.035*wave(t,3.4);v.sy=1-.025*wave(t,3.4);v.tilt=4*q;v.gx=.045*q;v.gy=-.025;v.wob=1.4;break;
+   case 3: // Flow makes a plan, reaches a result, and gives a purposeful nod.
+    p=t%6.2;q=bell(p,3.3,4.45);v.mood=p<3.25?'thinking':'happy';
+    v.x=-.033*bell(p,.25,2.85);v.y=.065*q;
+    v.sx=1+.04*q;v.sy=1-.07*q;v.tilt=-2*bell(p,.2,3.3)+4*q;
+    v.gx=-.045+.08*ease(p/2.5);v.gy=-.06*(1-ease((p-2.8)/.6));v.wob=.82;break;
+   case 4: // A calmer winter release: relieved, warm, and comfortably at home.
+    p=wave(t,5.3);q=bell(t,.15,1.65);v.mood='shy';
+    v.x=.035*p;v.y=.025+.027*cos(t*2*PI/5.3);
+    v.sx=1.05+.025*q+.012*p;v.sy=.97-.02*q-.012*p;
+    v.tilt=-3+1.7*p;v.gx=0;v.gy=.03;v.wob=.7;break;
+   case 5: // Lens: lean in to read, follow the selected line, then look satisfied.
+    p=t%6.4;q=bell(p,.1,4.1);v.mood=p<4.15?'curious':'proud';
+    v.x=.075*q;v.y=-.028*q;v.sx=1+.07*q;v.sy=1+.035*q;v.tilt=1+5*q;
+    v.gx=-.085+.17*ease((p-.55)/2.7);v.gy=.025+.04*bell(p,2.8,4.1);v.wob=.65;break;
+   case 6: // Quick tools: two nimble sideways gestures, then an approving wink.
+    p=t%5.6;var a=bell(p,.08,1.26),b=bell(p,1.3,2.65);
+    v.mood=p<.75?'curious':'playful';v.x=-.10*a+.13*b;v.y=-.05*(a+b);
+    v.sx=1+.06*(a+b);v.sy=1-.035*(a+b);v.tilt=-3*a+5*b;
+    v.gx=-.08*a+.09*b;v.gy=.028;v.wob=1.15;break;
+   case 7: // Reborn: rise, celebrate, then stay as a thankful heart.
+    p=bell(t,.08,1.22);q=ease((t-1.25)/1.1);v.mood=t<1.25?'excited':'love';
+    v.x=0;v.y=-.10*p-.015*wave(t,4.4);v.sx=1-.035*p+.026*q*wave(t,3);
+    v.sy=1+.065*p+.022*q*wave(t,3);v.tilt=1.3*wave(t,5);v.gy=-.015;v.wob=.8;break;
+  }
+  return v;
+ }
+ return {sample:sample};
+})();
 /* Year in review controller. The original page owns the only world, renderer,
    animation frame, easing, character expression and camera. This module supplies
    story anchors, .st states and .steps progress to the original poseAt/onScroll. */
