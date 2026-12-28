@@ -3,7 +3,7 @@
   <h1>Mico AI — Reborn</h1>
   <p><strong>Живой ИИ-компаньон для Windows 11</strong></p>
   <p>Общайся голосом и текстом, работай с файлами, разбирайся в происходящем на экране и управляй своим рабочим днём вместе с Mico.</p>
-  <p><a href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe"><strong>Скачать Mico.exe</strong></a> · <a href="https://github.com/Serdzh29/Mico-AI/releases/tag/v2812">Что нового в 2812</a> · <a href="https://serdzh29.github.io/Mico-AI/">Сайт</a></p>
+  <p><a href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe"><strong>Скачать Mico.exe</strong></a> · <a href="https://github.com/Serdzh29/Mico-AI/releases/tag/v2812">Что нового в 2812</a> · <a href="https://micoai.ru/">Сайт</a></p>
   <p>2812 · 28 декабря 2026 · Windows 11 x64 · 199 МБ</p>
   <img src="https://raw.githubusercontent.com/Serdzh29/Mico-AI/d1473b638ad4bee2be6bc5cb374d94ef948faa4b/release-images/2812/studio-home.png" alt="Mico AI Reborn в режиме Studio: история, быстрые действия и поле чата" width="510" />
   <img src="https://raw.githubusercontent.com/Serdzh29/Mico-AI/d1473b638ad4bee2be6bc5cb374d94ef948faa4b/release-images/2812/compact-home.png" alt="Компактный режим Mico" width="280" />
@@ -194,7 +194,7 @@ Get-FileHash .\dist\Mico.exe -Algorithm SHA256
 
 - [2812 Reborn — подробный список изменений](https://github.com/Serdzh29/Mico-AI/releases/tag/v2812)
 - [Все выпуски и загрузки](https://github.com/Serdzh29/Mico-AI/releases)
-- [История версий на сайте](https://serdzh29.github.io/Mico-AI/versions.html)
+- [История версий на сайте](https://micoai.ru/versions.html)
 - [Сообщить об ошибке](https://github.com/Serdzh29/Mico-AI/issues)
 
 В сообщении об ошибке укажи версию Mico, версию Windows, шаги воспроизведения и ожидаемый результат. Скрывай личные данные, ключи и переписки в приложенных журналах и скриншотах.
