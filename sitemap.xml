@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://micoai.ru/</loc></url>
-<url><loc>https://micoai.ru/privacy.html</loc></url>
-<url><loc>https://micoai.ru/versions.html</loc></url>
-<url><loc>https://micoai.ru/license.html</loc></url>
-<url><loc>https://micoai.ru/yearbook-archive.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://micoai.ru/</loc></url>
+  <url><loc>https://micoai.ru/privacy.html</loc></url>
+  <url><loc>https://micoai.ru/versions.html</loc></url>
+  <url><loc>https://micoai.ru/license.html</loc></url>
+  <url><loc>https://micoai.ru/yearbook-archive.html</loc></url>
+  <url><loc>https://micoai.ru/guide-windows-assistant.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-windows-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-windows-assistant-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-windows-assistant.html"/>
+  </url>
+  <url><loc>https://micoai.ru/guide-windows-assistant-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-windows-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-windows-assistant-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-windows-assistant.html"/>
+  </url>
+  <url><loc>https://micoai.ru/guide-lens.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-lens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-lens-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-lens.html"/>
+  </url>
+  <url><loc>https://micoai.ru/guide-lens-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-lens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-lens-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-lens.html"/>
+  </url>
+  <url><loc>https://micoai.ru/guide-voice-assistant.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-voice-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-voice-assistant-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-voice-assistant.html"/>
+  </url>
+  <url><loc>https://micoai.ru/guide-voice-assistant-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-voice-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-voice-assistant-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-voice-assistant.html"/>
+  </url>
 </urlset>
