@@ -1,8 +1,8 @@
 /* Настройки сайта Mico AI. Меняется только этот файл: новая версия, ссылка на загрузку, список выпусков.
-   Номер версии в "version" должен совпадать с version.json: именно его проверяет сама программа при каждом запуске. */
+   publishedBuild должен совпадать с version.json и meta version. Менять их только после загрузки и проверки EXE. */
 window.MICOSITE = {
   version: 2812,
-  publishedBuild: 2612, // Обновлять вместе с опубликованным Mico.exe
+  publishedBuild: 2812, // Обновлять вместе с опубликованным Mico.exe
   /* Откуда скачивается программа. Сейчас используется последний выпуск на GitHub.
      Если он хранится в другом месте (облако, хранилище R2, GitHub), впиши сюда полный адрес, например "https://…/Mico.exe". */
   download: "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe",
@@ -10,8 +10,8 @@ window.MICOSITE = {
   releases: [
 {
   "version": 2812,
-  "date": "2026-12-23",
-  "preview": true,
+  "date": "2026-12-28",
+  "current": true,
   "ru": [
     "Живой Mico AI начинает отдельный чат. Для возвращения к теме он учитывает сегодняшние беседы, а в начале дня может использовать вчерашние.",
     "При обычном запуске и автозапуске появляется заставка с сердечком и надписью в цвет Mico. Основное окно загружается в фоне.",
@@ -35,7 +35,7 @@ window.MICOSITE = {
     "«Мой день» показывает сводку по программам. «Машина времени» позволяет выбрать дату, искать и сохранять снимки окон и папок.",
     "База знаний показывает ход индексации и причины пропуска файлов. Для обновления результатов после изменений повтори индексацию.",
     "Права на просмотр экрана и ввод для агента настраиваются отдельно. Постоянные разрешения можно отозвать.",
-    "В предварительной сборке 2812 по Ctrl+J доступны 17 инструментов Windows и «Телефон», ведущий в настройки «iPhone по Wi-Fi» для закрытого тестирования. Публичная 2612 не включает это подключение; старые JSON по-прежнему читаются в архивном Companion."
+    "В версии 2812 по Ctrl+J доступны 17 инструментов Windows и «Телефон», ведущий в настройки «iPhone по Wi-Fi» для закрытого тестирования. Подключение iPhone остаётся в закрытом тестировании; старые JSON по-прежнему читаются в архивном Companion."
   ],
   "en": [
     "Mico starts a new conversation and can pick up today’s discussions or yesterday’s topics at the start of the day.",
@@ -60,7 +60,7 @@ window.MICOSITE = {
     "My Day summarizes app use. Time Machine lets you pick a date, search and save window and folder snapshots.",
     "Knowledge Base shows progress and reasons for skipped files. Reindex after changes.",
     "Agent screen and input permissions are separate. Persistent access can be revoked.",
-    "The 2812 preview catalogue has 17 Windows tools and Phone, which opens iPhone over Wi-Fi settings for private testing. The public 2612 release does not provide this connection; the legacy Companion reader still opens old JSON exports."
+    "The 2812 catalogue has 17 Windows tools and Phone, which opens iPhone over Wi-Fi settings for private testing. iPhone connection remains in private testing; the legacy Companion reader still opens old JSON exports."
   ]
 },
     { version: 2712, date: "2026-12-17", preview: true,
@@ -79,7 +79,7 @@ window.MICOSITE = {
         "Turbo optimization for 4–8 GB RAM PCs: O(1) streaming Markdown cache, adaptive FPS, bounded V8 heap & SQLite cache, zero idle background CPU, and clean exit / tray behavior."
       ]
     },
-    { version: 2612, date: "2026-12-11", current: true,
+    { version: 2612, date: "2026-12-11",
       ru: [
         "Mico Lens прямо в чате: нажми Alt+Shift+L и обведи любую область экрана — встроенный локальный двуязычный Windows OCR (RU + EN) мгновенно читает текст и открывает интерактивную карточку прямо в чате Mico с режимами Объяснить, Перевести, Текст и Решить.",
         "Машина времени рабочего дня прямо в чате: современная зашифрованная карточка без видеозаписи экрана с плитками активности, живым поиском по окнам и папкам и восстановлением рабочих окон в один клик.",
