@@ -9,6 +9,29 @@ window.MICOSITE = {
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
 {
+  "version": 2912,
+  "date": "",
+  "preview": true,
+  "upcoming": true,
+  "current": false,
+  "ru": [
+    "Анонс: 2912 ещё не вышла. Доступная для загрузки версия — 2812 Reborn.",
+    "Звонки: исправлена озвучка приветствия. Обновлены таймер, субтитры и кнопка завершения звонка.",
+    "Интерфейс: длинные строки в разделе «Мой день» переносятся, а анимации переходов занимают меньше времени.",
+    "Веб-поиск: усилена проверка фактов по свежим источникам; при временном сбое поиск повторяется.",
+    "Установка и обновление: проверка Windows 11 x64 и свободного места, копия предыдущего EXE и попытка автоматического отката при ошибке обновления.",
+    "Профиль: перед удалением можно выбрать, что сохранить в резервном архиве: чаты, память или настройки. Архив можно использовать при восстановлении."
+  ],
+  "en": [
+    "Preview: 2912 is not out yet. The available download is 2812 Reborn.",
+    "Calls: fixes the silent greeting and updates the timer, captions, and end-call control.",
+    "Interface: long lines wrap in My Day and transitions take less time.",
+    "Web search: checks facts against fresh sources and retries temporary search failures.",
+    "Installation and updates: checks Windows 11 x64 compatibility and free space, keeps the previous EXE, and attempts automatic rollback if an update fails.",
+    "Profile: before uninstalling, select chats, memory, or settings for a backup archive that can be used to restore the profile."
+  ]
+},
+{
   "version": 2812,
   "date": "2026-12-28",
   "current": true,

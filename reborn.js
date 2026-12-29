@@ -216,8 +216,8 @@
   function translate(){
     document.documentElement.lang=lang;
     strings.forEach(([el,ru])=>el.innerHTML=tr(ru,el.dataset.en));
-    document.title=tr(title,'Mico AI — Reborn 2812 for Windows 11');
-    desc.content=tr(meta,'Mico AI — Reborn. Continue by voice, manage memory and export documents.');
+    document.title=tr(title,'Mico AI for Windows 11 — download Reborn 2812 · 2912 preview');
+    desc.content=tr(meta,'Mico AI for Windows 11. Download Reborn 2812 for voice, memory and documents, or read about the upcoming, unreleased 2912.');
     $('#lang').textContent=tr('EN','RU');$('#lang').title=tr('English','Русский');
     for(const [sel,ru,en] of [['#menu','Меню','Menu'],['.scroll','Что нового','What’s new'],['.pet','Поприветствовать Мико','Say hello to Mico'],['#prev','Назад','Previous'],['#next','Далее','Next']])$(sel).setAttribute('aria-label',tr(ru,en));
     try{localStorage.setItem('mico-lang',lang)}catch{}
