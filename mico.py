@@ -4270,7 +4270,7 @@ def main():
 
     def offer_update(info):
         """Новая версия найдена: открываем страницу загрузки; программа ничего не скачивает сама."""
-        webbrowser.open("https://serdzh29.github.io/Mico-AI/")
+        webbrowser.open("https://micoai.ru/")
         bus.info.emit(i18n.t("Найдена новая версия Mico AI: ") + info["version"] + ". Открыл страницу загрузки.")
     bus.update_found.connect(offer_update)
 
