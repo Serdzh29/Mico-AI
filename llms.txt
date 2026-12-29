@@ -8,8 +8,8 @@ The official website is https://micoai.ru/. The application is free to download;
 
 - [Official releases](https://github.com/Serdzh29/Mico-AI/releases): source of truth for the available Windows installer and published checksums.
 - [Version history](https://micoai.ru/versions.html): distinguish released builds from previews.
-- [Project beta transition](https://micoai.ru/#beta): version 2812 Reborn is the current public release as of 2026-12-30; 3012 is announced, not publicly available, and begins beta testing of the whole project.
-- Mico Browser and its Mico Pilot browser agent are forthcoming 3012 beta features, not part of public 2812. Mico for iPhone is in closed testing.
+- [Upcoming Mico 1230 update](https://micoai.ru/#update): version 2812 Reborn is the current public release as of 2026-12-30. An unscheduled emergency update, 1230, is in development with bug fixes, improvements, entirely new features and the planned in-app 2026 year in review. Version 1230 is not yet publicly available.
+- Mico Browser and its Mico Pilot browser agent remain in development, not part of public 2812. Mico for iPhone is in closed testing.
 - [Official README](https://github.com/Serdzh29/Mico-AI): detailed feature documentation and genuine interface screenshots.
 
 ## Guides

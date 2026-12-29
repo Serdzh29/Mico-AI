@@ -9,28 +9,28 @@ window.MICOSITE = {
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
 {
-  "version": 3012,
+  "version": 1230,
   "date": "",
   "preview": true,
   "upcoming": true,
   "current": false,
   "ru": [
-    "С версии 3012 Mico перейдёт в бета-тестирование. Бета пока не вышла. Доступная для загрузки версия — 2812 Reborn.",
-    "Mico Browser и Mico Pilot: в тестовой сборке можно сравнивать выбранные вкладки, подсвечивать элементы страницы и готовить черновики без отправки форм.",
-    "Звонки: исправлена озвучка приветствия. Обновлены таймер, субтитры и кнопка завершения звонка.",
-    "Интерфейс: длинные строки в разделе «Мой день» переносятся, а анимации переходов занимают меньше времени.",
-    "Веб-поиск: усилена проверка фактов по свежим источникам; при временном сбое поиск повторяется.",
-    "Установка и обновление: проверка Windows 11 x64 и свободного места, копия предыдущего EXE и попытка автоматического отката при ошибке обновления.",
-    "Профиль: перед удалением можно выбрать, что сохранить в резервном архиве: чаты, память или настройки. Архив можно использовать при восстановлении."
+    "Готовится внеплановое обновление 1230: многочисленные исправления, улучшения существующих функций и новые возможности. Релиз ещё не опубликован; пока доступна 2812 Reborn.",
+    "Планируется доработка звонков: приветствия, таймера, субтитров и кнопки завершения.",
+    "Планируется улучшение интерфейса, в том числе перенос длинных строк в разделе «Мой день».",
+    "Планируется улучшение проверки свежих фактов по источникам и повтор поиска при временном сбое.",
+    "В разработке: улучшение проверки совместимости Windows 11 x64, свободного места и восстановления прежнего EXE при ошибке обновления.",
+    "В предварительном обзоре Mico Browser и Mico Pilot: чтение и сравнение выбранных страниц, подсветка и подготовка черновиков без отправки форм. Эти возможности не входят в публичную 2812.",
+    "С выходом обновления 1230 планируется добавить итоги 2026 года в само приложение Mico."
   ],
   "en": [
-    "Mico will enter beta testing with version 3012. The beta is not out yet. The available download is 2812 Reborn.",
-    "Mico Browser and Mico Pilot: the test build compares selected tabs, highlights elements on a page and prepares drafts without submitting forms.",
-    "Calls: fixes the silent greeting and updates the timer, captions, and end-call control.",
-    "Interface: long lines wrap in My Day and transitions take less time.",
-    "Web search: checks facts against fresh sources and retries temporary search failures.",
-    "Installation and updates: checks Windows 11 x64 compatibility and free space, keeps the previous EXE, and attempts automatic rollback if an update fails.",
-    "Profile: before uninstalling, select chats, memory, or settings for a backup archive that can be used to restore the profile."
+    "Unscheduled update 1230 is in preparation: many fixes, refinements to existing features and new capabilities. It has not been released yet; 2812 Reborn remains available.",
+    "Planned call refinements: greeting, timer, captions and the end-call control.",
+    "Planned interface improvements, including text wrapping in My Day.",
+    "Planned improvements to checking recent facts against sources and retrying temporary search failures.",
+    "In development: better checking of Windows 11 x64 compatibility and free space, plus restoring the previous EXE if an update fails.",
+    "Preliminary Mico Browser and Mico Pilot preview: reading and comparing selected pages, highlighting and drafting without submitting forms. These capabilities are not part of public 2812.",
+    "We plan to bring the 2026 recap into Mico itself with update 1230."
   ]
 },
 {
