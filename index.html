@@ -606,7 +606,7 @@ transition:opacity .9s calc(var(--i,0)*.07s),transform 1.2s calc(var(--i,0)*.07s
 
 #agent:not(.slam) .axPre{animation:prePulse 1.6s ease-in-out infinite}@keyframes prePulse{50%{opacity:.45}}#agent.slam .axPre{opacity:0;letter-spacing:.8em}
 
-.axTitle{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%);font-size:clamp(90px,21vw,360px);font-weight:900;letter-spacing:-.06em;line-height:1.05;padding-bottom:.08em;white-space:nowrap;pointer-events:none;opacity:0}
+.axTitle{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%);font-size:clamp(32px,14vw,240px);font-weight:900;letter-spacing:-.06em;line-height:1.05;padding-bottom:.08em;white-space:nowrap;pointer-events:none;opacity:0}
 
 #agent.slam .axTitle{opacity:1}
 
@@ -766,7 +766,7 @@ img,svg,canvas,video{max-width:100%}
 
 @media (min-width:901px) and (max-width:1540px){.links{gap:15px}.links a[href="#specs"],.links a[href="#abilities"]{display:none}}
 
-@media (min-width:901px) and (max-width:1260px){.bento{grid-template-columns:repeat(3,1fr)}#specs .specs{grid-template-columns:repeat(2,1fr)}.links{gap:13px}.links a[href="#ultra"],.links a[href="#faq"]{display:none}}
+@media (min-width:901px) and (max-width:1260px){.bento{grid-template-columns:repeat(3,1fr)}#specs .specs{grid-template-columns:repeat(2,1fr)}.links{gap:13px}.links a[href="#faq"]{display:none}}
 
 @supports (padding:max(0px)){.nav{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
 
@@ -820,15 +820,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 </div>
 <nav class="nav">
-<div class="links" id="topNavTabs"><a class="active" data-en="Year in review" href="#year2026">Итоги 2026</a><a data-en="2912 preview" href="#whatsnew">Анонс 2912</a><a data-en="Features" href="#story">Возможности</a><a href="#cloud">Mico Cloud</a><a data-en="Setup" href="#ultra">Настройка</a><a data-en="Agent" href="#agent">Агент</a><a data-en="Skills" href="#abilities">Умения</a><a data-en="Specs" href="#specs">Характеристики</a><a href="#faq">FAQ</a></div>
+<div class="links" id="topNavTabs"><a class="active" data-en="Year in review" href="#year2026">Итоги 2026</a><a data-en="2912 preview" href="#whatsnew">Анонс 2912</a><a data-en="Features" href="#story">Возможности</a><a href="#cloud">Mico Cloud</a><a href="#agent">Mico Pilot</a><a data-en="Skills" href="#abilities">Умения</a><a data-en="Specs" href="#specs">Характеристики</a><a href="#faq">FAQ</a></div>
 <a class="brand" href="#hero">Mico AI</a>
 <div class="right"><div class="lang"><button class="on active" data-lang="ru">RU</button><button data-lang="en">EN</button></div><a class="btn acc sm dl" data-en="Download 2812" href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe">Скачать 2812</a>
 <button aria-expanded="false" aria-label="Меню" class="burger" id="burger"><i></i><i></i></button></div>
 </nav>
 <div aria-hidden="true" class="sheet" id="sheet">
 <a data-en="Year in review" href="#year2026">Итоги 2026</a>
-<a data-en="Preview 2912" href="#whatsnew" style="transition-delay:.03s">Что будет в 2912</a><a data-en="Features" href="#story" style="transition-delay:.05s">Возможности</a><a data-en="4th-generation neural networks" href="#ai" style="transition-delay:.1s">Нейросети 4-го поколения</a><a data-en="Setup" href="#ultra" style="transition-delay:.12s">Настройка</a>
-<a data-en="Agent" href="#agent" style="transition-delay:.15s">Агент</a><a data-en="Skills" href="#abilities" style="transition-delay:.2s">Умения</a>
+<a data-en="Preview 2912" href="#whatsnew" style="transition-delay:.03s">Что будет в 2912</a><a data-en="Features" href="#story" style="transition-delay:.05s">Возможности</a><a data-en="4th-generation neural networks" href="#ai" style="transition-delay:.1s">Нейросети 4-го поколения</a>
+<a href="#agent" style="transition-delay:.15s">Mico Pilot</a><a data-en="Skills" href="#abilities" style="transition-delay:.2s">Умения</a>
 <a data-en="Colors" href="#colors" style="transition-delay:.25s">Цвета</a><a data-en="Specs" href="#specs" style="transition-delay:.3s">Характеристики</a><a href="#faq" style="transition-delay:.35s">FAQ</a>
 <a class="btn acc dl" data-en="Download 2812 for Windows" href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe" style="transition-delay:.4s">Скачать 2812 для Windows</a>
 </div>
@@ -1009,7 +1009,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="veil"></div>
 <canvas aria-hidden="true" id="aiNet"></canvas><div aria-hidden="true" class="aiWave"></div><div aria-hidden="true" class="aiFlare"></div>
 <div class="aiKick"><span>✦</span><span data-en="How Mico works">Как работает Mico</span></div>
-<a class="aiNew" href="#ultra"><b>AI Studio</b><span data-en="Connect your key">Как подключить ключ</span><i>→</i></a>
+<a class="aiNew" href="guide-windows-assistant.html#setup" data-guide-ru="guide-windows-assistant.html#setup" data-guide-en="guide-windows-assistant-en.html#setup"><b>AI Studio</b><span data-en="Connect your key">Как подключить ключ</span><i>→</i></a>
 <div class="pba" data-enw="Powered by|GigaChat 4" data-ru="На базе|GigaChat 4" id="pba">Работает на базе нейросетей 4-го поколения</div>
 <p class="aiSub" data-en="Mico uses GigaChat 4 for answers and planning, and Omni for images. Model access depends on your provider.">Для ответов и планирования Mico использует GigaChat 4, для работы с изображениями — Omni. Доступ к моделям зависит от провайдера.</p>
 <div class="aimq"><p data-en="Choose a mode for the task at hand.">Выбери подходящий режим для своей задачи.</p>
@@ -1032,121 +1032,142 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .nav .links a[href="#cloud"]::after{content:"NEW";margin-left:6px;padding:2px 6px;border-radius:999px;font-size:9px;letter-spacing:.1em;font-weight:700;color:#1b1410;background:linear-gradient(135deg,#ffb98a,#ffcfa3,#ffad8f)}
 
 </style>
-<link rel="stylesheet" href="stories.css?v=2812-perf1">
 <link rel="stylesheet" href="tool-guide.css?v=2812-tools2">
-<section class="mx-story mx-cloud" id="cloud" data-scene="cloud" aria-label="Mico Cloud">
-  <div class="mx-pin">
-    <canvas class="mx-cv" id="cloudCv" aria-hidden="true"></canvas>
-    <div class="mx-veil" aria-hidden="true"></div>
-    <div class="mx-wave" aria-hidden="true"></div>
-    <div class="mx-grid">
-      <div class="mx-copy">
-        <div class="mx-kick"><i></i><span data-en="MICO CLOUD · WEB SEARCH">MICO CLOUD · ВЕБ-ПОИСК</span></div>
-        <h2>Mico <em>Cloud</em></h2>
-        <div class="mx-tabs" role="tablist" aria-label="Режимы Mico Cloud">
-          <button type="button" role="tab" class="active" aria-pressed="true"><span data-en="Writing">Текст</span></button>
-          <button type="button" role="tab" aria-pressed="false"><span data-en="Analysis">Анализ</span></button>
-          <button type="button" role="tab" aria-pressed="false"><span data-en="Vision">Изображения</span></button>
+<link rel="stylesheet" href="cloud-showcase.css?v=3012-cloud1">
+<section class="cld-story" id="cloud" data-scene="cloud" aria-labelledby="cld-title">
+  <div class="cld-pin">
+    <div class="cld-light" aria-hidden="true"></div>
+    <div class="cld-frame">
+      <header class="cld-header">
+        <div>
+          <div class="cld-kicker"><i></i><span data-en="MICO CLOUD · GIGACHAT">MICO CLOUD · GIGACHAT</span></div>
+          <h2 id="cld-title">Mico <em>Cloud</em></h2>
+          <p class="cld-subtitle" data-en="Cloud intelligence for everyday tasks, using your own API key.">Облачный интеллект для повседневных задач. Работает с твоим API-ключом.</p>
         </div>
-        <div class="mx-step">
-          <p><span data-en="Turn meeting notes into a clear plan. Tell Mico which details, deadlines and owners to keep.">Попроси Mico превратить заметки со встречи в понятный план. Укажи, какие детали, сроки и ответственных важно сохранить.</span></p>
-          <div class="mx-chips"><span data-en="Plan from notes">План из заметок</span><span>GigaChat-4-37B</span><span data-en="Fast answers">Быстрые ответы</span></div>
+        <div class="cld-reactor" aria-hidden="true">
+          <svg viewBox="0 0 440 106" preserveAspectRatio="xMidYMid meet" class="cld-circuit">
+            <defs><linearGradient id="cldBeam"><stop stop-color="#ffcfa3" stop-opacity=".08"/><stop offset=".5" stop-color="#ffe7cc" stop-opacity=".85"/><stop offset="1" stop-color="#ffcfa3" stop-opacity=".08"/></linearGradient></defs>
+            <g stroke="currentColor" fill="none">
+              <ellipse cx="220" cy="53" rx="83" ry="40" opacity=".17" transform="rotate(-13 220 53)"/>
+              <ellipse cx="220" cy="53" rx="98" ry="46" opacity=".13" transform="rotate(13 220 53)"/>
+              <path d="M24 23H107Q129 23 146 44T204 53 M28 83H107Q129 83 146 63T204 53 M416 23H334Q308 23 288 43T236 53 M416 83H334Q308 83 288 63T236 53" stroke-width="1" stroke-opacity=".3"/>
+              <path class="cld-packet" stroke-width="2" stroke-dasharray="10 190" stroke-linecap="round" d="M24 23H107Q129 23 146 44T204 53 M28 83H107Q129 83 146 63T204 53 M416 23H334Q308 23 288 43T236 53 M416 83H334Q308 83 288 63T236 53"/>
+            </g>
+          </svg>
+          <span class="cld-chip cld-chip-a"><i></i>37B</span>
+          <span class="cld-chip cld-chip-b"><i></i>708B</span>
+          <span class="cld-chip cld-chip-c"><i></i>Omni</span>
+          <span class="cld-chip cld-chip-d"><i></i><span data-en="Web">Поиск</span></span>
+          <div class="cld-blob"><img src="favicon.svg" alt=""><canvas class="cld-live" aria-hidden="true"></canvas></div>
         </div>
-        <div class="mx-step" hidden>
-          <p><span data-en="Compare two offers by price and terms. For complex tasks, adjust reasoning depth in Models and AI.">Сравни два предложения по цене и условиям. Для сложной задачи увеличь глубину рассуждений в «Моделях и ИИ».</span></p>
-          <div class="mx-chips"><span data-en="Reasoning depth">Глубина рассуждений</span><span>GigaChat-4-708B</span><span data-en="Comparisons">Сравнения</span></div>
-        </div>
-        <div class="mx-step" hidden>
-          <p><span data-en="Attach a screenshot to your message. Mico can interpret a chart or explain what an error means.">Прикрепи снимок экрана к сообщению. Mico разберёт график или объяснит, что означает ошибка.</span></p>
-          <div class="mx-chips"><span data-en="Charts &amp; errors">Графики и ошибки</span><span>GigaChat-3.5-Omni</span><span data-en="Mico Lens">Mico Lens</span></div>
-        </div>
-        <div class="mx-steps" aria-label="Этапы Mico Cloud"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      </div>
-      <div class="mx-stage">
-        <div class="mx-orbit" aria-label="Модели Mico Cloud">
-          <button type="button" class="mx-node act" data-step="0" style="--c:#ffcfa3"><i></i><div><b>GigaChat-4-37B</b><em data-en="Writing &amp; notes">Текст и заметки</em></div></button>
-          <button type="button" class="mx-node" data-step="1" style="--c:#ff9f8a"><i></i><div><b>GigaChat-4-708B</b><em data-en="Deep analysis">Сложный анализ</em></div></button>
-          <button type="button" class="mx-node" data-step="2" style="--c:#f6d365"><i></i><div><b>GigaChat-3.5-Omni</b><em data-en="Vision &amp; charts">Снимки и графики</em></div></button>
-        </div>
-        <div class="mx-term" aria-live="polite">
-          <div class="mx-term-bar">
-            <div class="mx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="mx-model-pill"><i class="mx-dot"></i><span class="mx-model-name">GigaChat-4-37B</span></div>
-            <span class="mx-counter">01 / 03</span>
+      </header>
+      <div class="cld-stages" aria-label="Mico Cloud — демонстрации">
+        <article class="cld-scene is-active" data-cloud-scene="0" aria-labelledby="cld-h0">
+          <div class="cld-narrative">
+            <div class="cld-kicker cld-count"><span>01 / 04</span><span data-en="WRITING">ТЕКСТ</span></div>
+            <h3 id="cld-h0"><span data-en="From notes to">Из заметок</span><br><em data-en="a clear plan.">в чёткий план.</em></h3>
+            <p data-en="Turn a long note into tasks, deadlines and next steps. Select a model suited to quick text work.">Превращай длинные заметки в задачи, сроки и следующие шаги. Выбирай модель, подходящую для быстрых текстовых задач.</p>
+            <div class="cld-model"><i class="cld-mdot"></i><span><b>GigaChat-4-37B</b><small data-en="Compact model">Компактная модель</small></span></div>
           </div>
-          <div class="mx-ask"></div>
-          <ol class="mx-list">
-            <li><b>1</b><span></span></li>
-            <li><b>2</b><span></span></li>
-            <li><b>3</b><span></span></li>
-          </ol>
-          <div class="mx-done"><span></span><em class="mx-done-tag"></em></div>
-        </div>
+          <div class="cld-demo">
+            <div class="cld-titlebar"><span class="cld-windowdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cld-demo-badge" data-en="Example · notes">Пример · заметки</span><span aria-hidden="true">01</span></div>
+            <div class="cld-prompt"><span class="cld-you" data-en="YOU">ТЫ</span><span data-en="Make a plan from today’s meeting notes.">Собери план по заметкам с сегодняшней встречи.</span></div>
+            <div class="cld-response">
+              <div class="cld-reshead"><span class="cld-spark" aria-hidden="true">✦</span><b data-en="Three next steps">Три следующих шага</b><span class="cld-ok" data-en="Plan">План</span></div>
+              <div class="cld-task" style="--d:.17s"><span class="cld-square" aria-hidden="true"></span><span><b data-en="Update the presentation">Обновить презентацию</b><small data-en="Add the latest figures">Добавить актуальные цифры</small></span><em data-en="Friday">Пт</em></div>
+              <div class="cld-task" style="--d:.29s"><span class="cld-square" aria-hidden="true"></span><span><b data-en="Review the draft">Проверить черновик</b><small data-en="Agree on the key changes">Согласовать основные правки</small></span><em data-en="Monday">Пн</em></div>
+              <div class="cld-task" style="--d:.41s"><span class="cld-square" aria-hidden="true"></span><span><b data-en="Prepare the next meeting">Подготовить встречу</b><small data-en="Bring open questions together">Собрать открытые вопросы</small></span><em data-en="Tuesday">Вт</em></div>
+            </div>
+            <div class="cld-footer"><span><i></i><span data-en="Structured text">Структурированный текст</span></span><span data-en="Illustrative example">Демонстрация</span></div>
+          </div>
+        </article>
+        <article class="cld-scene" data-cloud-scene="1" aria-labelledby="cld-h1">
+          <div class="cld-narrative">
+            <div class="cld-kicker cld-count"><span>02 / 04</span><span data-en="ANALYSIS">АНАЛИЗ</span></div>
+            <h3 id="cld-h1"><span data-en="Look at the">Смотри</span><br><em data-en="whole picture.">на картину целиком.</em></h3>
+            <p data-en="Compare options, review conditions and calculate totals. For complex requests, adjust reasoning depth under Models and AI.">Сравнивай варианты, учитывай условия и считай итог. Для сложных вопросов настрой глубину рассуждений в «Моделях и ИИ».</p>
+            <div class="cld-model"><i class="cld-mdot"></i><span><b>GigaChat-4-708B</b><small data-en="Flagship chat model">Флагманская модель чата</small></span></div>
+          </div>
+          <div class="cld-demo">
+            <div class="cld-titlebar"><span class="cld-windowdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cld-demo-badge" data-en="Example · comparison">Пример · сравнение</span><span aria-hidden="true">02</span></div>
+            <div class="cld-prompt"><span class="cld-you" data-en="YOU">ТЫ</span><span data-en="Which plan costs less over a year: 1,250 or 1,490 ₽ a month?">Какой тариф дешевле за год: 1 250 или 1 490 ₽ в месяц?</span></div>
+            <div class="cld-response">
+              <div class="cld-reshead"><span class="cld-spark" aria-hidden="true">✦</span><b data-en="Annual cost">Стоимость за год</b><span class="cld-ok" data-en="12 months">12 мес.</span></div>
+              <div class="cld-compare" style="--d:.17s"><div><span data-en="Plan A">Тариф А</span><b>15 000 ₽</b></div><div class="cld-meter"><i style="--level:84%;--d:.23s"></i></div></div>
+              <div class="cld-compare alt" style="--d:.33s"><div><span data-en="Plan B">Тариф Б</span><b>17 880 ₽</b></div><div class="cld-meter"><i style="--level:100%;--d:.39s"></i></div></div>
+              <div class="cld-conclusion" style="--d:.45s"><span data-en="Savings with Plan A">Экономия с тарифом А</span><b>2 880 ₽</b><small data-en="Assumes no other fees or price changes">Без дополнительных сборов и изменений цен</small></div>
+            </div>
+            <div class="cld-footer"><span><i></i><span data-en="Reasoning and calculations">Рассуждения и расчёты</span></span><span data-en="Illustrative example">Демонстрация</span></div>
+          </div>
+        </article>
+        <article class="cld-scene" data-cloud-scene="2" aria-labelledby="cld-h2">
+          <div class="cld-narrative">
+            <div class="cld-kicker cld-count"><span>03 / 04</span><span data-en="VISION">ИЗОБРАЖЕНИЯ</span></div>
+            <h3 id="cld-h2"><span data-en="Not just words.">Не только слова.</span><br><em data-en="See the details.">Замечай детали.</em></h3>
+            <p data-en="Attach a screenshot or a chart. Mico can explain what is shown, identify visible values and help you understand a problem.">Прикрепи скриншот или график. Mico может объяснить увиденное, выделить видимые значения и помочь разобраться в проблеме.</p>
+            <div class="cld-model"><i class="cld-mdot"></i><span><b>GigaChat-3.5-Omni</b><small data-en="Multimodal analysis">Мультимодальный анализ</small></span></div>
+          </div>
+          <div class="cld-demo">
+            <div class="cld-titlebar"><span class="cld-windowdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cld-demo-badge" data-en="Example · attachment">Пример · вложение</span><span aria-hidden="true">03</span></div>
+            <div class="cld-prompt"><span class="cld-you" data-en="YOU">ТЫ</span><span data-en="What changed on this chart?">Что изменилось на этом графике?</span></div>
+            <div class="cld-response cld-vision">
+              <div class="cld-reshead"><span class="cld-spark" aria-hidden="true">✦</span><b data-en="Reviewing the attachment">Разбор вложения</b><span class="cld-ok">Vision</span></div>
+              <div class="cld-chart" aria-label="Демонстрационный график: 84, 92, 49, 70, 81">
+                <svg viewBox="0 0 520 126" aria-hidden="true" preserveAspectRatio="none">
+                  <defs><linearGradient id="cldGraphFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcfa3" stop-opacity=".29"/><stop offset="1" stop-color="#ffcfa3" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#54453a" stroke-dasharray="3 5" stroke-width=".7"><path d="M0 20H520M0 60H520M0 100H520"/></g>
+                  <path d="M14 33 138 17 260 92 383 55 506 38V126H14Z" fill="url(#cldGraphFade)"/>
+                  <path class="cld-chart-line" pathLength="1" d="M14 33 138 17 260 92 383 55 506 38" stroke="#ffcfa3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <g fill="#ffdfbd" stroke="#1d1815" stroke-width="2"><circle cx="14" cy="33" r="4"/><circle cx="138" cy="17" r="4"/><circle cx="383" cy="55" r="4"/><circle cx="506" cy="38" r="4"/></g>
+                  <circle cx="260" cy="92" r="10" fill="#ffae91" opacity=".15"/><circle cx="260" cy="92" r="5" fill="#ffaf98"/>
+                  <path d="M260 20V83" stroke="#ffae91" stroke-dasharray="3 6" opacity=".8"/>
+                </svg>
+                <div class="cld-chart-labels"><span>84</span><span>92</span><b>49</b><span>70</span><span>81</span></div>
+              </div>
+              <div class="cld-conclusion cld-visionnote" style="--d:.46s"><b>−43</b><span data-en="Lowest value: 49. The cause is not visible on the chart.">Минимум: 49. Причину по одному графику определить нельзя.</span></div>
+            </div>
+            <div class="cld-footer"><span><i></i><span data-en="Image analysis">Анализ изображений</span></span><span data-en="Illustrative example">Демонстрация</span></div>
+          </div>
+        </article>
+        <article class="cld-scene" data-cloud-scene="3" aria-labelledby="cld-h3">
+          <div class="cld-narrative">
+            <div class="cld-kicker cld-count"><span>04 / 04</span><span data-en="WEB SEARCH">ВЕБ-ПОИСК</span></div>
+            <h3 id="cld-h3"><span data-en="Answers you">Ответы, которые</span><br><em data-en="can check.">можно проверить.</em></h3>
+            <p data-en="Enable web search for questions that need fresh information. Review the returned links; Mico marks what the sources do not confirm.">Включай веб-поиск для вопросов, где важны свежие данные. Открывай найденные ссылки и проверяй, что источники действительно подтверждают ответ.</p>
+            <div class="cld-model"><i class="cld-mdot"></i><span><b data-en="Web search">Поиск в интернете</b><small data-en="Answers with sources when available">Ответы с доступными источниками</small></span></div>
+          </div>
+          <div class="cld-demo">
+            <div class="cld-titlebar"><span class="cld-windowdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cld-demo-badge" data-en="Example · web">Пример · веб-поиск</span><span aria-hidden="true">04</span></div>
+            <div class="cld-prompt"><span class="cld-you" data-en="YOU">ТЫ</span><span data-en="Where can I download Mico and what system do I need?">Где скачать Mico и какая система нужна?</span></div>
+            <div class="cld-response">
+              <div class="cld-reshead"><span class="cld-spark" aria-hidden="true">✦</span><b data-en="Checking sources">Проверка источников</b><span class="cld-ok" data-en="Web">Поиск</span></div>
+              <a class="cld-source" href="versions.html" style="--d:.16s"><span class="cld-sourceicon" aria-hidden="true">01</span><span><b data-en="Version history">История версий</b><small>micoai.ru/versions.html</small></span><span aria-hidden="true">↗</span></a>
+              <a class="cld-source" href="guide-windows-assistant.html" data-guide-ru="guide-windows-assistant.html" data-guide-en="guide-windows-assistant-en.html?lang=en" style="--d:.31s"><span class="cld-sourceicon" aria-hidden="true">02</span><span><b data-en="Windows assistant guide">Руководство Windows</b><small>micoai.ru</small></span><span aria-hidden="true">↗</span></a>
+              <div class="cld-conclusion" style="--d:.44s"><b>Windows 11 x64</b><small data-en="Check version history for the currently available release.">Доступный выпуск проверяй в истории версий.</small></div>
+            </div>
+            <div class="cld-footer"><span><i></i><span data-en="Source-based answers">Ответы со ссылками</span></span><span data-en="Illustrative example">Демонстрация</span></div>
+          </div>
+        </article>
       </div>
+      <nav class="cld-nav" aria-label="Демонстрации Mico Cloud">
+        <button type="button" aria-pressed="true" class="is-active" data-cloud-choice="0"><i></i><span>01</span><b data-en="Writing">Текст</b></button>
+        <button type="button" aria-pressed="false" data-cloud-choice="1"><i></i><span>02</span><b data-en="Analysis">Анализ</b></button>
+        <button type="button" aria-pressed="false" data-cloud-choice="2"><i></i><span>03</span><b data-en="Vision">Vision</b></button>
+        <button type="button" aria-pressed="false" data-cloud-choice="3"><i></i><span>04</span><b data-en="Web">Поиск</b></button>
+      </nav>
+      <p class="cld-disclaimer" data-en="Examples illustrate supported tasks, not live AI output. Model access and web search depend on the configured provider and key.">Это примеры поддерживаемых задач, а не ответы ИИ в реальном времени. Доступ к моделям и поиску зависит от настроенного провайдера и ключа.</p>
     </div>
   </div>
 </section>
-<section class="mx-story mx-ultra" id="ultra" data-scene="ultra" aria-label="Первый запуск">
-  <div class="mx-pin">
-    <canvas class="mx-cv" id="ultraCv" aria-hidden="true"></canvas>
-    <div class="mx-veil" aria-hidden="true"></div>
-    <div class="mx-wave" aria-hidden="true"></div>
-    <div class="mx-grid">
-      <div class="mx-copy">
-        <div class="mx-kick"><i></i><span data-en="QUICK START · 3 STEPS">БЫСТРЫЙ СТАРТ · 3 ШАГА</span></div>
-        <h2><span data-en="First <em>launch</em>">Первый <em>запуск</em></span></h2>
-        <div class="mx-tabs" role="tablist" aria-label="Шаги первого запуска">
-          <button type="button" role="tab" class="active" aria-pressed="true"><span data-en="Get a key">Получить ключ</span></button>
-          <button type="button" role="tab" aria-pressed="false"><span data-en="Connect">Подключить</span></button>
-          <button type="button" role="tab" aria-pressed="false"><span data-en="Personalize">Настроить</span></button>
-        </div>
-        <div class="mx-step">
-          <p><span data-en="Sign in to AI Studio, open API key and create a key. Copy it and keep it out of chat.">Войди в AI Studio, открой «API-ключ» и создай ключ. Скопируй его и не отправляй в чат.</span></p>
-          <div class="mx-chips"><span>AI Studio</span><span data-en="Create in 1 min">За 1 минуту</span><span data-en="Keep private">Храни в секрете</span></div>
-        </div>
-        <div class="mx-step" hidden>
-          <p><span data-en="Open API keys in Mico settings. Name your key, paste it and choose Add key. Mico verifies it with a test request.">В настройках Mico открой «API-ключи». Введи название, вставь ключ и нажми «Добавить ключ» — Mico проверит его тестовым запросом.</span></p>
-          <div class="mx-chips"><span data-en="Encrypted storage">Локально в Mico</span><span data-en="Test request">Тестовый запрос</span><span data-en="Multiple keys">Несколько ключей</span></div>
-        </div>
-        <div class="mx-step" hidden>
-          <p><span data-en="Choose reasoning depth in Models and AI and a voice in Voice and speech. Review memory and screen access permissions.">Выбери глубину ответа в «Моделях и ИИ», затем голос в «Голосе и речи». Проверь настройки памяти и доступа к экрану.</span></p>
-          <div class="mx-chips"><span data-en="Models &amp; AI">Модели и ИИ</span><span data-en="6 voices">6 голосов</span><span data-en="Permissions">Разрешения</span></div>
-        </div>
-        <div class="mx-cta">
-          <a class="btn acc" href="https://aistudio.giga.chat/" target="_blank" rel="noopener"><span data-en="Open AI Studio ↗">Открыть AI Studio ↗</span></a>
-        </div>
-        <div class="mx-steps" aria-label="Этапы настройки"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      </div>
-      <div class="mx-stage">
-        <div class="mx-orbit" aria-label="Шаги подключения">
-          <button type="button" class="mx-node act" data-step="0" style="--c:#ffcfa3"><i></i><div><b>01 · AI Studio</b><em data-en="Create key">Создать ключ</em></div></button>
-          <button type="button" class="mx-node" data-step="1" style="--c:#ffad7a"><i></i><div><b data-en="02 · API keys">02 · API-ключи</b><em data-en="Test request">Тестовый запрос</em></div></button>
-          <button type="button" class="mx-node" data-step="2" style="--c:#ffb98a"><i></i><div><b data-en="03 · Models &amp; voice">03 · Модели и голос</b><em data-en="Ready to go">Готово к работе</em></div></button>
-        </div>
-        <div class="mx-term" aria-live="polite">
-          <div class="mx-term-bar">
-            <div class="mx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="mx-model-pill"><i class="mx-dot"></i><span class="mx-model-name">AI Studio</span></div>
-            <span class="mx-counter">01 / 03</span>
-          </div>
-          <div class="mx-ask"></div>
-          <ol class="mx-list">
-            <li><b>1</b><span></span></li>
-            <li><b>2</b><span></span></li>
-            <li><b>3</b><span></span></li>
-          </ol>
-          <div class="mx-done"><span></span><em class="mx-done-tag"></em></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script src="stories.js?v=2812-perf1"></script><div class="guide-wrap" id="ucmp" role="region" aria-labelledby="tg-title">
+<script src="mico-live.js?v=3012-cloud1"></script>
+<script src="cloud-showcase.js?v=3012-cloud1"></script>
+
+<div class="guide-wrap" id="ucmp" role="region" aria-labelledby="tg-title">
  <div class="guide">
   <div class="tg-heading"><div class="tg-kicker"><i></i> MICO AI · <kbd>Ctrl</kbd><b>+</b><kbd>J</kbd></div>
    <h2 id="tg-title"><span data-en="17 Windows tools + iPhone">17 инструментов Windows + iPhone</span></h2>
    <p><span data-en="The catalog includes 17 Windows tools and Phone for private iPhone testing. In the upcoming 2912 update, long lines in My Day reports will wrap.">В каталоге 17 инструментов Windows и «Телефон» для закрытого теста на iPhone. В готовящейся 2912 обновится «Мой день»: длинные строки отчёта будут переноситься.</span></p></div>
-  <aside id="guides" class="mg-home-links" aria-labelledby="guides-title"><h3 id="guides-title" data-en="Practical guides for Windows">Инструкции для Windows</h3><p data-en="Learn how to install Mico and use its tools for everyday tasks.">Узнай, как установить Mico и использовать его инструменты в повседневных задачах.</p><div class="mg-card-grid"><a class="mg-card" href="guide-windows-assistant.html" data-guide-en="guide-windows-assistant-en.html" data-guide-ru="guide-windows-assistant.html"><b data-en="AI assistant for Windows 11">ИИ-помощник для Windows 11</b><span data-en="Getting started with Mico for study, work and everyday tasks.">Как установить Mico и использовать его в учёбе и работе.</span><i aria-hidden="true">↗</i></a><a class="mg-card" href="guide-lens.html" data-guide-en="guide-lens-en.html" data-guide-ru="guide-lens.html"><b data-en="Recognize and translate screen text">Распознать и перевести текст с экрана</b><span data-en="Select an area, use local OCR and translate with Mico Lens.">Выделение области, локальный OCR и перевод через Mico Lens.</span><i aria-hidden="true">↗</i></a><a class="mg-card" href="guide-voice-assistant.html" data-guide-en="guide-voice-assistant-en.html" data-guide-ru="guide-voice-assistant.html"><b data-en="Voice assistant and calls">Голосовой помощник и звонки</b><span data-en="Talk with Mico, pick a voice, schedule conversations and use PC commands.">Разговор с Mico, голоса, планирование звонков и команды ПК.</span><i aria-hidden="true">↗</i></a></div></aside>
+  <aside id="guides" class="mg-home-links" aria-labelledby="guides-title"><span id="ultra" aria-hidden="true"></span><h3 id="guides-title" data-en="Practical guides for Windows">Инструкции для Windows</h3><p data-en="Learn how to install Mico and use its tools for everyday tasks.">Узнай, как установить Mico и использовать его инструменты в повседневных задачах.</p><div class="mg-card-grid"><a class="mg-card" href="guide-windows-assistant.html" data-guide-en="guide-windows-assistant-en.html" data-guide-ru="guide-windows-assistant.html"><b data-en="AI assistant for Windows 11">ИИ-помощник для Windows 11</b><span data-en="Getting started with Mico for study, work and everyday tasks.">Как установить Mico и использовать его в учёбе и работе.</span><i aria-hidden="true">↗</i></a><a class="mg-card" href="guide-lens.html" data-guide-en="guide-lens-en.html" data-guide-ru="guide-lens.html"><b data-en="Recognize and translate screen text">Распознать и перевести текст с экрана</b><span data-en="Select an area, use local OCR and translate with Mico Lens.">Выделение области, локальный OCR и перевод через Mico Lens.</span><i aria-hidden="true">↗</i></a><a class="mg-card" href="guide-voice-assistant.html" data-guide-en="guide-voice-assistant-en.html" data-guide-ru="guide-voice-assistant.html"><b data-en="Voice assistant and calls">Голосовой помощник и звонки</b><span data-en="Talk with Mico, pick a voice, schedule conversations and use PC commands.">Разговор с Mico, голоса, планирование звонков и команды ПК.</span><i aria-hidden="true">↗</i></a></div></aside>
 <div class="tg-grid">
    <div class="tg-row">
     <h3 class="tg-heading-slot tg-1" data-tone="warm">
@@ -1501,42 +1522,42 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <section data-scene="agent" id="agent"><div class="pin">
 <canvas aria-hidden="true" id="axCv"></canvas><div class="axVeil"></div>
 <div aria-hidden="true" class="axFlash"></div><div aria-hidden="true" class="axWave"></div>
-<div class="axPre" data-en="Example tasks">Примеры задач</div>
-<div aria-label="Агент Mico" aria-level="2" class="axTitle" data-enw="AGENT" data-ru="АГЕНТ" id="axTitle" role="heading"></div>
-<div class="axNode" data-app="Telegram" style="--c:#2aabee"><i></i><div><b>Telegram</b><em data-en="types “Hi!”">пишет «Привет!»</em></div></div>
-<div class="axNode" data-app="YouTube" style="--c:#ff3d3d"><i></i><div><b>YouTube</b><em data-en="plays a video full screen">включает видео на весь экран</em></div></div>
-<div class="axNode" data-app="WhatsApp" style="--c:#25d366"><i></i><div><b>WhatsApp</b><em data-en="writes a message">пишет сообщение</em></div></div>
+<div class="axPre" data-en="3012 preview · Examples">Анонс 3012 · Примеры</div>
+<div aria-label="Mico Pilot" aria-level="2" class="axTitle" data-enw="MICO PILOT" data-ru="MICO PILOT" id="axTitle" role="heading"></div>
+<div class="axNode" data-app="Telegram" style="--c:#2aabee"><i></i><div><b>Telegram</b><em data-en="drafts a message">готовит черновик</em></div></div>
+<div class="axNode" data-app="YouTube" style="--c:#ff3d3d"><i></i><div><b>YouTube</b><em data-en="video search">поиск видео</em></div></div>
+<div class="axNode" data-app="Notepad" style="--c:#25d366"><i></i><div><b data-en="Notepad">Блокнот</b><em data-en="to-do list">список задач</em></div></div>
 <div class="axNode x" data-app="VK Видео" style="--c:#0077ff"><i></i><div><b data-en="VK Video">VK Видео</b><em data-en="plays a video">включает видео</em></div></div>
-<div class="axNode" data-app="Discord" style="--c:#7b86ff"><i></i><div><b>Discord</b><em data-en="“running 10 minutes late”">«опоздаю на 10 минут»</em></div></div>
+<div class="axNode" data-app="Discord" style="--c:#7b86ff"><i></i><div><b>Discord</b><em data-en="drafts a message">готовит текст</em></div></div>
 <div class="axNode" data-app="Rutube" style="--c:#3fa9f5"><i></i><div><b>Rutube</b><em data-en="searches “Windows 11 review”">ищет «обзор Windows 11»</em></div></div>
-<div class="axNode x" data-app="Teams" style="--c:#5b5fc7"><i></i><div><b>Teams</b><em data-en="writes to colleagues">пишет коллегам</em></div></div>
-<div class="axNode" data-app="MAX" style="--c:#ffcfa3"><i></i><div><b>MAX</b><em data-en="texts Mom">пишет мамуле</em></div></div>
+<div class="axNode x" data-app="Teams" style="--c:#5b5fc7"><i></i><div><b>Teams</b><em data-en="drafts for review">готовит текст</em></div></div>
+<div class="axNode" data-app="MAX" style="--c:#ffcfa3"><i></i><div><b>MAX</b><em data-en="drafts for review">готовит черновик</em></div></div>
 <div class="axNode x" data-app="Яндекс Видео" style="--c:#fc3f1d"><i></i><div><b data-en="Yandex Video">Яндекс Видео</b><em data-en="plays a video">включает видео</em></div></div>
-<div class="axNode soon" data-app="Word · Excel · Блокнот"><i></i><div><b data-en="Word · Excel · Notepad">Word · Excel · Блокнот</b><em data-en="will write and format text">напишет и оформит текст</em></div><span class="axTag" data-en="Example">Пример</span></div>
-<div class="axNode soon" data-app="Поиск в интернете"><i></i><div><b data-en="Web search">Поиск в интернете</b><em data-en="will find and open the right site">найдёт и откроет нужный сайт</em></div><span class="axTag" data-en="Example">Пример</span></div>
-<div class="axNode soon" data-app="Кнопки на сайтах"><i></i><div><b data-en="Buttons on websites">Кнопки на сайтах</b><em data-en="will click them for you">нажмёт за тебя</em></div><span class="axTag" data-en="Example">Пример</span></div>
-<div class="axNode soon" data-app="Ответы из интернета"><i></i><div><b data-en="Answers from the web">Ответы из интернета</b><em data-en="short, with sources">коротко и с источниками</em></div><span class="axTag" data-en="Example">Пример</span></div>
-<div aria-label="Пример работы агента" class="term axTerm" id="axTerm">
+<div class="axNode soon" data-app="Reading"><i></i><div><b data-en="Reading">Чтение</b><em data-en="selected tab">по выбранной вкладке</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Compare"><i></i><div><b data-en="Compare">Сравнение</b><em data-en="selected tabs">выбранных вкладок</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Show"><i></i><div><b data-en="Show">Покажи</b><em data-en="highlights an element">подсветит элемент</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Draft"><i></i><div><b data-en="Draft">Черновик</b><em data-en="without submitting">без отправки</em></div><span class="axTag">3012</span></div>
+<div aria-label="Mico Pilot · Демонстрация / Demo" class="term axTerm" id="axTerm">
 <div class="bar"><i></i><i></i><i></i></div>
 <div class="ask" id="agAsk"></div>
 <ol id="agSteps">
-<li><b>1</b><span data-en="Opening Telegram">Открываю Telegram</span></li>
-<li><b>2</b><span data-en="Finding the chat “Mom”">Нахожу чат «Мамуля»</span></li>
-<li><b>3</b><span data-en="Typing “Hi!”">Пишу «Привет!»</span></li>
+<li><b>1</b><span data-en="Opening Notepad">Открываю Блокнот</span></li>
+<li><b>2</b><span data-en="Drafting a to-do list">Готовлю список задач</span></li>
+<li><b>3</b><span data-en="Checking the result">Проверяю результат в окне</span></li>
 </ol>
 <div aria-label="Примеры" class="agEx" id="agEx"></div>
-<div class="confirm" id="agOk"><span data-en="Send the message?">Отправить сообщение?</span><span><em data-en="Yes">Да</em><u data-en="No">Нет</u></span></div>
+<div class="confirm" id="agOk"><span data-en="Approve this step?">Разрешить этот шаг?</span><span><em data-en="Yes">Да</em><u data-en="No">Нет</u></span></div>
 </div>
-<div class="axCap" id="axC1"><div class="axBadges"><div class="kicker"><span data-en="Agent mode">Режим агента</span><span class="badge" data-en="BETA">BETA</span></div></div>
-<h2 class="split" data-en="Choose a &lt;em&gt;window first.&lt;/em&gt;">Сначала выбери <em>окно.</em></h2>
-<p class="sub" data-en="Open Agent &amp; PC. Grant the permissions you need, open the target window and describe the task. The agent may need screenshots.">Открой «Агент и ПК». Разреши нужные действия, открой целевое окно и сформулируй задачу. Для анализа агенту могут понадобиться снимки окна.</p></div>
-<div class="axCap" id="axC2"><h3 data-en="Review important steps">Проверяй каждый важный шаг</h3><div class="axRules">
-<div><b data-en="Check the recipient">Проверь адресата</b><span data-en="and text before sending.">и текст перед отправкой сообщения.</span></div>
-<div><b data-en="Close">Закрой</b><span data-en="windows containing passwords or banking details.">окна с паролями и банковскими данными.</span></div>
-<div><b data-en="Stop the agent">Останови агента</b><span data-en="with the stop command if the wrong window is selected.">командой «стоп агент», если он выбрал не то окно.</span></div>
-<div><b data-en="Revoke access">Отзови доступ</b><span data-en="in screen and input settings.">в настройках экрана и ввода.</span></div>
+<div class="axCap" id="axC1"><div class="axBadges"><div class="kicker"><span data-en="Windows agent · 2812 available">Агент Windows · 2812 доступна</span><span class="badge">BETA</span></div></div>
+<h2 class="split" data-en="Skydive becomes &lt;em&gt;Mico Pilot.&lt;/em&gt;">Skydive станет <em>Mico Pilot.</em></h2>
+<p class="sub" data-en="In the available 2812 release, Skydive opens the Show / Teach / Do panel with Ctrl+Shift+Space. Freefall and Mico Flow work in allowed Windows windows. Mico Pilot is the new name in the upcoming 3012 preview.">В доступной 2812 Skydive открывает панель «Покажи / Научи / Сделай» по Ctrl+Shift+Space. Freefall и Mico Flow помогают в разрешённых окнах Windows. В тестовой 3012 Skydive получит имя Mico Pilot.</p></div>
+<div class="axCap" id="axC2"><h3 data-en="You stay in control · 3012 Preview">Управление у тебя · 3012 Preview</h3><div class="axRules">
+<div><b data-en="Choose tabs">Выбери вкладки</b><span data-en="for access and reading.">и разреши чтение.</span></div>
+<div><b data-en="Review each action">Проверяй каждый шаг</b><span data-en="before a click or text entry.">перед кликом или вводом.</span></div>
+<div><b data-en="No submitting">Без отправки</b><span data-en="forms, payments or signing in.">форм, платежей и входа в аккаунт.</span></div>
+<div><b data-en="Stop at any time">Останови Pilot</b><span data-en="or take over manually.">или продолжи вручную.</span></div>
 </div></div>
-<div class="axCap" id="axC3"><h3 data-en="Start with a draft.">Начни с черновика.</h3><p data-en="Try “Type a to-do list for tomorrow in Notepad.” Check the result in that window.">Попробуй «Набери в Блокноте список дел на завтра». Проверь результат в самом окне.</p></div>
+<div class="axCap" id="axC3"><div class="axBadges"><div class="kicker">3012 Preview</div></div><h3 data-en="Mico Browser + Pilot">Mico Browser + Pilot</h3><p data-en="Upcoming browser mode: explain visible text, compare selected public pages, highlight elements, or fill a draft after approval. Not available in the current 2812 download.">Будущий режим браузера: объяснение текста, сравнение выбранных публичных страниц, подсветка элементов и ввод черновика после подтверждения. В доступной 2812 этого режима ещё нет.</p></div>
 </div></section>
 <section class="wide" data-scene="abilities" id="abilities">
 <div class="head"><div class="kicker fx" data-en="Everyday workflows">Сценарии на каждый день</div><h2 class="split" data-en="What to &lt;em&gt;try first?&lt;/em&gt;">Что попробовать <em>сначала?</em></h2></div>
@@ -1553,6 +1574,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h12M3 17h8"></path><circle cx="18" cy="16" r="3"></circle><path d="M20.2 18.2 22 20"></path></svg></div><h3 data-en="Knowledge Base">База знаний</h3><p data-en="Add folders and update the index. Review progress and reasons for skipped files, then search by content.">Добавь папки и обнови индекс. Следи за числом обработанных файлов и причинами пропусков. Затем ищи по тексту.</p></div>
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></div><h3 data-en="Monitor">Нагрузка</h3><p data-en="Check CPU, memory and disk usage while an app is open. Compare them after closing it.">Посмотри показатели процессора, памяти и диска во время работы программы. Сравни их с состоянием после её закрытия.</p></div>
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></div><h3 data-en="My Day">Мой день</h3><p data-en="Review time spent in apps and the summary below. Treat it as a hint about your day, not a productivity score.">Посмотри, сколько времени заняли программы. Внизу Mico подводит итог по активности. Это подсказка, а не оценка продуктивности.</p></div>
+<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1M16 9v11M6 12h7M6 15h5"/></svg></div><h3 data-en="Mico Browser · 3012 Preview">Mico Browser · 3012 Preview</h3><p data-en="Upcoming: open tabs, select public pages for analysis and ask Mico to compare their information. Available in the preview build, not in 2812.">В будущей 3012: открой вкладки, выбери публичные страницы и попроси Mico сравнить сведения. В доступной 2812 этой функции нет.</p></div>
+<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l13 10-6 1-3 6Z"/><path d="M15 4h5v5M19 18l2 2"/></svg></div><h3 data-en="Mico Pilot · 3012 Preview">Mico Pilot · 3012 Preview</h3><p data-en="Upcoming: highlight an element, or approve an individual step to follow a link or enter a draft. No payments, sign-ins or form submission.">В будущей 3012: подсветить элемент либо согласовать отдельный переход или ввод черновика. Не проводит платежи, не входит в аккаунты и не отправляет формы.</p></div>
 </div>
 </section>
 <section class="wide" data-scene="details" id="details">
@@ -1579,7 +1602,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="specs fx">
 <div style="--i:0"><i class="si"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"></path></svg></i><span data-en="System">Система</span><b data-en="Windows 11 x64">Windows 11 x64</b></div><div style="--i:1"><i class="si"><svg viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="6" y="6"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg></i><span data-en="Memory">Память</span><b data-en="4 GB RAM, 8 GB recommended">От 4 ГБ ОЗУ, лучше 8 ГБ</b></div>
 <div style="--i:2"><i class="si"><svg viewBox="0 0 24 24"><rect height="10" rx="2.5" width="18" x="3" y="7"></rect><circle cx="16.5" cy="12" r="1"></circle><path d="M6.5 12h5"></path></svg></i><span data-en="Disk">Диск</span><b data-en="App, index and caption models">Программа, индекс и модели субтитров</b></div><div style="--i:3"><i class="si"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"></path><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg></i><span data-en="Models &amp; Voice">Модели и голос</span><b data-en="AI Studio · GigaChat and SaluteSpeech">AI Studio · GigaChat и SaluteSpeech</b></div>
-<div style="--i:4"><i class="si"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8"></path></svg></i><span data-en="Agent">Агент</span><b data-en="Screen and input permissions">Доступ к экрану и вводу</b></div><div style="--i:5"><i class="si"><svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"></path><circle cx="12" cy="19" r=".8"></circle></svg></i><span data-en="Internet">Интернет</span><b data-en="Cloud chat, web search, voice and updates">Чат, поиск в сети, голос и обновления</b></div>
+<div style="--i:4"><i class="si"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8"></path></svg></i><span data-en="Windows agent">Агент Windows</span><b data-en="Separate screen and input permissions">Отдельные разрешения экрана и ввода</b></div><div style="--i:5"><i class="si"><svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"></path><circle cx="12" cy="19" r=".8"></circle></svg></i><span data-en="Internet">Интернет</span><b data-en="Cloud chat, web search, voice and updates">Чат, поиск в сети, голос и обновления</b></div>
 <div style="--i:6"><i class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></i><span data-en="Languages">Языки</span><b data-en="Russian, English">Русский, English</b></div><div style="--i:7"><i class="si"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"></path><path d="M9 12l2 2 4-4"></path></svg></i><span data-en="License">Лицензия</span><b data-en="All rights reserved">Все права защищены</b></div>
 </div>
 </section>
@@ -2460,33 +2483,7 @@ var agSec=document.getElementById("agent"),agAsk=document.getElementById("agAsk"
 
 /* несколько сценариев агента: идут по кругу, любой можно выбрать щелчком */
 
-var SC={ru:[
-
- {l:"Написать маме",q:"агент, напиши мамуле привет",s:["Открываю Telegram","Нахожу чат «Мамуля»","Пишу «Привет!»"],c:"Отправить сообщение?"},
-
- {l:"Видео на YouTube",q:"открой на ютубе 1 видео в полном экране",s:["Открываю YouTube","Включаю первое видео","Разворачиваю на весь экран"],c:null},
-
- {l:"Сообщение команде",q:"агент, напиши в Discord команде, что опоздаю на 10 минут",s:["Открываю Discord","Нахожу чат команды","Пишу «Опоздаю на 10 минут»"],c:"Отправить сообщение?"},
-
- {l:"Поиск на Rutube",q:"агент, найди на Rutube обзор Windows 11",s:["Открываю Rutube","Ищу «обзор Windows 11»","Включаю первое видео"],c:null},
-
- {l:"Заполнить форму",q:"агент, заполни форму на сайте моими контактами",s:["Читаю поля формы","Нахожу имя, телефон и почту","Готовлю данные из профиля"],c:"Подставить телефон и почту?"},
-
- {l:"Лайк видео",q:"агент, поставь лайк последнему видео канала",s:["Открываю канал","Нахожу последнее видео","Нахожу кнопку «Нравится»"],c:"Поставить лайк?"}],
-
-en:[
-
- {l:"Text Mom",q:"agent, text Mom “hi”",s:["Opening Telegram","Finding the chat “Mom”","Typing “Hi!”"],c:"Send the message?"},
-
- {l:"YouTube video",q:"open the first YouTube video in full screen",s:["Opening YouTube","Playing the first video","Going full screen"],c:null},
-
- {l:"Message the team",q:"agent, tell the team on Discord I’ll be 10 minutes late",s:["Opening Discord","Finding the team chat","Typing “Running 10 minutes late”"],c:"Send the message?"},
-
- {l:"Search Rutube",q:"agent, find a Windows 11 review on Rutube",s:["Opening Rutube","Searching “Windows 11 review”","Playing the first video"],c:null},
-
- {l:"Fill in a form",q:"agent, fill in the form on this site with my contacts",s:["Reading the form fields","Finding name, phone and email","Preparing data from your profile"],c:"Fill in phone and email?"},
-
- {l:"Like a video",q:"agent, like the channel’s latest video",s:["Opening the channel","Finding the latest video","Finding the “Like” button"],c:"Like the video?"}]},scI=0;
+var SC={"ru":[{"l":"Блокнот","q":"2812 · Агент, набери список задач в Блокноте","s":["Открываю разрешённое окно","Готовлю список задач","Проверяю результат в окне"],"c":null},{"l":"Сообщение","q":"2812 · Агент, подготовь черновик сообщения","s":["Открываю разрешённый Telegram","Нахожу нужный чат","Предлагаю набрать черновик"],"c":"Подтвердить ввод текста?"},{"l":"Поиск видео","q":"2812 · Найди обзор Windows 11","s":["Открываю разрешённый Rutube","Нахожу результаты поиска","Показываю подходящий обзор"],"c":null},{"l":"3012 · Объясни","q":"3012 Preview · Сравни две выбранные страницы","s":["Запрашиваю доступ к вкладкам","Читаю видимый текст","Готовлю сравнение с источниками"],"c":null},{"l":"3012 · Покажи","q":"3012 Preview · Покажи раздел с инструкцией","s":["Читаю разрешённую страницу","Нахожу подходящий элемент","Подсвечиваю его без кликов"],"c":null},{"l":"3012 · Сделай","q":"3012 Preview · Подготовь текст в пустом поле","s":["Проверяю разрешённую страницу","Нахожу доступное текстовое поле","Показываю черновик для проверки"],"c":"Разрешить ввод? Без отправки."}],"en":[{"l":"Notepad","q":"2812 · Agent, type a to-do list in Notepad","s":["Opening an allowed window","Drafting a to-do list","Checking the visible result"],"c":null},{"l":"Message","q":"2812 · Agent, prepare a message draft","s":["Opening allowed Telegram","Finding the requested chat","Proposing a draft to type"],"c":"Approve typing the draft?"},{"l":"Find a video","q":"2812 · Find a Windows 11 review","s":["Opening allowed Rutube","Finding search results","Showing a relevant review"],"c":null},{"l":"3012 · Explain","q":"3012 Preview · Compare two selected pages","s":["Requesting access to tabs","Reading visible page text","Preparing a sourced comparison"],"c":null},{"l":"3012 · Show","q":"3012 Preview · Show me the instructions","s":["Reading the allowed page","Finding the relevant element","Highlighting without clicking"],"c":null},{"l":"3012 · Do","q":"3012 Preview · Prepare text in a blank field","s":["Checking the allowed page","Finding an eligible text field","Proposing a draft for review"],"c":"Approve typing? No submitting."}]},scI=0;
 
 var agEx=document.getElementById("agEx"),okTxt=agOk.querySelector("span"),okBtns=agOk.querySelectorAll("span")[1];
 
@@ -2500,7 +2497,7 @@ function agPlay(pick){if(typeof pick==="number")scI=pick;var id=++agRun,en=docum
 
  agLis.forEach(function(l,k){l.classList.remove("on","ok");l.querySelector("span").textContent=sc.s[k]||""});
 
- okTxt.textContent=sc.c||(en?"Done ✓":"Готово ✓");okBtns.style.display=sc.c?"":"none";
+ okTxt.textContent=sc.c||(en?"Illustration complete":"Пример завершён");okBtns.style.display=sc.c?"":"none";
 
  var at=function(ms,f){setTimeout(function(){if(id===agRun&&agVis)f()},ms)};
 
@@ -2513,24 +2510,6 @@ function agPlay(pick){if(typeof pick==="number")scI=pick;var id=++agRun,en=docum
   at(e+1600,function(){MICO.setMood("happy",1.6,"thinking")});
 
   at(e+4600,function(){scI=(scI+1)%L.length;agPlay()})}})();}
-
-function agPlayOld(){var id=++agRun,en=document.documentElement.lang==="en",q=en?"agent, text Mom “hi”":"агент, напиши мамуле привет",i=0;
-
- agAsk.textContent="";agLis.forEach(function(l){l.classList.remove("on","ok")});agOk.classList.remove("on");
-
- var at=function(ms,f){setTimeout(function(){if(id===agRun&&agVis)f()},ms)};
-
- (function type(){if(id!==agRun||!agVis)return;if(i<=q.length){agAsk.textContent=q.slice(0,i++);setTimeout(type,55)}else{
-
-  agLis.forEach(function(l,k){at(500+k*900,function(){l.classList.add("on")});at(1100+k*900,function(){l.classList.add("ok")})});
-
-  at(500+agLis.length*900+300,function(){agOk.classList.add("on");MICO.setMood("curious",1.4,"thinking")});
-
-  at(500+agLis.length*900+1700,function(){MICO.setMood("happy",1.6,"thinking")});
-
-  at(500+agLis.length*900+5200,agPlay)}})();}
-
-
 
 /* ---------- FAQ: ответ плавно выезжает ---------- */
 
@@ -2822,9 +2801,9 @@ var ax=document.getElementById("agent"),axPin=ax.querySelector(".pin"),axCv=docu
 
 var axAll=[].slice.call(ax.querySelectorAll(".axNode:not(.soon)")),axSoon=[].slice.call(ax.querySelectorAll(".axNode.soon")),axCaps=[1,2,3].map(function(k){return document.getElementById("axC"+k)});
 
-var APP=["Telegram","YouTube","Discord","Rutube",null,null];
+var APP=["Notepad","Telegram","Rutube",null,null,null];
 
-function buildAxT(){var s=axT.getAttribute(isEn()?"data-enw":"data-ru"),o="";axT.setAttribute("aria-label",isEn()?"Mico Agent":"Агент Mico");for(var i=0;i<s.length;i++)o+='<span style="animation-delay:'+(i*.07).toFixed(2)+'s,'+(-i*.3).toFixed(2)+'s">'+s[i]+"</span>";axT.innerHTML=o}buildAxT();
+function buildAxT(){var s=axT.getAttribute(isEn()?"data-enw":"data-ru"),o="";axT.setAttribute("aria-label","Mico Pilot");for(var i=0;i<s.length;i++)o+='<span style="animation-delay:'+(i*.07).toFixed(2)+'s,'+(-i*.3).toFixed(2)+'s">'+(s[i]===" "?"&nbsp;":s[i])+"</span>";axT.innerHTML=o}buildAxT();
 
 var axVis=false,axSlam=false,axSlamT=-9,axAct=-1,axActT=-9,axNext=0,axCyc=-1,axCapOn=-2,axTermOn=false,axStars=[],axSparks=[],axW=0,axH=0,axDpr=0,axLast=0;
 
