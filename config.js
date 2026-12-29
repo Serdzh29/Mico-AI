@@ -9,13 +9,14 @@ window.MICOSITE = {
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
 {
-  "version": 2912,
+  "version": 3012,
   "date": "",
   "preview": true,
   "upcoming": true,
   "current": false,
   "ru": [
-    "Анонс: 2912 ещё не вышла. Доступная для загрузки версия — 2812 Reborn.",
+    "С версии 3012 Mico перейдёт в бета-тестирование. Бета пока не вышла. Доступная для загрузки версия — 2812 Reborn.",
+    "Mico Browser и Mico Pilot: в тестовой сборке можно сравнивать выбранные вкладки, подсвечивать элементы страницы и готовить черновики без отправки форм.",
     "Звонки: исправлена озвучка приветствия. Обновлены таймер, субтитры и кнопка завершения звонка.",
     "Интерфейс: длинные строки в разделе «Мой день» переносятся, а анимации переходов занимают меньше времени.",
     "Веб-поиск: усилена проверка фактов по свежим источникам; при временном сбое поиск повторяется.",
@@ -23,7 +24,8 @@ window.MICOSITE = {
     "Профиль: перед удалением можно выбрать, что сохранить в резервном архиве: чаты, память или настройки. Архив можно использовать при восстановлении."
   ],
   "en": [
-    "Preview: 2912 is not out yet. The available download is 2812 Reborn.",
+    "Mico will enter beta testing with version 3012. The beta is not out yet. The available download is 2812 Reborn.",
+    "Mico Browser and Mico Pilot: the test build compares selected tabs, highlights elements on a page and prepares drafts without submitting forms.",
     "Calls: fixes the silent greeting and updates the timer, captions, and end-call control.",
     "Interface: long lines wrap in My Day and transitions take less time.",
     "Web search: checks facts against fresh sources and retries temporary search failures.",

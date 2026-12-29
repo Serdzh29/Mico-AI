@@ -3,11 +3,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title data-en="All versions — Mico AI" data-ru="Все версии — Mico AI">Все версии — Mico AI</title>
+<title data-en="Mico AI versions · Next: the 3012 beta" data-ru="Все версии Mico AI · Следующая: бета 3012">Все версии Mico AI · Следующая: бета 3012</title>
 <meta content="#0b0908" name="theme-color"/><meta content="index, follow" name="robots"/>
 <link href="https://micoai.ru/versions.html" rel="canonical"/>
 <link href="favicon.svg?v=2" rel="icon" type="image/svg+xml"/><link href="favicon-32.png?v=2" rel="icon" sizes="32x32" type="image/png"/><link href="favicon.ico?v=2" rel="shortcut icon"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon"/><link href="site.webmanifest" rel="manifest"/>
-<script src="config.js"></script>
+<script src="config.js?v=3012-beta"></script>
 <style>
 
 :root{--acc:#FFCFA3;--rgb:255,207,163;--bg:#0b0908;--t1:#f7f3ef;--t2:#a9a29b;--line:rgba(255,255,255,.1);--f:"Segoe UI Variable Display","SF Pro Display",-apple-system,"Segoe UI",Inter,system-ui,sans-serif}
@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <body>
 <header class="top"><a class="brand" data-keep="./" href="./"><img alt="" height="26" src="favicon-48.png" style="vertical-align:-6px;margin-right:9px" width="26"/>Mico AI</a><div class="r"><div class="lang"><button class="on active" data-lang="ru">RU</button><button data-lang="en">EN</button></div><a class="btn acc sm dl" href="Mico.exe"><span class="ru">Скачать 2812</span><span class="en">Download 2812</span></a></div></header>
 <main id="updates">
-<div class="ru"><h1>Все версии</h1><p class="lead">2912 ещё не вышла. Ниже можно посмотреть, что в ней изменится. Для Windows доступна 2812 Reborn от 28 декабря 2026 года. Отдельная тестовая версия 3012 Preview с Mico Pilot ещё не опубликована.</p></div><div class="en"><h1>All versions</h1><p class="lead">2912 is not out yet. See what is planned below. The current Windows download is 2812 Reborn, released on December 28, 2026. The separate experimental 3012 Preview with Mico Pilot has not been published.</p></div><div id="rel"></div>
+<div class="ru"><h1>Все версии · <strong>3012 перейдёт в бету</strong></h1><p class="lead"><strong>С версии 3012 Mico перейдёт в бета-тестирование.</strong> Ниже собрали запланированные изменения, включая Mico Pilot. Бета ещё не опубликована. Для Windows доступна стабильная 2812 Reborn от 28 декабря 2026 года.</p></div><div class="en"><h1>All versions · <strong>3012 will enter beta</strong></h1><p class="lead"><strong>Mico will enter beta testing with version 3012.</strong> The changes planned for the beta, including Mico Pilot, are listed below. The beta has not been released. The current stable Windows download is 2812 Reborn, released on December 28, 2026.</p></div><div id="rel"></div>
 </main>
 <footer><span>© 2026 Mico AI</span><a data-keep="privacy.html" href="privacy.html"><span class="ru">Политика конфиденциальности</span><span class="en">Privacy policy</span></a><a data-keep="license.html" href="license.html"><span class="ru">Лицензия</span><span class="en">License</span></a><a data-keep="versions.html" href="versions.html"><span class="ru">Все версии</span><span class="en">All versions</span></a><a data-keep="./" href="./"><span class="ru">На главную</span><span class="en">Home</span></a></footer>
 <script>
@@ -79,11 +79,11 @@ window.renderReleases=function(L){var host=document.getElementById("rel");if(!ho
 
  MICOSITE.releases.forEach(function(r){var d=document.createElement("div");d.className="card"+(r.preview||r.current?" cur":"");
 
-  var items=(r[L]||r.ru||[]).map(function(x){var li=document.createElement("li");li.textContent=x;return li.outerHTML}).join("");
+  var items=(r[L]||r.ru||[]).map(function(x,i){var li=document.createElement("li");if(r.upcoming&&i===0){var badge=document.createElement("strong");badge.textContent=x;li.appendChild(badge)}else{li.textContent=x}return li.outerHTML}).join("");
 
   var url=r.url||MICOSITE.download;
 
-  d.innerHTML='<div class="h"><div><span class="v">'+r.version+'</span>'+(r.upcoming?'<span class="tag">'+(L==="en"?"Not released":"Ещё не вышла")+'</span>':r.preview?'<span class="tag">'+(L==="en"?"preview":"обзор")+'</span>':r.current?'<span class="tag">'+(L==="en"?"latest":"последняя")+'</span>':'')+(r.date?'<div class="date">'+r.date+'</div>':'')+'</div>'+
+  d.innerHTML='<div class="h"><div><span class="v">'+r.version+'</span>'+(r.upcoming?'<strong class="tag">'+(L==="en"?"Upcoming beta":"Будущая бета")+'</strong>':r.preview?'<span class="tag">'+(L==="en"?"preview":"обзор")+'</span>':r.current?'<span class="tag">'+(L==="en"?"latest":"последняя")+'</span>':'')+(r.date?'<div class="date">'+r.date+'</div>':'')+'</div>'+
 
    (r.current&&!r.upcoming?'<a class="btn acc sm" href="'+url+'">'+(L==="en"?"Download":"Скачать")+'</a>':'')+'</div><ul>'+items+'</ul>';host.appendChild(d)})};
 
