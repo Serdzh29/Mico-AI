@@ -40,7 +40,7 @@
 - **Как скопировать текст с картинки или из окна, где его нельзя выделить?** Запусти Mico Lens сочетанием `Alt+M`, выдели прямоугольник и скопируй результат. [Инструкция по распознаванию текста с экрана](https://micoai.ru/guide-lens.html).
 - **Как поговорить с Мико голосом?** Открой голосовой звонок в приложении и разреши доступ к микрофону. Если Мико тебя не слышит, проверь выбранное устройство ввода. [Голосовые звонки, субтитры и проверка микрофона](https://micoai.ru/guide-voice-assistant.html).
 
-**English:** Mico AI is a standalone desktop assistant for Windows 11 x64. Find the [Windows setup guide](https://micoai.ru/guide-windows-assistant-en.html), [screen OCR instructions](https://micoai.ru/guide-lens-en.html) and [voice troubleshooting guide](https://micoai.ru/guide-voice-assistant-en.html). [Check the official Windows download](https://micoai.ru/download-guide-en.html) and [learn which features use your own API key](https://micoai.ru/cloud-guide-en.html). The public download is 2812 Reborn; the upcoming 3012 release will move the whole project into beta.
+**English:** Mico AI is a standalone desktop assistant for Windows 11 x64. Find the [Windows setup guide](https://micoai.ru/guide-windows-assistant-en.html), [screen OCR instructions](https://micoai.ru/guide-lens-en.html) and [voice troubleshooting guide](https://micoai.ru/guide-voice-assistant-en.html). [Check the official Windows download](https://micoai.ru/download-guide-en.html) and [learn which features use your own API key](https://micoai.ru/cloud-guide-en.html). The [guide to creating Word documents, spreadsheets and slides](https://micoai.ru/guide-documents-en.html) and the [guide to finding local files and information in documents](https://micoai.ru/guide-file-search-en.html) explain two practical workflows. The public download is 2812 Reborn; the upcoming 3012 release will move the whole project into beta.
 
 <a name="содержание"></a>
 
@@ -215,6 +215,8 @@ Mico не заменяет телефонную связь между людьм
 - **Dedupe** находит точные копии по SHA-256; перенос в корзину выполняется только после подтверждения.
 
 Индекс не охватывает весь диск сам по себе. После обновления исходных документов при необходимости перезапусти индексацию выбранных папок.
+
+**Практические инструкции:** [как подготовить документ Word, таблицу Excel или презентацию PowerPoint](https://micoai.ru/guide-documents.html) · [как найти файл по названию и текст внутри выбранных документов](https://micoai.ru/guide-file-search.html).
 
 ### 05 · Возвращайся к своим делам
 
