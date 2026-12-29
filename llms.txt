@@ -1,0 +1,36 @@
+# Mico AI (Мико)
+
+> Mico AI is an independent animated desktop AI companion for Windows 11 x64, developed by Serdzh29. It combines chat and voice with selected-screen OCR, file search, document workflows and permitted Windows actions. It is not Microsoft Copilot or the character named Mico in Microsoft's products.
+
+The official website is https://micoai.ru/. The application is free to download; third-party cloud model usage may incur provider charges and requires the user's own API key. Supported local tools can work without a cloud key. Data handling depends on the feature and configured provider.
+
+## Current version and availability
+
+- [Official releases](https://github.com/Serdzh29/Mico-AI/releases): source of truth for the available Windows installer and published checksums.
+- [Version history](https://micoai.ru/versions.html): distinguish released builds from previews.
+- [Project beta transition](https://micoai.ru/#beta): version 2812 Reborn is the current public release as of 2026-12-30; 3012 is announced, not publicly available, and begins beta testing of the whole project.
+- Mico Browser and its Mico Pilot browser agent are forthcoming 3012 beta features, not part of public 2812. Mico for iPhone is in closed testing.
+- [Official README](https://github.com/Serdzh29/Mico-AI): detailed feature documentation and genuine interface screenshots.
+
+## Guides
+
+- [Скачать и установить Mico AI](https://micoai.ru/download-guide.html): requirements, official download and getting started.
+- [Download and install Mico AI](https://micoai.ru/download-guide-en.html): English installation guide.
+- [Mico Cloud и API-ключи](https://micoai.ru/cloud-guide.html): cloud capabilities, own keys, local functions, and limitations.
+- [Mico Cloud and API keys](https://micoai.ru/cloud-guide-en.html): English usage guide.
+
+- [ИИ-помощник для Windows 11](https://micoai.ru/guide-windows-assistant.html): overview, actual capabilities and limits.
+- [Windows AI assistant](https://micoai.ru/guide-windows-assistant-en.html): English guide.
+- [Mico Lens: OCR и перевод текста с экрана](https://micoai.ru/guide-lens.html): select screen text, recognize and copy, then optionally translate.
+- [Mico Lens OCR guide](https://micoai.ru/guide-lens-en.html): English guide.
+- [Голосовой помощник](https://micoai.ru/guide-voice-assistant.html): voice and captions.
+- [Voice assistant guide](https://micoai.ru/guide-voice-assistant-en.html): English guide.
+
+## Policies and feedback
+
+- [Privacy](https://micoai.ru/privacy.html): local and cloud processing, permissions and storage.
+- [License](https://micoai.ru/license.html): free download under the project's proprietary terms; public repository visibility does not mean open-source licensing.
+- [Issue tracker](https://github.com/Serdzh29/Mico-AI/issues): report bugs without sharing keys, pairing codes, passwords, or personal information.
+- [2026 year in review](https://micoai.ru/yearbook-archive.html): historical project development.
+
+This is an optional navigation summary for tools that read Markdown, not a search-ranking directive. For the current release, see the official release list.

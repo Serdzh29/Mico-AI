@@ -35,4 +35,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-voice-assistant-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-voice-assistant.html"/>
   </url>
+  <url><loc>https://micoai.ru/download-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/download-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/download-guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/download-guide.html"/>
+  </url>
+  <url><loc>https://micoai.ru/download-guide-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/download-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/download-guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/download-guide.html"/>
+  </url>
+  <url><loc>https://micoai.ru/cloud-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/cloud-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/cloud-guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/cloud-guide.html"/>
+  </url>
+  <url><loc>https://micoai.ru/cloud-guide-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/cloud-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/cloud-guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/cloud-guide.html"/>
+  </url>
 </urlset>
