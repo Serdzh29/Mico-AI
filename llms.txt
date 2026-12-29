@@ -26,6 +26,11 @@ The official website is https://micoai.ru/. The application is free to download;
 - [Голосовой помощник](https://micoai.ru/guide-voice-assistant.html): voice and captions.
 - [Voice assistant guide](https://micoai.ru/guide-voice-assistant-en.html): English guide.
 
+- [Документы, таблицы и презентации](https://micoai.ru/guide-documents.html): создать черновик, выбрать DOCX/PPTX/XLSX и сохранить его.
+- [Documents, spreadsheets and presentations](https://micoai.ru/guide-documents-en.html): English document guide.
+- [Поиск файлов и база знаний](https://micoai.ru/guide-file-search.html): поиск по имени и фрагментам текста, индекс выбранных папок.
+- [File search and Knowledge Base](https://micoai.ru/guide-file-search-en.html): English file search and indexing guide.
+
 ## Policies and feedback
 
 - [Privacy](https://micoai.ru/privacy.html): local and cloud processing, permissions and storage.
