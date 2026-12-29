@@ -24,7 +24,7 @@ def test_check_blocks_only_when_site_is_newer():
     assert S.check(local=2512, fetch=lambda: None) is None            # сайт не ответил — пускаем
     assert S.check(local=2513, fetch=lambda: 2512) is None            # сборка новее сайта — пускаем
     info = S.check(local=2512, fetch=lambda: 2513)
-    assert info and info["latest"] == 2513 and info["url"].startswith("https://serdzh29.github.io/Mico-AI")
+    assert info and info["latest"] == 2513 and info["url"].startswith("https://micoai.ru/")
 
 
 if __name__ == "__main__":
