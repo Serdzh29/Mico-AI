@@ -602,17 +602,21 @@ transition:opacity .9s calc(var(--i,0)*.07s),transform 1.2s calc(var(--i,0)*.07s
 
 @keyframes shake{0%,100%{transform:none}15%{transform:translate(-12px,6px)}30%{transform:translate(10px,-8px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(6px,6px)}80%{transform:translate(-3px,2px)}}
 
-.axPre{position:absolute;left:50%;top:70%;z-index:3;transform:translateX(-50%);font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#e9dfd6;white-space:nowrap;transition:opacity .5s,letter-spacing 1.4s}
+.axPre{position:absolute;left:50%;top:70%;z-index:3;transform:translateX(-50%);font-size:clamp(10px,1.25vw,13px);font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#e9dfd6;text-align:center;width:max-content;max-width:86%;white-space:normal;transition:opacity .5s,letter-spacing 1.4s}
 
 #agent:not(.slam) .axPre{animation:prePulse 1.6s ease-in-out infinite}@keyframes prePulse{50%{opacity:.45}}#agent.slam .axPre{opacity:0;letter-spacing:.8em}
 
-.axTitle{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%);font-size:clamp(32px,14vw,240px);font-weight:900;letter-spacing:-.06em;line-height:1.05;padding-bottom:.08em;white-space:nowrap;pointer-events:none;opacity:0}
+.axTitle{position:absolute;left:50%;top:46%;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.24em;width:max-content;font-size:clamp(20px,min(12vw,23vh),220px);font-weight:900;letter-spacing:-.045em;line-height:1.12;padding:.04em .10em .08em;white-space:nowrap;pointer-events:none;opacity:0}
+.axTitle .axWord{display:inline-flex;align-items:center;flex:none}
+.axTitle .axGlyph{transform-origin:center bottom;flex:none}
 
 #agent.slam .axTitle{opacity:1}
 
-.axTitle span{display:inline-block;background:linear-gradient(100deg,#ffb98a,#ffad7a 30%,#ff9f8a 55%,#ffcfa3 75%,#f6d365,#ffb98a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.axTitle .axGlyph{display:inline-block;background:linear-gradient(100deg,#ffb98a,#ffad7a 30%,#ff9f8a 55%,#ffcfa3 75%,#f6d365,#ffb98a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 
-#agent.slam .axTitle span{animation:slam .9s cubic-bezier(.2,1.4,.3,1) both,shine 7s linear infinite}
+#agent.slam .axTitle .axGlyph{animation:pilotGlyphIn .72s cubic-bezier(.22,.75,.25,1) both}
+@keyframes pilotGlyphIn{0%{opacity:0;transform:translateY(.24em) scale(.86)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#agent.slam .axTitle .axGlyph{animation:none!important}}
 
 @keyframes slam{0%{opacity:0;transform:scale(3.4) translateY(-.2em)}55%{opacity:1}100%{opacity:1;transform:none}}
 
@@ -657,6 +661,37 @@ box-shadow:0 14px 40px -14px rgba(0,0,0,.7);opacity:0;will-change:transform,opac
 background:linear-gradient(160deg,rgba(38,32,28,.97),rgba(16,14,12,.98));box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 120px -30px rgba(var(--rgb),.6)}
 
 #agent .axTerm.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#agent .axTerm{width:min(530px,43vw);max-height:calc(100svh - 164px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#agent .axTerm .bar{align-items:center}
+#agent .axDemoTag{margin-left:auto;color:var(--acc);font-size:10px;line-height:1.2;font-weight:750;letter-spacing:.06em}
+#agent .axNode{white-space:normal;max-width:min(205px,22vw)}
+#agent .axNode b{overflow-wrap:anywhere}
+#agent .axNode em{line-height:1.25}
+#agent .axNode.act em,#agent .axNode.soon em{max-height:36px}
+#agent .axNode.soon{max-width:210px}
+#agent .axPreviewMark{color:var(--acc);font-weight:800;letter-spacing:.12em}
+@media(max-width:900px){
+ #agent .axNode{max-width:41vw;min-width:0;padding:7px 10px}
+ #agent .axNode.soon{width:min(160px,41vw);max-width:41vw}
+ #agent .axNode em{font-size:10px}
+ #agent .axTerm{width:92vw;top:53%;max-height:calc(100svh - 166px)}
+ #agent .axTerm .agEx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #agent .axTerm .agEx button{min-width:0;min-height:34px;line-height:1.15;font-size:11px;padding:6px 4px;overflow-wrap:anywhere}
+ #agent .axTerm .confirm{padding:9px;font-size:12px}
+ #agent .axCap .sub,#agent .axCap p{font-size:13px;line-height:1.48}
+ #agent .axRules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ #agent .axRules div {font-size:11px;padding:8px}
+ #agent .axNode{font-size:11px;padding:6px 8px}
+ #agent .axNode i{width:7px;height:7px}
+ #agent .axCap .sub,#agent .axCap p{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #agent .axTerm{top:53%;max-height:calc(100svh - 126px)}
+ #agent .axRules div{padding:6px;font-size:11px}
+}
+
 
 /* ИИ: без тяжёлых размытий — плавно и без мерцания */
 
@@ -1033,7 +1068,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 </style>
 <link rel="stylesheet" href="tool-guide.css?v=2812-tools2">
-<link rel="stylesheet" href="cloud-showcase.css?v=3012-cloud1">
+<link rel="stylesheet" href="cloud-showcase.css?v=3012-cloud2">
 <section class="cld-story" id="cloud" data-scene="cloud" aria-labelledby="cld-title">
   <div class="cld-pin">
     <div class="cld-light" aria-hidden="true"></div>
@@ -1045,20 +1080,67 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <p class="cld-subtitle" data-en="Cloud intelligence for everyday tasks, using your own API key.">Облачный интеллект для повседневных задач. Работает с твоим API-ключом.</p>
         </div>
         <div class="cld-reactor" aria-hidden="true">
-          <svg viewBox="0 0 440 106" preserveAspectRatio="xMidYMid meet" class="cld-circuit">
-            <defs><linearGradient id="cldBeam"><stop stop-color="#ffcfa3" stop-opacity=".08"/><stop offset=".5" stop-color="#ffe7cc" stop-opacity=".85"/><stop offset="1" stop-color="#ffcfa3" stop-opacity=".08"/></linearGradient></defs>
-            <g stroke="currentColor" fill="none">
-              <ellipse cx="220" cy="53" rx="83" ry="40" opacity=".17" transform="rotate(-13 220 53)"/>
-              <ellipse cx="220" cy="53" rx="98" ry="46" opacity=".13" transform="rotate(13 220 53)"/>
-              <path d="M24 23H107Q129 23 146 44T204 53 M28 83H107Q129 83 146 63T204 53 M416 23H334Q308 23 288 43T236 53 M416 83H334Q308 83 288 63T236 53" stroke-width="1" stroke-opacity=".3"/>
-              <path class="cld-packet" stroke-width="2" stroke-dasharray="10 190" stroke-linecap="round" d="M24 23H107Q129 23 146 44T204 53 M28 83H107Q129 83 146 63T204 53 M416 23H334Q308 23 288 43T236 53 M416 83H334Q308 83 288 63T236 53"/>
-            </g>
-          </svg>
-          <span class="cld-chip cld-chip-a"><i></i>37B</span>
-          <span class="cld-chip cld-chip-b"><i></i>708B</span>
-          <span class="cld-chip cld-chip-c"><i></i>Omni</span>
-          <span class="cld-chip cld-chip-d"><i></i><span data-en="Web">Поиск</span></span>
-          <div class="cld-blob"><img src="favicon.svg" alt=""><canvas class="cld-live" aria-hidden="true"></canvas></div>
+          <div class="cld-reactor-panel">
+            <svg viewBox="0 0 540 164" preserveAspectRatio="xMidYMid meet" class="cld-circuit" aria-hidden="true">
+              <defs>
+                <radialGradient id="cld-coreglow"><stop stop-color="#ffcfa3" stop-opacity=".17"/><stop offset=".64" stop-color="#ffcfa3" stop-opacity=".035"/><stop offset="1" stop-color="#ffcfa3" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cld-orbitpaint" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#ffcfa3" stop-opacity=".08"/><stop offset=".45" stop-color="#ffd8b9" stop-opacity=".40"/><stop offset="1" stop-color="#ffcfa3" stop-opacity=".07"/>
+                </linearGradient>
+              </defs>
+              <circle cx="270" cy="82" r="80" fill="url(#cld-coreglow)"/>
+              <g fill="none" stroke="currentColor">
+                <ellipse class="cld-orbit-base" cx="270" cy="82" rx="103" ry="43" transform="rotate(-15 270 82)"/>
+                <ellipse class="cld-orbit-base" cx="270" cy="82" rx="103" ry="43" transform="rotate(15 270 82)"/>
+                <circle class="cld-core-ring" cx="270" cy="82" r="61" stroke="url(#cld-orbitpaint)"/>
+                <g class="cld-rotor">
+                  <circle cx="270" cy="82" r="67" stroke-opacity=".12" stroke-dasharray="2 7"/>
+                  <path d="M270 15A67 67 0 0 1 330 52M270 149A67 67 0 0 1 210 112" stroke="url(#cld-orbitpaint)" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle class="cld-orbit-bead" cx="270" cy="15" r="2.7" fill="currentColor" stroke="none"/>
+                  <circle class="cld-orbit-bead" cx="270" cy="149" r="1.8" fill="currentColor" stroke="none" opacity=".46"/>
+                </g>
+              </g>
+              <g class="cld-route" data-cld-route="0">
+                <path class="cld-wire" d="M100 34H137C168 34 180 64 203 72L228 80"/>
+                <path class="cld-signal" pathLength="100" d="M100 34H137C168 34 180 64 203 72L228 80"/>
+                <circle class="cld-endpoint" cx="102" cy="34" r="3"/>
+              </g>
+              <g class="cld-route" data-cld-route="1">
+                <path class="cld-wire" d="M100 130H137C168 130 180 100 203 92L228 84"/>
+                <path class="cld-signal" pathLength="100" d="M100 130H137C168 130 180 100 203 92L228 84"/>
+                <circle class="cld-endpoint" cx="102" cy="130" r="3"/>
+              </g>
+              <g class="cld-route" data-cld-route="2">
+                <path class="cld-wire" d="M440 34H403C372 34 360 64 337 72L312 80"/>
+                <path class="cld-signal" pathLength="100" d="M440 34H403C372 34 360 64 337 72L312 80"/>
+                <circle class="cld-endpoint" cx="438" cy="34" r="3"/>
+              </g>
+              <g class="cld-route" data-cld-route="3">
+                <path class="cld-wire" d="M440 130H403C372 130 360 100 337 92L312 84"/>
+                <path class="cld-signal" pathLength="100" d="M440 130H403C372 130 360 100 337 92L312 84"/>
+                <circle class="cld-endpoint" cx="438" cy="130" r="3"/>
+              </g>
+            </svg>
+            <span class="cld-chip cld-chip-a">
+              <span class="cld-chip-icon"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h7"/><path d="m17 16 2 2 3-4"/></svg></span>
+              <span><b>37B</b><small data-en="Writing">Текст</small></span>
+            </span>
+            <span class="cld-chip cld-chip-b">
+              <span class="cld-chip-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-7"/></svg></span>
+              <span><b>708B</b><small data-en="Analysis">Анализ</small></span>
+            </span>
+            <span class="cld-chip cld-chip-c">
+              <span class="cld-chip-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m5 17 5-4 3 2 3-4 3 4"/></svg></span>
+              <span><b>Omni</b><small data-en="Vision">Изображения</small></span>
+            </span>
+            <span class="cld-chip cld-chip-d">
+              <span class="cld-chip-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M6 11h10M11 5c3 3 3 9 0 12"/></svg></span>
+              <span><b data-en="Web">Веб</b><small data-en="Sources">Источники</small></span>
+            </span>
+            <div class="cld-blob"><img src="favicon.svg" alt=""><canvas class="cld-live" aria-hidden="true"></canvas></div>
+            <span class="cld-core-label"><span class="cld-core-led"></span>Mico <span data-en="Cloud">Cloud</span></span>
+            <span class="cld-reactor-caption" data-en="Illustrative request routes">Пример маршрутов запросов</span>
+          </div>
         </div>
       </header>
       <div class="cld-stages" aria-label="Mico Cloud — демонстрации">
@@ -1159,8 +1241,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
   </div>
 </section>
-<script src="mico-live.js?v=3012-cloud1"></script>
-<script src="cloud-showcase.js?v=3012-cloud1"></script>
+<script src="mico-live.js?v=3012-cloud2"></script>
+<script src="cloud-showcase.js?v=3012-cloud2"></script>
 
 <div class="guide-wrap" id="ucmp" role="region" aria-labelledby="tg-title">
  <div class="guide">
@@ -1522,42 +1604,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <section data-scene="agent" id="agent"><div class="pin">
 <canvas aria-hidden="true" id="axCv"></canvas><div class="axVeil"></div>
 <div aria-hidden="true" class="axFlash"></div><div aria-hidden="true" class="axWave"></div>
-<div class="axPre" data-en="3012 preview · Examples">Анонс 3012 · Примеры</div>
+<div class="axPre" data-en="Mico Pilot · 3012 Preview 2">Mico Pilot · 3012 Preview 2</div>
 <div aria-label="Mico Pilot" aria-level="2" class="axTitle" data-enw="MICO PILOT" data-ru="MICO PILOT" id="axTitle" role="heading"></div>
-<div class="axNode" data-app="Telegram" style="--c:#2aabee"><i></i><div><b>Telegram</b><em data-en="drafts a message">готовит черновик</em></div></div>
-<div class="axNode" data-app="YouTube" style="--c:#ff3d3d"><i></i><div><b>YouTube</b><em data-en="video search">поиск видео</em></div></div>
-<div class="axNode" data-app="Notepad" style="--c:#25d366"><i></i><div><b data-en="Notepad">Блокнот</b><em data-en="to-do list">список задач</em></div></div>
-<div class="axNode x" data-app="VK Видео" style="--c:#0077ff"><i></i><div><b data-en="VK Video">VK Видео</b><em data-en="plays a video">включает видео</em></div></div>
-<div class="axNode" data-app="Discord" style="--c:#7b86ff"><i></i><div><b>Discord</b><em data-en="drafts a message">готовит текст</em></div></div>
-<div class="axNode" data-app="Rutube" style="--c:#3fa9f5"><i></i><div><b>Rutube</b><em data-en="searches “Windows 11 review”">ищет «обзор Windows 11»</em></div></div>
-<div class="axNode x" data-app="Teams" style="--c:#5b5fc7"><i></i><div><b>Teams</b><em data-en="drafts for review">готовит текст</em></div></div>
-<div class="axNode" data-app="MAX" style="--c:#ffcfa3"><i></i><div><b>MAX</b><em data-en="drafts for review">готовит черновик</em></div></div>
-<div class="axNode x" data-app="Яндекс Видео" style="--c:#fc3f1d"><i></i><div><b data-en="Yandex Video">Яндекс Видео</b><em data-en="plays a video">включает видео</em></div></div>
-<div class="axNode soon" data-app="Reading"><i></i><div><b data-en="Reading">Чтение</b><em data-en="selected tab">по выбранной вкладке</em></div><span class="axTag">3012</span></div>
-<div class="axNode soon" data-app="Compare"><i></i><div><b data-en="Compare">Сравнение</b><em data-en="selected tabs">выбранных вкладок</em></div><span class="axTag">3012</span></div>
-<div class="axNode soon" data-app="Show"><i></i><div><b data-en="Show">Покажи</b><em data-en="highlights an element">подсветит элемент</em></div><span class="axTag">3012</span></div>
-<div class="axNode soon" data-app="Draft"><i></i><div><b data-en="Draft">Черновик</b><em data-en="without submitting">без отправки</em></div><span class="axTag">3012</span></div>
+<div class="axNode" data-app="Read" style="--c:#ffcfa3"><i></i><div><b data-en="Read">Чтение</b><em data-en="visible text">видимый текст</em></div></div>
+<div class="axNode" data-app="Compare" style="--c:#ffae83"><i></i><div><b data-en="Compare">Сравнить</b><em data-en="selected tabs">выбранные вкладки</em></div></div>
+<div class="axNode" data-app="Find" style="--c:#f1cf9d"><i></i><div><b data-en="Find">Найти</b><em data-en="on the page">внутри страницы</em></div></div>
+<div class="axNode" data-app="Highlight" style="--c:#ffab9c"><i></i><div><b data-en="Show">Покажи</b><em data-en="highlight elements">подсветка элемента</em></div></div>
+<div class="axNode" data-app="Draft" style="--c:#a8d7c7"><i></i><div><b data-en="Draft">Черновик</b><em data-en="with approval">только после согласия</em></div></div>
+<div class="axNode" data-app="Memory" style="--c:#b9c8f1"><i></i><div><b data-en="Memory">Память</b><em data-en="your notes">твои заметки</em></div></div>
+<div class="axNode" data-app="Watch" style="--c:#f5cc8a"><i></i><div><b data-en="Watch">Следить</b><em data-en="visible tab">видимая вкладка</em></div></div>
+<div class="axNode" data-app="Takeover" style="--c:#ffcfa3"><i></i><div><b data-en="Take over">Стоп / контроль</b><em data-en="at any point">любой момент</em></div></div>
+<div class="axNode soon" data-app="Notes" style="--c:#ffcfa3"><i></i><div><b data-en="Notes">Заметки</b><em data-en="explicitly saved">только по выбору</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Monitor" style="--c:#ffaf8f"><i></i><div><b data-en="Monitoring">Наблюдение</b><em data-en="no auto refresh">без загрузки сайта</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Consent" style="--c:#f5cc8a"><i></i><div><b data-en="Approval">Согласие</b><em data-en="per action">на каждый шаг</em></div><span class="axTag">3012</span></div>
+<div class="axNode soon" data-app="Manual" style="--c:#a8d7c7"><i></i><div><b data-en="Control">Контроль</b><em data-en="stop / pause">остановка / пауза</em></div><span class="axTag">3012</span></div>
 <div aria-label="Mico Pilot · Демонстрация / Demo" class="term axTerm" id="axTerm">
-<div class="bar"><i></i><i></i><i></i></div>
+<div class="bar"><i></i><i></i><i></i><span class="axDemoTag" data-en="3012 PREVIEW 2 · DEMO">3012 PREVIEW 2 · ПРИМЕР</span></div>
 <div class="ask" id="agAsk"></div>
 <ol id="agSteps">
-<li><b>1</b><span data-en="Opening Notepad">Открываю Блокнот</span></li>
-<li><b>2</b><span data-en="Drafting a to-do list">Готовлю список задач</span></li>
-<li><b>3</b><span data-en="Checking the result">Проверяю результат в окне</span></li>
+<li><b>1</b><span data-en="Choosing public tabs">Выбираю общедоступные вкладки</span></li>
+<li><b>2</b><span data-en="Reading approved page text">Читаю разрешённый текст</span></li>
+<li><b>3</b><span data-en="Comparing information and sources">Сравниваю сведения и источники</span></li>
 </ol>
 <div aria-label="Примеры" class="agEx" id="agEx"></div>
 <div class="confirm" id="agOk"><span data-en="Approve this step?">Разрешить этот шаг?</span><span><em data-en="Yes">Да</em><u data-en="No">Нет</u></span></div>
 </div>
-<div class="axCap" id="axC1"><div class="axBadges"><div class="kicker"><span data-en="Windows agent · 2812 available">Агент Windows · 2812 доступна</span><span class="badge">BETA</span></div></div>
-<h2 class="split" data-en="Skydive becomes &lt;em&gt;Mico Pilot.&lt;/em&gt;">Skydive станет <em>Mico Pilot.</em></h2>
-<p class="sub" data-en="In the available 2812 release, Skydive opens the Show / Teach / Do panel with Ctrl+Shift+Space. Freefall and Mico Flow work in allowed Windows windows. Mico Pilot is the new name in the upcoming 3012 preview.">В доступной 2812 Skydive открывает панель «Покажи / Научи / Сделай» по Ctrl+Shift+Space. Freefall и Mico Flow помогают в разрешённых окнах Windows. В тестовой 3012 Skydive получит имя Mico Pilot.</p></div>
-<div class="axCap" id="axC2"><h3 data-en="You stay in control · 3012 Preview">Управление у тебя · 3012 Preview</h3><div class="axRules">
-<div><b data-en="Choose tabs">Выбери вкладки</b><span data-en="for access and reading.">и разреши чтение.</span></div>
-<div><b data-en="Review each action">Проверяй каждый шаг</b><span data-en="before a click or text entry.">перед кликом или вводом.</span></div>
-<div><b data-en="No submitting">Без отправки</b><span data-en="forms, payments or signing in.">форм, платежей и входа в аккаунт.</span></div>
-<div><b data-en="Stop at any time">Останови Pilot</b><span data-en="or take over manually.">или продолжи вручную.</span></div>
+<div class="axCap" id="axC1"><div class="axBadges"><div class="kicker axPreviewMark">3012 Preview 2</div></div>
+<h2 class="split" data-en="From pages &lt;em&gt;to answers.&lt;/em&gt;">От страниц <em>к ответам.</em></h2>
+<p class="sub" data-en="In Preview 2: read visible text, compare selected public tabs, find text and highlight relevant elements. The available 2812 release uses Skydive / Freefall / Mico Flow for Windows agent tasks; Browser Pilot is not in that download.">В Preview 2: чтение текста, сравнение выбранных публичных вкладок, поиск на странице и подсветка элементов. В доступной 2812 агентские задачи выполняют Skydive / Freefall / Mico Flow для Windows, без встроенного Browser Pilot.</p></div>
+<div class="axCap" id="axC2"><div class="axBadges"><div class="kicker axPreviewMark">3012 Preview 2</div></div><h3 data-en="Pilot works with your permission.">Pilot действует с твоего согласия.</h3><div class="axRules">
+<div><b data-en="Choose tabs">Выбери вкладки</b><span data-en="Consent is required before reading.">Чтение только с разрешения.</span></div>
+<div><b data-en="Approve each step">Подтверди шаг</b><span data-en="Each click or draft requires approval.">Каждый клик и ввод по согласию.</span></div>
+<div><b data-en="No sending">Без отправки</b><span data-en="No submissions, logins or payments.">Без отправки форм, входа и платежей.</span></div>
+<div><b data-en="Take control">Забери управление</b><span data-en="Pause or stop at any time.">Пауза и остановка в любой момент.</span></div>
 </div></div>
-<div class="axCap" id="axC3"><div class="axBadges"><div class="kicker">3012 Preview</div></div><h3 data-en="Mico Browser + Pilot">Mico Browser + Pilot</h3><p data-en="Upcoming browser mode: explain visible text, compare selected public pages, highlight elements, or fill a draft after approval. Not available in the current 2812 download.">Будущий режим браузера: объяснение текста, сравнение выбранных публичных страниц, подсветка элементов и ввод черновика после подтверждения. В доступной 2812 этого режима ещё нет.</p></div>
+<div class="axCap" id="axC3"><div class="axBadges"><div class="kicker axPreviewMark">3012 Preview 2</div></div><h3 data-en="Notes and page changes.">Заметки и изменения страницы.</h3><p data-en="Optional curated notes; no automatic page or chat history. Watch only the selected public HTTPS tab while visible: no background requests or automatic refresh. Preview only, not in public 2812.">Память — только твои выбранные заметки, без автоматической истории страниц и чатов. Наблюдение — за уже загруженной видимой HTTPS-страницей, без фоновых запросов и автоперезагрузки. Только Preview, не 2812.</p></div>
 </div></section>
 <section class="wide" data-scene="abilities" id="abilities">
 <div class="head"><div class="kicker fx" data-en="Everyday workflows">Сценарии на каждый день</div><h2 class="split" data-en="What to &lt;em&gt;try first?&lt;/em&gt;">Что попробовать <em>сначала?</em></h2></div>
@@ -1574,8 +1655,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h12M3 17h8"></path><circle cx="18" cy="16" r="3"></circle><path d="M20.2 18.2 22 20"></path></svg></div><h3 data-en="Knowledge Base">База знаний</h3><p data-en="Add folders and update the index. Review progress and reasons for skipped files, then search by content.">Добавь папки и обнови индекс. Следи за числом обработанных файлов и причинами пропусков. Затем ищи по тексту.</p></div>
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></div><h3 data-en="Monitor">Нагрузка</h3><p data-en="Check CPU, memory and disk usage while an app is open. Compare them after closing it.">Посмотри показатели процессора, памяти и диска во время работы программы. Сравни их с состоянием после её закрытия.</p></div>
 <div class="card fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></div><h3 data-en="My Day">Мой день</h3><p data-en="Review time spent in apps and the summary below. Treat it as a hint about your day, not a productivity score.">Посмотри, сколько времени заняли программы. Внизу Mico подводит итог по активности. Это подсказка, а не оценка продуктивности.</p></div>
-<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1M16 9v11M6 12h7M6 15h5"/></svg></div><h3 data-en="Mico Browser · 3012 Preview">Mico Browser · 3012 Preview</h3><p data-en="Upcoming: open tabs, select public pages for analysis and ask Mico to compare their information. Available in the preview build, not in 2812.">В будущей 3012: открой вкладки, выбери публичные страницы и попроси Mico сравнить сведения. В доступной 2812 этой функции нет.</p></div>
-<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l13 10-6 1-3 6Z"/><path d="M15 4h5v5M19 18l2 2"/></svg></div><h3 data-en="Mico Pilot · 3012 Preview">Mico Pilot · 3012 Preview</h3><p data-en="Upcoming: highlight an element, or approve an individual step to follow a link or enter a draft. No payments, sign-ins or form submission.">В будущей 3012: подсветить элемент либо согласовать отдельный переход или ввод черновика. Не проводит платежи, не входит в аккаунты и не отправляет формы.</p></div>
+<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1M16 9v11M6 12h7M6 15h5"/></svg></div><h3 data-en="Mico Browser · 3012 Preview 2">Mico Browser · 3012 Preview 2</h3><p data-en="Upcoming: open tabs, select public pages for analysis and ask Mico to compare their information. Available in the preview build, not in 2812.">В будущей 3012: открой вкладки, выбери публичные страницы и попроси Mico сравнить сведения. В доступной 2812 этой функции нет.</p></div>
+<div class="card big fx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l13 10-6 1-3 6Z"/><path d="M15 4h5v5M19 18l2 2"/></svg></div><h3 data-en="Mico Pilot · 3012 Preview 2">Mico Pilot · 3012 Preview 2</h3><p data-en="Preview only: highlight, approve a draft, save chosen notes and watch the selected visible public page. No automatic refresh, payments or form submission.">Только Preview: подсветка, ввод с согласия, выбранные заметки и наблюдение за видимой публичной страницей. Без автоматической перезагрузки, платежей и отправки форм.</p></div>
 </div>
 </section>
 <section class="wide" data-scene="details" id="details">
@@ -2483,7 +2564,7 @@ var agSec=document.getElementById("agent"),agAsk=document.getElementById("agAsk"
 
 /* несколько сценариев агента: идут по кругу, любой можно выбрать щелчком */
 
-var SC={"ru":[{"l":"Блокнот","q":"2812 · Агент, набери список задач в Блокноте","s":["Открываю разрешённое окно","Готовлю список задач","Проверяю результат в окне"],"c":null},{"l":"Сообщение","q":"2812 · Агент, подготовь черновик сообщения","s":["Открываю разрешённый Telegram","Нахожу нужный чат","Предлагаю набрать черновик"],"c":"Подтвердить ввод текста?"},{"l":"Поиск видео","q":"2812 · Найди обзор Windows 11","s":["Открываю разрешённый Rutube","Нахожу результаты поиска","Показываю подходящий обзор"],"c":null},{"l":"3012 · Объясни","q":"3012 Preview · Сравни две выбранные страницы","s":["Запрашиваю доступ к вкладкам","Читаю видимый текст","Готовлю сравнение с источниками"],"c":null},{"l":"3012 · Покажи","q":"3012 Preview · Покажи раздел с инструкцией","s":["Читаю разрешённую страницу","Нахожу подходящий элемент","Подсвечиваю его без кликов"],"c":null},{"l":"3012 · Сделай","q":"3012 Preview · Подготовь текст в пустом поле","s":["Проверяю разрешённую страницу","Нахожу доступное текстовое поле","Показываю черновик для проверки"],"c":"Разрешить ввод? Без отправки."}],"en":[{"l":"Notepad","q":"2812 · Agent, type a to-do list in Notepad","s":["Opening an allowed window","Drafting a to-do list","Checking the visible result"],"c":null},{"l":"Message","q":"2812 · Agent, prepare a message draft","s":["Opening allowed Telegram","Finding the requested chat","Proposing a draft to type"],"c":"Approve typing the draft?"},{"l":"Find a video","q":"2812 · Find a Windows 11 review","s":["Opening allowed Rutube","Finding search results","Showing a relevant review"],"c":null},{"l":"3012 · Explain","q":"3012 Preview · Compare two selected pages","s":["Requesting access to tabs","Reading visible page text","Preparing a sourced comparison"],"c":null},{"l":"3012 · Show","q":"3012 Preview · Show me the instructions","s":["Reading the allowed page","Finding the relevant element","Highlighting without clicking"],"c":null},{"l":"3012 · Do","q":"3012 Preview · Prepare text in a blank field","s":["Checking the allowed page","Finding an eligible text field","Proposing a draft for review"],"c":"Approve typing? No submitting."}]},scI=0;
+var SC={"ru":[{"l":"Сравнить","q":"Сравни две выбранные вкладки","s":["Запрашиваю доступ к двум вкладкам","Читаю видимый текст публичных страниц","Готовлю сравнение с источниками"],"c":null},{"l":"Найти","q":"Покажи, где написаны условия","s":["Ищу фразу на разрешённой странице","Проверяю совпадение с текстом","Подсвечиваю элемент без клика"],"c":null},{"l":"Черновик","q":"Подготовь текст в пустом поле","s":["Проверяю выбранную страницу","Нахожу доступное текстовое поле","Показываю черновик на согласование"],"c":"Разрешить ввод? Без отправки."},{"l":"Память","q":"Сохрани мою заметку о проекте","s":["Проверяю, включена ли память","Показываю выбранную заметку","Ожидаю явного сохранения"],"c":"Сохранить эту заметку?"},{"l":"Следить","q":"Следи за изменениями этой страницы","s":["Выбираю открытую HTTPS-вкладку","С согласия сравниваю локальные хэши","Оповещаю о подтверждённом изменении"],"c":null},{"l":"Стоп","q":"Поставь задачу на паузу","s":["Останавливаю новые действия","Отзываю прежние разрешения на шаг","Возвращаю управление пользователю"],"c":null}],"en":[{"l":"Compare","q":"Compare two selected tabs","s":["Requesting access to both tabs","Reading visible public page text","Preparing a sourced comparison"],"c":null},{"l":"Find","q":"Show me where the terms are written","s":["Finding the phrase on the allowed page","Checking the matching text","Highlighting the element without a click"],"c":null},{"l":"Draft","q":"Prepare text in the blank field","s":["Checking the selected page","Finding an eligible text field","Proposing a draft for approval"],"c":"Approve typing? No submitting."},{"l":"Memory","q":"Save my project note","s":["Checking whether memory is enabled","Showing the selected note","Waiting for explicit save"],"c":"Save this note?"},{"l":"Watch","q":"Watch changes on this page","s":["Selecting an open HTTPS tab","Comparing local hashes with consent","Reporting confirmed text changes"],"c":null},{"l":"Stop","q":"Pause the task","s":["Stopping new actions","Revoking the previous action grant","Returning control to the user"],"c":null}]},scI=0;
 
 var agEx=document.getElementById("agEx"),okTxt=agOk.querySelector("span"),okBtns=agOk.querySelectorAll("span")[1];
 
@@ -2801,9 +2882,22 @@ var ax=document.getElementById("agent"),axPin=ax.querySelector(".pin"),axCv=docu
 
 var axAll=[].slice.call(ax.querySelectorAll(".axNode:not(.soon)")),axSoon=[].slice.call(ax.querySelectorAll(".axNode.soon")),axCaps=[1,2,3].map(function(k){return document.getElementById("axC"+k)});
 
-var APP=["Notepad","Telegram","Rutube",null,null,null];
+var APP=["Compare","Find","Draft","Memory","Watch","Takeover"];
 
-function buildAxT(){var s=axT.getAttribute(isEn()?"data-enw":"data-ru"),o="";axT.setAttribute("aria-label","Mico Pilot");for(var i=0;i<s.length;i++)o+='<span style="animation-delay:'+(i*.07).toFixed(2)+'s,'+(-i*.3).toFixed(2)+'s">'+(s[i]===" "?"&nbsp;":s[i])+"</span>";axT.innerHTML=o}buildAxT();
+var axTitleW=0,axTitleH=0,axTitlePx=0,axNavBottom=0;
+function buildAxT(){var label=axT.getAttribute(isEn()?"data-enw":"data-ru")||"MICO PILOT",n=0;
+ axT.setAttribute("aria-label","Mico Pilot");axT.replaceChildren();
+ label.split(/\s+/).filter(Boolean).forEach(function(word,index){if(index)axT.appendChild(document.createTextNode(" "));var run=document.createElement("span");run.className="axWord";run.setAttribute("aria-hidden","true");
+ Array.from(word).forEach(function(ch){var glyph=document.createElement("span");glyph.className="axGlyph";glyph.style.animationDelay=(n++*.032).toFixed(3)+"s";glyph.textContent=ch;run.appendChild(glyph)});axT.appendChild(run)});
+ axTitleW=0;
+}
+function fitAxT(W,H){if(axTitleW===W&&axTitleH===H)return;
+ axTitleW=W;axTitleH=H;axT.style.fontSize="";
+ var fs=parseFloat(getComputedStyle(axT).fontSize)||30,ww=Math.max(1,axT.offsetWidth),hh=Math.max(1,axT.offsetHeight);
+ var k=Math.min(1,W*.86/ww,H*.24/hh);axTitlePx=fs*k;axT.style.fontSize=axTitlePx.toFixed(2)+"px";
+ var nav=document.querySelector(".nav");axNavBottom=nav?Math.max(0,nav.getBoundingClientRect().bottom):0;
+}
+buildAxT();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){axTitleW=0});
 
 var axVis=false,axSlam=false,axSlamT=-9,axAct=-1,axActT=-9,axNext=0,axCyc=-1,axCapOn=-2,axTermOn=false,axStars=[],axSparks=[],axW=0,axH=0,axDpr=0,axLast=0;
 
@@ -2833,7 +2927,7 @@ function bz(a,b,c2,u){var v=1-u;return v*v*a+2*v*u*b+u*u*c2}
 
  /* заголовок уезжает наверх */
 
- var tk=ez((q-.16)/.07),ty0=cy0*100;axT.style.top=(ty0+(12-ty0)*tk).toFixed(2)+"%";axT.style.transform="translate(-50%,-50%) scale("+(1+((m?.42:.33)-1)*tk).toFixed(3)+")";
+ fitAxT(W,H);var tk=ez((q-.16)/.07),endScale=m?.52:.39,titleScale=1+(endScale-1)*tk,tyEnd=Math.max(H*.13,axNavBottom+12+axTitlePx*.62*endScale);axT.style.top=(cy+(tyEnd-cy)*tk).toFixed(2)+"px";axT.style.transform="translate(-50%,-50%) scale("+titleScale.toFixed(3)+")";
 
  var tv=ez((q-.38)/.04)*(1-ez((q-.62)/.04)),soonK=ez((q-.8)/.05);
 
@@ -2867,13 +2961,13 @@ function bz(a,b,c2,u){var v=1-u;return v*v*a+2*v*u*b+u*u*c2}
 
  var nodes=axAll.filter(function(e){return !(m&&e.classList.contains("x"))}),n=nodes.length,dim=m?(1-tv)*(1-soonK):1-.6*soonK,pts=[],nk=ez((q-.18)/.06);
 
- var RX=m?W*.3:Math.min(W*.38,600)*(1+.1*tv),RY=m?H*.14:H*.25,rot=(reduce?0:t*.05)+q*1.2,L=Math.ceil(n/2);
+ var RX=m?W*.255:Math.min(W*.36,600)*(1+.08*tv),RY=m?H*.15:H*.25,rot=(reduce?0:t*.05)+q*1.2,L=Math.ceil(n/2);
 
  if(nk>0){c.setLineDash([3,7]);c.lineDashOffset=-t*20;c.strokeStyle=rg(ac,(.22*nk*(m?dim:1-.5*tv)).toFixed(3));c.lineWidth=1;c.beginPath();c.ellipse(cx,cy,RX,RY,0,0,6.283);c.stroke();c.setLineDash([])}
 
- nodes.forEach(function(el,i){var a;if(m)a=-Math.PI/2+i/n*6.283+rot;else{var left=i<L,j=left?i:i-L,cn=left?L:n-L,b=(cn>1?(j/(cn-1)-.5)*1.4:0)+(reduce?0:Math.sin(t*.5+i)*.05);a=left?Math.PI-b:b}
+ nodes.forEach(function(el,i){var left=i<L,j=left?i:i-L,cn=left?L:n-L,b=(cn>1?(j/(cn-1)-.5)*1.4:0)+(reduce?0:Math.sin(t*.5+i)*.05),a=left?Math.PI-b:b;
 
-  var u=(q-.19-i*.012)/.07,k=eb(u),kk=cl(u),x=cx+Math.cos(a)*RX*k,y=cy+Math.sin(a)*RY*k,dep=(Math.sin(a)+1)/2;
+  var u=(q-.19-i*.012)/.07,k=Math.min(1,eb(u)),kk=cl(u),dx=m?(left?-RX:RX):Math.cos(a)*RX,dy=m?(cn>1?(j/(cn-1)-.5)*Math.min(H*.33,282):0):Math.sin(a)*RY,x=cx+dx*k,y=cy+dy*k,dep=(Math.sin(a)+1)/2;
 
   el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) translate(-50%,-50%) scale("+((m?.84+.2*dep:1)*(.4+.6*kk)).toFixed(3)+")";
 
@@ -2901,9 +2995,9 @@ function bz(a,b,c2,u){var v=1-u;return v*v*a+2*v*u*b+u*u*c2}
 
  /* «скоро»: новые умения сверху и снизу от ядра */
 
- var SA=m?[-135,-45,45,135]:[-115,-65,65,115],srx=m?W*.3:Math.min(W*.38,600)*.8,sry=m?H*.2:H*.256;
+ var SA=m?[-135,-45,45,135]:[-115,-65,65,115],srx=m?W*.27:Math.min(W*.38,600)*.8,sry=m?Math.min(H*.25,180):H*.256;
 
- axSoon.forEach(function(el,j){var a=SA[j%4]*Math.PI/180,u=(q-.8-j*.03)/.05,k=eb(u),kk=cl(u),x=cx+Math.cos(a)*srx*k,y=cy+Math.sin(a)*sry*k;
+ axSoon.forEach(function(el,j){var a=SA[j%4]*Math.PI/180,u=(q-.8-j*.03)/.05,k=Math.min(1,eb(u)),kk=cl(u),x=cx+(m?(j===0||j===3?-srx:srx):Math.cos(a)*srx)*k,y=cy+(m?(j<2?-sry*.64:sry*.64):Math.sin(a)*sry)*k;
 
   el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) translate(-50%,-50%) scale("+(.6+.4*kk).toFixed(3)+")";el.style.opacity=kk.toFixed(3);
 
@@ -3003,7 +3097,7 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
 
 --grad-warm:linear-gradient(100deg,#ffe7d3 0%,#ffcfa3 35%,#ffad7a 70%,#ff9f8a 100%)}
 
-.axTitle span,#final h2 em{background:linear-gradient(100deg,#ffe7d3,#ffcfa3 40%,#ffad7a 80%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+.axTitle .axGlyph,#final h2 em{background:linear-gradient(100deg,#ffe7d3,#ffcfa3 40%,#ffad7a 80%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
 
 /* ===== блоки → аккуратные строки: тонкая линия, номер, крупный заголовок ===== */
 

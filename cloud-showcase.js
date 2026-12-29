@@ -7,24 +7,46 @@
   const pin = cloud.querySelector('.cld-pin')
   const scenes = [...cloud.querySelectorAll('[data-cloud-scene]')]
   const buttons = [...cloud.querySelectorAll('[data-cloud-choice]')]
-  const media = matchMedia('(min-width:901px) and (min-height:715px) and (prefers-reduced-motion:no-preference)')
+  const media = matchMedia('(min-width:901px) and (min-height:740px) and (prefers-reduced-motion:no-preference)')
   const reduced = matchMedia('(prefers-reduced-motion:reduce)')
   const canvas = cloud.querySelector('.cld-live')
+  const reactor = cloud.querySelector('.cld-reactor')
   if (!pin || scenes.length !== 4 || buttons.length !== scenes.length) return
   const clamp = (p, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, p))
   const moods = ['happy', 'thinking', 'curious', 'proud']
-  let active = -1, visible = false, raf = 0, avatar = null, manual = null
+  let active = -1, visible = false, reactorVisible = false, raf = 0, avatar = null, manual = null, avatarColor = ''
   cloud.classList.add('cld-enhanced')
 
+  function pickedColor() {
+    const candidate = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()
+    return /^#[\da-fA-F]{6}$/.test(candidate) ? candidate : '#FFCFA3'
+  }
+  function syncAvatarColor() {
+    if (!avatar) return
+    const color = pickedColor()
+    if (color === avatarColor) return
+    avatarColor = color
+    // The shared original Mico-live renderer consumes its actual RGB palette.
+    avatar.col = [1,3,5].map(i => parseInt(color.slice(i, i+2), 16))
+  }
   function syncAvatar() {
-    if (reduced.matches || !visible || document.hidden) {
+    const motion = !reduced.matches && visible && reactorVisible && !document.hidden
+    cloud.classList.toggle('cld-reactor-active', motion)
+    if (!motion) {
       if (avatar) avatar.visible = false
       cloud.classList.remove('cld-living')
       return
     }
     if (!canvas || !window.MicoLive) return
     cloud.classList.add('cld-living')
-    if (!avatar) avatar = window.MicoLive.create(canvas, { mood: moods[Math.max(0, active)], appear:false })
+    if (!avatar) {
+      avatarColor = pickedColor()
+      avatar = window.MicoLive.create(canvas, {
+        mood: moods[Math.max(0, active)], appear:false, color:avatarColor
+      })
+    } else {
+      syncAvatarColor()
+    }
     avatar.visible = true
     avatar.resize()
     avatar.setMood(moods[Math.max(0, active)])
@@ -133,7 +155,10 @@
     cloud.querySelector('.cld-stages').setAttribute('aria-label', en ? 'Mico Cloud demonstrations' : 'Mico Cloud — демонстрации')
     cloud.querySelector('.cld-chart').setAttribute('aria-label', en ? 'Illustrative chart: 84, 92, 49, 70, 81' : 'Демонстрационный график: 84, 92, 49, 70, 81')
   }
-  new MutationObserver(() => { localizeLabels(); schedule() }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+  new MutationObserver((changes) => {
+    if (changes.some(c => c.attributeName === 'lang')) { localizeLabels(); schedule() }
+    if (changes.some(c => c.attributeName === 'style') && avatar && reactorVisible) syncAvatarColor()
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang','style']})
   localizeLabels()
 
   if ('IntersectionObserver' in window) {
@@ -145,8 +170,15 @@
       syncAvatar()
       if (visible) schedule()
     }, { rootMargin:'140px 0px' }).observe(cloud)
+    if (reactor) {
+      new IntersectionObserver(entries => {
+        reactorVisible = entries[0].isIntersecting
+        syncAvatar()
+      }, { rootMargin:'20px 0px' }).observe(reactor)
+    } else reactorVisible = true
   } else {
     visible = true
+    reactorVisible = true
     cloud.classList.add('cld-visible')
     syncAvatar()
   }
