@@ -3,7 +3,20 @@
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HISTORY = {"setup/version.py", "CHANGELOG.md", "BACKLOG.md"}
+HISTORY = {
+    "setup/version.py", "CHANGELOG.md", "BACKLOG.md",
+    # Original locations remain allowed during archival migration.
+    "AGENT_FIX_REPORT.md",
+    "CHANGES_MICO_14.md",
+    "CHANGES_MICO_3_5_ULTRA.md",
+    "MICO_1128_UPGRADE_REPORT.md",
+    "MICO_1130_UI_FLOW_TOOLS_REPORT.md",
+    "docs/history/AGENT_FIX_REPORT.md",
+    "docs/history/CHANGES_MICO_14.md",
+    "docs/history/CHANGES_MICO_3_5_ULTRA.md",
+    "docs/history/MICO_1128_UPGRADE_REPORT.md",
+    "docs/history/MICO_1130_UI_FLOW_TOOLS_REPORT.md",
+}
 # «проиндексируй документы» в core/memory_hub.py — новый поиск по содержимому своих файлов (tests/test_knowledge_features.py),
 # а не удалённый «Индекс компьютера»; для него запрещены только старые имена
 ALLOWED = {"core/memory_hub.py": {r"проиндексируй", r"load_index"}}
@@ -21,9 +34,8 @@ for root, dirs, files in os.walk(ROOT):
     for name in files:
         path = os.path.join(root, name)
         rel = os.path.relpath(path, ROOT).replace(os.sep, "/")   # сравниваем с HISTORY по нормализованному пути
-        # отчёты о выпусках (MICO_1128_UPGRADE_REPORT.md, CHANGES_MICO_14.md…) — тоже история, а не код
-        is_report = re.fullmatch(r"(MICO_.*_REPORT|CHANGES_.*|.*_FIX_REPORT)\.md", rel) is not None
-        if rel in HISTORY or is_report or not name.endswith((".py", ".md", ".txt")):
+        # Имена архивных отчётов перечислены явно в HISTORY: это история, а не код.
+        if rel in HISTORY or not name.endswith((".py", ".md", ".txt")):
             continue
         text = open(path, encoding="utf-8", errors="replace").read()
         for pat in BANNED:
