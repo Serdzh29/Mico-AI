@@ -1,42 +1,40 @@
 /* Настройки сайта Mico AI. Меняется только этот файл: новая версия, ссылка на загрузку, список выпусков.
    publishedBuild должен совпадать с version.json и meta version. Менять их только после загрузки и проверки EXE. */
 window.MICOSITE = {
-  version: 2812,
-  publishedBuild: 2812, // Обновлять вместе с опубликованным Mico.exe
+  version: 3012,
+  publishedBuild: 3012, // Обновлять вместе с опубликованным Mico.exe
   /* Откуда скачивается программа. Сейчас используется последний выпуск на GitHub.
      Если он хранится в другом месте (облако, хранилище R2, GitHub), впиши сюда полный адрес, например "https://…/Mico.exe". */
   download: "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe",
   /* Все выпуски: сверху самый новый. Для каждого можно указать свою ссылку url; нет ссылки: берётся download. */
   releases: [
 {
-  "version": 1230,
-  "date": "",
-  "preview": true,
-  "upcoming": true,
-  "current": false,
+  "version": 3012,
+  "date": "2026-12-30",
+  "current": true,
   "ru": [
-    "Готовится внеплановое обновление 1230: многочисленные исправления, улучшения существующих функций и новые возможности. Релиз ещё не опубликован; пока доступна 2812 Reborn.",
-    "Планируется доработка звонков: приветствия, таймера, субтитров и кнопки завершения.",
-    "Планируется улучшение интерфейса, в том числе перенос длинных строк в разделе «Мой день».",
-    "Планируется улучшение проверки свежих фактов по источникам и повтор поиска при временном сбое.",
-    "В разработке: улучшение проверки совместимости Windows 11 x64, свободного места и восстановления прежнего EXE при ошибке обновления.",
-    "В предварительном обзоре Mico Browser и Mico Pilot: чтение и сравнение выбранных страниц, подсветка и подготовка черновиков без отправки форм. Эти возможности не входят в публичную 2812.",
-    "С выходом обновления 1230 планируется добавить итоги 2026 года в само приложение Mico."
+    "30 декабря 2026: публичная версия 3012 для Windows 11 x64. Предыдущий общедоступный выпуск — 2812 Reborn.",
+    "При истечении тайм-аута видимая часть ответа сохраняется. Если провайдер не прислал текст, Mico сообщает о сбое и позволяет продолжить разговор.",
+    "Одно нажатие на источник открывает только выбранную ссылку. Ссылки предыдущего веб-поиска не переносятся в несвязанный ответ.",
+    "Исправлено первое голосовое приветствие при звонке, обновлены элементы звонка и переносы текста.",
+    "Появились личные итоги 2026 в Studio. Отчёт строится на ПК по реальной локальной истории, без облачного запроса.",
+    "Обновление проверяет архитектуру, сборку Windows и свободное место. Предыдущий EXE сохраняется для попытки отката в случае ошибки; данные профиля можно выборочно архивировать.",
+    "Агент Windows получил имя Mico Pilot. Вход в Mico Browser показывает только анимированный анонс: открытие вкладок и браузерный агент запланированы на 2027 год."
   ],
   "en": [
-    "Unscheduled update 1230 is in preparation: many fixes, refinements to existing features and new capabilities. It has not been released yet; 2812 Reborn remains available.",
-    "Planned call refinements: greeting, timer, captions and the end-call control.",
-    "Planned interface improvements, including text wrapping in My Day.",
-    "Planned improvements to checking recent facts against sources and retrying temporary search failures.",
-    "In development: better checking of Windows 11 x64 compatibility and free space, plus restoring the previous EXE if an update fails.",
-    "Preliminary Mico Browser and Mico Pilot preview: reading and comparing selected pages, highlighting and drafting without submitting forms. These capabilities are not part of public 2812.",
-    "We plan to bring the 2026 recap into Mico itself with update 1230."
+    "30 December 2026: public version 3012 for Windows 11 x64. It follows 2812 Reborn.",
+    "If a request times out, Mico keeps the visible partial reply or reports the failure when there is no text. You can continue in the same chat.",
+    "Clicking a source opens only that link. Sources from an earlier web search no longer appear in an unrelated answer.",
+    "The first call greeting is spoken; call controls and text wrapping have been refined.",
+    "Studio adds a personal 2026 recap computed from real local history on your PC, without a cloud request.",
+    "The updater checks the architecture, Windows build and free disk space. It retains the previous EXE for recovery if replacement fails; profile data can be archived selectively.",
+    "The Windows agent is now named Mico Pilot. The Mico Browser entry only opens an animated announcement; browsing and the browser agent are planned for 2027."
   ]
 },
 {
   "version": 2812,
   "date": "2026-12-28",
-  "current": true,
+  "current": false,
   "ru": [
     "Живой Mico AI начинает отдельный чат. Для возвращения к теме он учитывает сегодняшние беседы, а в начале дня может использовать вчерашние.",
     "При обычном запуске и автозапуске появляется заставка с сердечком и надписью в цвет Mico. Основное окно загружается в фоне.",
