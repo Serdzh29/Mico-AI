@@ -153,14 +153,15 @@ html.js .rv.in{opacity:1;transform:none;filter:none}
 <meta property="og:image:height" content="768">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://micoai.ru/privacy.html#page","url":"https://micoai.ru/privacy.html","name":"Политика приватности — Mico AI — Reborn","description":"Какие данные Mico AI хранит на компьютере, что передаётся в облако при использовании ИИ и как управлять историей, памятью и разрешениями.","inLanguage":["ru","en"],"isPartOf":{"@id":"https://micoai.ru/#site"},"about":{"@id":"https://micoai.ru/#app"}}</script>
-<meta property="og:image:alt" content="Mico AI Reborn: интерфейс Studio в Windows 11"><meta name="twitter:image:alt" content="Mico AI Reborn: интерфейс Studio в Windows 11"></head>
+<meta property="og:image:alt" content="Mico AI Reborn: интерфейс Studio в Windows 11"><meta name="twitter:image:alt" content="Mico AI Reborn: интерфейс Studio в Windows 11"><link rel="stylesheet" href="secondary-motion.css?v=20261231"><script defer src="secondary-motion.js?v=20261231"></script>
+</head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <header class="top"><a class="brand" data-keep="index.html" href="index.html"><img alt="" height="26" src="favicon-48.png" style="vertical-align:-6px;margin-right:9px" width="26"/>Mico AI</a><div class="r"><div class="lang"><button class="on active" data-lang="ru">RU</button><button data-lang="en">EN</button></div><a class="btn acc sm dl" href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe"><span class="ru">Скачать</span><span class="en">Download</span></a></div></header>
 <div aria-hidden="true" class="pv-bg"><i></i><i></i><i></i></div><div class="pv-prog" id="pvProg"></div>
 <main class="pv">
 <section class="pv-hero">
-<div class="pv-mico" id="pvMico"><canvas aria-label="Mico" id="pvLive" role="img"></canvas><span aria-hidden="true" class="pv-badge"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div class="pv-sh"></div></div>
+<div class="pv-mico" id="pvMico"><canvas aria-label="Mico" id="pvLive" role="img"></canvas><img class="secondary-still" src="icon-512.png" alt="Mico"><span aria-hidden="true" class="pv-badge"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div class="pv-sh"></div></div>
 <div class="pv-ht">
 <div class="ru"><span class="pv-kick">Приватность</span><h1>Политика приватности</h1><p class="release3012"><a href="versions.html"><strong>Mico AI 3012 доступна для Windows 11 x64.</strong></a></p><p class="lead">Mico AI живёт на вашем компьютере. Ниже: что хранится, что уходит в интернет и чего Mico AI не делает.</p></div>
 <div class="en"><span class="pv-kick">Privacy</span><h1>Privacy policy</h1><p class="release3012"><a href="versions.html?lang=en"><strong>Mico AI 3012 is available for Windows 11 x64.</strong></a></p><p class="lead">Mico AI lives on your computer. Below: what is stored, what goes to the internet and what Mico AI does not do.</p></div>
@@ -259,8 +260,15 @@ if(window.renderReleases)renderReleases(L,set)})();
 var doc=document,root=doc.documentElement;
 /* живой Mico из приложения */
 var box=doc.getElementById("pvMico"),cv=doc.getElementById("pvLive"),mico=null;
-if(cv&&window.MicoLive){mico=MicoLive.create(cv,{color:"#FFCFA3",mood:"idle"})}
-if(box&&mico)box.addEventListener("click",function(){mico.squashV+=0.9;mico.setMood("happy",2)});
+var rm=matchMedia("(prefers-reduced-motion: reduce)");
+function activateMico(){
+ if(!box||!cv||!window.MicoLive||rm.matches)return;
+ if(mico){mico.visible=true;mico.resize();mico.start();return;}
+ box.classList.add("secondary-live");
+ try{mico=MicoLive.create(cv,{color:"#FFCFA3",mood:"idle"})}catch(e){box.classList.remove("secondary-live")}
+}
+activateMico();if(rm.addEventListener)rm.addEventListener("change",activateMico);
+if(box)box.addEventListener("click",function(){if(mico&&!rm.matches){mico.squashV+=0.9;mico.setMood("happy",2)}});
 /* появление блоков при прокрутке */
 var items=[].slice.call(doc.querySelectorAll(".rv"));
 if("IntersectionObserver" in window){
@@ -279,19 +287,13 @@ function update(){
  if(!cur&&secs.length)cur=secs[0];
  var links=doc.querySelectorAll(".pv-toc nav."+l+" a");
  links.forEach(function(a){var on=!!(cur&&a.getAttribute("data-t")===cur.id),was=a.classList.contains("on");a.classList.toggle("on",on);
-  if(on&&!was&&innerWidth<=900){var bar=a.closest(".pv-toc");if(bar)bar.scrollTo({left:a.offsetLeft-24,behavior:"smooth"})}});
+  if(on&&!was&&innerWidth<=900){var bar=a.closest(".pv-toc");if(bar)bar.scrollTo({left:a.offsetLeft-24,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
 }
 function req(){if(!tick){tick=true;requestAnimationFrame(update)}}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
 new MutationObserver(function(){req();setTimeout(req,60)}).observe(root,{attributes:true,attributeFilter:["lang"]});
 update();
-/* мягкий переход между страницами */
-doc.addEventListener("click",function(e){
- var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
- var u;try{u=new URL(a.href,location.href)}catch(x){return}
- if(u.origin!==location.origin||u.pathname===location.pathname||/\.(exe|zip)$/i.test(u.pathname)||a.classList.contains("dl"))return;
- e.preventDefault();doc.body.classList.add("leaving");setTimeout(function(){location.href=a.href},230)});
-addEventListener("pageshow",function(){doc.body.classList.remove("leaving")});
+/* Native link navigation; fade handled by secondary-motion.css. */
 })();
 
 </script>

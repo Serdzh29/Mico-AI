@@ -263,3 +263,36 @@ h3{font-size:15px;margin:8px 0 16px}
 .hero-pet{top:43%}
 .living-pet{top:54%}
 @media(prefers-reduced-motion:reduce){.mico-pet-target{display:none!important}}
+
+/* Shared transition surfaces. No permanent clipping or JS-required hidden
+   content: the old document remains fully readable in its native state. */
+.hm-managed[open]{padding-bottom:0}
+.hm-details-content{padding-bottom:24px}
+.hm-details-body.hm-changing{overflow:hidden;overflow-anchor:none}
+.hm-managed summary{color:var(--text);transition:color .22s ease,background-color .22s ease}
+.hm-managed summary:hover,.hm-managed[data-hm-open="true"] summary{color:var(--peach)}
+.hm-managed summary::after,.hm-managed[open] summary::after{
+  content:"";width:14px;height:14px;flex:none;opacity:.9;color:var(--fine);
+  background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:center;
+  background-size:14px 1.6px,1.6px 14px;
+  transition:color .24s ease,background-size .24s cubic-bezier(.22,.74,.24,1)
+}
+.hm-managed[data-hm-open="true"] summary::after{color:var(--peach);background-size:14px 1.6px,1.6px 0}
+.shot-body,.fs-deck,.fc-groups{position:relative}
+.hm-ghost{position:absolute;pointer-events:none;overflow:hidden;z-index:1;display:block!important;user-select:none}
+.hm-ghost>*{pointer-events:none!important}
+.hm-ghost .fs-pane{margin:0;padding:0;border:0}
+nav.hm-menu-changing{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:ease}
+ .button,.next,.lang,.tour,nav a,.menu,.fs-link,.fs-tabs button,.fs-emotion-controls button,.fs-color-controls button,.fc-filter button{
+   transition:transform .22s cubic-bezier(.22,.74,.24,1),color .2s ease,background-color .23s ease,border-color .23s ease,box-shadow .23s ease
+ }
+ .button:active,.next:active,.menu:active,.fs-link:active,.fs-tabs button:active,.fs-emotion-controls button:active,.fs-color-controls button:active,.fc-filter button:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hm-managed summary,.hm-managed summary::after{transition:none!important}
+ .hm-ghost{display:none!important}
+}

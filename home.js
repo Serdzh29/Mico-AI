@@ -1,5 +1,6 @@
 (() => {
   const $ = selector => document.querySelector(selector)
+  const H=window.HomeMotion
   document.documentElement.classList.add('enhanced')
   const config = window.MICOSITE
   if (config) {
@@ -33,22 +34,51 @@
     $('.next').setAttribute('aria-label','Next example')
   }
 
-  window.addEventListener('hashchange', () => {
-    language.hash = location.hash
-  })
   const menu = $('.menu')
-  function setMenu(open) {
-    $('#nav').classList.toggle('open', open)
-    menu.setAttribute('aria-expanded', String(open))
-  }
-  menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true')
-  document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false) })
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      setMenu(false)
-      menu.focus()
+  const nav = $('#nav')
+  const mobile = matchMedia('(max-width: 880px)')
+  let menuOpen=false,menuAnimation=null,menuToken=0
+  function setMenu(open,animate=true){
+    open=!!(mobile.matches&&open)
+    if(open===menuOpen&&animate)return
+    const wasShown=nav.classList.contains('open'),h=wasShown?nav.getBoundingClientRect().height:0
+    const opacity=wasShown?Number(getComputedStyle(nav).opacity):0
+    const token=++menuToken
+    menuAnimation?.cancel();menuAnimation=null
+    menuOpen=open
+    menu.setAttribute('aria-expanded',String(open));nav.inert=mobile.matches&&!open
+    nav.classList.remove('hm-menu-changing')
+    if (!mobile.matches){nav.classList.remove('open');nav.inert=false;return}
+    if (open)nav.classList.add('open')
+    if(!animate||!H?.motionOK(nav)||(!open&&!wasShown)){
+      nav.classList.toggle('open',open);return
     }
+    const end=open?nav.getBoundingClientRect().height:0
+    // The menu is naturally sized when open; it is never a fixed-height panel.
+    nav.classList.add('hm-menu-changing')
+    menuAnimation=nav.animate([
+      {height:h+'px',opacity:Number.isFinite(opacity)?opacity:1,transform:open?'translateY(-5px)':'translateY(0)'},
+      {height:end+'px',opacity:open?1:0,transform:open?'translateY(0)':'translateY(-5px)'}
+    ],{duration:open?260:220,easing:'cubic-bezier(.22,.74,.24,1)'})
+    menuAnimation.addEventListener('finish',()=>{
+      if(token!==menuToken)return
+      nav.classList.toggle('open',open);nav.classList.remove('hm-menu-changing');menuAnimation=null
+    },{once:true})
+  }
+  setMenu(false,false)
+  menu.addEventListener('click',e=>{
+    const open=!menuOpen;setMenu(open)
+    if(open&&e.detail===0)nav.querySelector('a')?.focus({preventScroll:true})
   })
+  document.addEventListener('click',e=>{
+    if(menuOpen&&!menu.contains(e.target)&&(!nav.contains(e.target)||e.target.closest('a')))setMenu(false)
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menuOpen){setMenu(false);menu.focus({preventScroll:true})}
+  })
+  mobile.addEventListener('change',()=>setMenu(false,false))
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>setMenu(menuOpen,false))
+  H?.initDetails()
 
   const waves = $('.sound')
   for (let i = 0; i < 26; i++) {
@@ -92,19 +122,8 @@
   motion()
   reduced.addEventListener('change',motion)
 
-  function enter(el, distance=7) {
-    if (!el || reduced.matches || !el.animate) return
-    el.getAnimations().filter(a => a.id==='mico-entrance').forEach(a => a.cancel())
-    const a = el.animate([{opacity:.45,transform:'translateY('+distance+'px)'},{opacity:1,transform:'translateY(0)'}],
-        {duration:360,easing:'cubic-bezier(.18,.72,.25,1)'})
-    a.id='mico-entrance'
-  }
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { enter(e.target,10); reveal.unobserve(e.target) }
-    },{threshold:.1})
-    document.querySelectorAll('.shot,.release-grid,.questions h2,.final h2').forEach(el=>reveal.observe(el))
-  }
+  function enter(el,distance=7){H?.enter(el,distance)}
+  H?.revealAll()
   const examples = en ? [
     ['“Find the file named Report.”','Mico looks for matching file names on your PC.','thinking'],
     ['“Turn down the volume.”','Mico lowers the system volume.','happy'],
@@ -135,38 +154,85 @@
     'documents-studio':['Документы','Documents'],
     'knowledge-base':['База знаний','Knowledge base']
   }
-  function displayFeature(item) {
-    if (!item.open) return
-    const id=item.dataset.image
-    const diagram=id==='lens' || id==='day'
-    const name=labels[id]?.[en?1:0] || 'Mico'
-    const changed = frame.dataset.active!==id
-    frame.dataset.active=id
-    $('#shot-kind').textContent = diagram ? (en?'Illustrated example':'Иллюстрация сценария') : (en?'App screenshot · 2812':'Снимок приложения · 2812')
-    $('#shot-name').textContent = name
-    shot.hidden=diagram
-    $('.lens-print').hidden=id!=='lens'
-    $('.day-print').hidden=id!=='day'
-    if (!diagram) {
-      shot.alt = 'Mico AI · '+name
-      const src='release-images/2812/'+id+'.png'
-      if (shot.getAttribute('src')!==src) shot.src=src
-    }
-    if (changed) enter(diagram?$(id==='lens'?'.lens-print':'.day-print'):shot)
+  const shotBody = $('.shot-body')
+  const diagramFor = id => id==='lens'?$('.lens-print'):id==='day'?$('.day-print'):shot
+  // Four modest real screenshots can be cached before the first click. Do not
+  // fetch them until the feature area approaches the viewport.
+  if ('IntersectionObserver' in window) {
+    const prefetch = new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting)return
+      prefetch.disconnect()
+      Object.keys(labels).filter(id=>id!=='lens'&&id!=='day').forEach(id=>{const img=new Image();img.src='release-images/2812/'+id+'.png'})
+    },{rootMargin:'260px'})
+    prefetch.observe(frame)
   }
-  document.querySelectorAll('.features details').forEach(item => {
-    item.addEventListener('toggle', () => displayFeature(item))
+  function displayFeature(item) {
+    if (!item.open || (item.dataset.hmOpen==='false')) return
+    const id=item.dataset.image
+    const diagram=id==='lens'||id==='day'
+    const name=labels[id]?.[en?1:0]||'Mico'
+    const prior=frame.dataset.active,changed=prior!==id
+    const change=()=>{
+      frame.dataset.active=id
+      $('#shot-kind').textContent=diagram?(en?'Illustrated example':'Иллюстрация сценария'):(en?'App screenshot · 2812':'Снимок приложения · 2812')
+      $('#shot-name').textContent=name
+      shot.hidden=diagram
+      $('.lens-print').hidden=id!=='lens'
+      $('.day-print').hidden=id!=='day'
+      if(!diagram){
+        shot.alt='Mico AI · '+name
+        const src='release-images/2812/'+id+'.png'
+        if(shot.getAttribute('src')!==src)shot.src=src
+      }
+    }
+    if(prior&&changed&&H)H.swap(shotBody,diagramFor(prior),change,()=>diagramFor(id))
+    else change()
+  }
+  document.querySelectorAll('.features details').forEach(item=>{
+    item.addEventListener(H?'mico:details-change':'toggle',()=>displayFeature(item))
     displayFeature(item)
   })
-  function openSection() {
-    const id = location.hash.slice(1)
-    const aliases = {whatsnew:'update',beta:'update',yearbook:'year2026',year:'year2026',colors:'living-showcase',details:'all-tools',cloud:'cloud-showcase',agent:'pilot-showcase',ucmp:'all-tools',app:'hero',site:'hero',pilot:'pilot-showcase',features:'abilities',download:'final',tools:'all-tools'}
-    const target = document.getElementById(aliases[id] || id)
-    if (target?.matches('details')) target.open = true
-    if (target && (Object.hasOwn(aliases,id) || target.matches('details'))) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start'}))
-    }
+  const aliases={whatsnew:'update',beta:'update',yearbook:'year2026',year:'year2026',colors:'living-showcase',details:'all-tools',cloud:'cloud-showcase',agent:'pilot-showcase',ucmp:'all-tools',app:'hero',site:'hero',pilot:'pilot-showcase',features:'abilities',download:'final',tools:'all-tools'}
+  function targetFor(hash){
+    let id
+    try{id=decodeURIComponent(hash.slice(1))}catch{return null}
+    if(!id)return null
+    return document.getElementById(aliases[id]||id)
   }
-  window.addEventListener('hashchange',openSection)
-  openSection()
+  function navigate(hash,{animate=false,focus=false}={}){
+    language.hash=hash
+    const target=targetFor(hash)
+    if(!target)return
+    H?.settle()
+    // Catalogue filtering and details expansion are synchronous for deep links.
+    // Only one scroll is requested after the target has become visible.
+    document.dispatchEvent(new CustomEvent('mico:navigate',{detail:{target}}))
+    if(target.matches('details'))H?H.setDetail(target,true,false):target.open=true
+    if(focus){
+      const focusTarget=target.matches('details')?target.querySelector('summary'):target
+      if(!focusTarget.matches('a,button,input,summary,[tabindex]'))focusTarget.tabIndex=-1
+      focusTarget.focus({preventScroll:true})
+    }
+    target.scrollIntoView({block:'start',behavior:animate&&!reduced.matches?'smooth':'instant'})
+  }
+  let hashFrame=0
+  function scheduleHash(){
+    if(hashFrame)cancelAnimationFrame(hashFrame)
+    hashFrame=requestAnimationFrame(()=>{hashFrame=0;navigate(location.hash)})
+  }
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+    const link=e.target.closest('a[href^="#"]')
+    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return
+    const hash=link.getAttribute('href')
+    if(!targetFor(hash))return
+    e.preventDefault()
+    if(hashFrame){cancelAnimationFrame(hashFrame);hashFrame=0}
+    if(location.hash!==hash)history.pushState(null,'',hash)
+    setMenu(false)
+    navigate(hash,{animate:true,focus:true})
+  })
+  window.addEventListener('hashchange',scheduleHash)
+  if(location.hash) scheduleHash()
+
 })()

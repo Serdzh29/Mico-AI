@@ -121,6 +121,7 @@ main.nf{max-width:980px;min-height:calc(100svh - 150px);display:flex;flex-direct
 .nf-m{overflow:visible}
 
 </style>
+<link rel="stylesheet" href="secondary-motion.css?v=20261231"><script defer src="secondary-motion.js?v=20261231"></script>
 </head>
 <body>
 <header class="top"><a class="brand" data-keep="./" href="./"><img alt="" height="26" src="favicon-48.png" style="vertical-align:-6px;margin-right:9px" width="26"/>Mico AI</a><div class="r"><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div><a class="btn acc sm dl" href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe"><span class="ru">Скачать</span><span class="en">Download</span></a></div></header>
@@ -130,7 +131,7 @@ main.nf{max-width:980px;min-height:calc(100svh - 150px);display:flex;flex-direct
 <span class="nf-d">4</span>
 <div class="nf-m" id="nfMico">
 <span class="nf-q a">?</span><span class="nf-q b">?</span><span class="nf-q c">?</span>
-<canvas aria-label="Mico" id="nfLive" role="img"></canvas>
+<canvas aria-label="Mico" id="nfLive" role="img"></canvas><img class="secondary-still" src="icon-512.png" alt="Mico">
 </div>
 <span class="nf-d">4</span>
 </div>
@@ -586,9 +587,15 @@ window.MicoLive={create:function(cv,o){return new Mico(cv,o)},_Mico:Mico};
 </script>
 <script>
 
-(function(){var cv=document.getElementById("nfLive");if(!cv||!window.MicoLive)return;var m=MicoLive.create(cv,{color:"#FFCFA3",mood:"confused"});
-
-cv.addEventListener("click",function(){m.squashV+=0.9;m.setMood("surprised",1.4)})})();
+(function(){var cv=document.getElementById("nfLive"),box=document.getElementById("nfMico"),m=null,rm=matchMedia("(prefers-reduced-motion: reduce)");
+function activate(){if(!cv||!box||!window.MicoLive||rm.matches)return;
+ if(m){m.visible=true;m.resize();m.start();return;}
+ box.classList.add("secondary-live");
+ try{m=MicoLive.create(cv,{color:"#FFCFA3",mood:"confused"})}catch(e){box.classList.remove("secondary-live")}
+}
+activate();if(rm.addEventListener)rm.addEventListener("change",activate);
+if(cv)cv.addEventListener("click",function(){if(m&&!rm.matches){m.squashV+=0.9;m.setMood("surprised",1.4)}});
+})();
 
 </script>
 <script id="micoSnowScript">

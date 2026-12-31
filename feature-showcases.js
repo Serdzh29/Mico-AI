@@ -1,53 +1,33 @@
 (() => {
   'use strict'
+  const H=window.HomeMotion
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const sections = [...document.querySelectorAll('.fs-section')]
   if (!sections.length) return
-  // Transitions are progressive enhancements. No text must disappear when scripting is unavailable.
-  const activeAnimations = new WeakMap()
-  function enter(el, distance = 8) {
-    if (!el || reduced.matches || !el.animate) return
-    activeAnimations.get(el)?.cancel()
-    activeAnimations.set(el, el.animate([
-      { opacity: .55, transform: 'translateY(' + distance + 'px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 360, easing: 'cubic-bezier(.18,.72,.25,1)' }))
-  }
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          enter(entry.target, 10)
-          reveal.unobserve(entry.target)
-        }
-      }
-    }, { threshold: .12 })
-    sections.forEach(section => section.querySelectorAll('.fs-heading,.fs-interactive,.fs-living-stage,.fs-routines').forEach(el => reveal.observe(el)))
-  }
   for (const root of document.querySelectorAll('[data-fs-switcher]')) {
     const tablist = root.querySelector('[data-fs-tabs]')
     const tabs = [...tablist.querySelectorAll('[role="tab"]')]
     const deck = root.querySelector('.fs-deck')
     const panes = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')))
     if (!tabs.length || panes.some(pane => !pane)) continue
-    function select(tab, focus = false, animate = true) {
-      const previousHeight = deck.getBoundingClientRect().height
-      activeAnimations.get(deck)?.cancel()
-      for (let i = 0; i < tabs.length; i++) {
-        const current = tabs[i] === tab
-        tabs[i].setAttribute('aria-selected', String(current))
-        tabs[i].tabIndex = current ? 0 : -1
-        panes[i].hidden = !current
-        if (current && animate) enter(panes[i])
+    function select(tab, focus=false, animate=true) {
+      const previous=panes.find((pane,i)=>tabs[i].getAttribute('aria-selected')==='true'&&!pane.hidden)
+      const next=panes[tabs.indexOf(tab)]
+      if(previous===next&&deck.hasAttribute('data-fs-ready')){
+        if(focus)tab.focus()
+        return
       }
-      const height = deck.getBoundingClientRect().height
-      if (animate && !reduced.matches && deck.animate && previousHeight > 0 && Math.abs(height-previousHeight) > 2) {
-        // Resize the example card smoothly as its contents change. Use a transient
-        // animation only; the layout is always free to adapt to a different viewport.
-        activeAnimations.set(deck,deck.animate([{ height: previousHeight+'px',overflow:'clip' },{ height: height+'px',overflow:'clip' }],
-          { duration: 280,easing:'cubic-bezier(.22,.7,.25,1)' }))
+      const update=()=>{
+        for(let i=0;i<tabs.length;i++){
+          const current=tabs[i]===tab
+          tabs[i].setAttribute('aria-selected',String(current))
+          tabs[i].tabIndex=current?0:-1
+          panes[i].hidden=!current
+        }
       }
-      if (focus) tab.focus()
+      if(animate&&H)H.swap(deck,previous,update,next,{resize:true})
+      else update()
+      if(focus)tab.focus({preventScroll:true})
     }
     function key(e, index) {
       let next
@@ -117,7 +97,6 @@
   pet.addEventListener('click', () => mico?.pet())
   // Reset an in-progress effect if reduced motion is changed while the page is open.
   reduced.addEventListener('change', () => {
-    sections.forEach(section => section.querySelectorAll('*').forEach(el => activeAnimations.get(el)?.cancel()))
     motion()
   })
   motion()

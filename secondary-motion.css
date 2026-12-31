@@ -1,0 +1,37 @@
+/* Secondary page motion — progressive enhancement, no blocking navigation. */
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
+ html{scroll-behavior:smooth}
+ body a,body button,body summary,body label[for="file"]{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.7,.25,1)}
+ .yb-archive details>summary{transition:background-color .24s ease,color .24s ease}
+ .yb-archive details>summary:hover,.yb-archive details>summary:focus-visible{background-color:#ffcca00b;color:#ffcca0}
+ .yb-archive details[open]>summary{color:var(--yb-peach,#ffcca0)}
+ @media (hover:hover){
+  .mg-card:hover{transform:translateY(-3px);box-shadow:0 12px 22px #0002}
+  .mg-btn:hover,body .btn:hover,body label[for="file"]:hover{transform:translateY(-2px)}
+ }
+ .mg-btn:active,body .btn:active,body button:active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.yb-archive details[data-secondary-animating]{overflow:hidden;overflow-anchor:none}
+.yb-archive details>summary:focus-visible{outline-offset:-4px}
+html.js .pv .rv{opacity:1;transform:none;filter:none;transition:border-color .3s,background .3s}
+.pv-hero>*{animation:none}
+.pv .ph:after{transition-duration:.48s;transition-delay:0s}
+body.leaving{opacity:1!important}
+/* Static mascot frame only for users requesting reduced motion (otherwise canvas retained). */
+.secondary-still{display:block;width:100%;height:auto;object-fit:contain}
+.secondary-live .secondary-still{display:none}
+.nf-m:not(.secondary-live) canvas#nfLive,.pv-mico:not(.secondary-live) canvas#pvLive{display:none}
+
+@media(prefers-reduced-motion:reduce){
+ .secondary-live .secondary-still{display:block}
+ canvas#pvLive,canvas#nfLive{display:none!important}
+ .pv .ph:after{transform:scaleX(1);transition:none}
+ body canvas#micoSnow{display:none}
+}
