@@ -42,7 +42,11 @@ nav{gap:clamp(20px,2.7vw,44px);color:var(--muted)}
 .small{min-height:41px;padding:0 20px;border-radius:12px}
 .menu{display:none}
 .intro{overflow-x:clip;position:relative;isolation:isolate}
-.intro::before{content:"";position:absolute;inset:-90px 0 0;z-index:-1;background:radial-gradient(ellipse 42% 63% at 74% 51%,var(--haze),transparent),radial-gradient(ellipse 52% 64% at 5% 0,var(--soft),transparent)}
+/* One continuous backdrop for the release card and main hero. A separate,
+   negatively inset intro layer overlapped the card and painted a visible seam. */
+.hero-runway{display:flow-root;isolation:isolate;background:
+  radial-gradient(ellipse 48% 37% at 74% 63%,var(--haze),transparent 100%),
+  radial-gradient(ellipse 56% 27% at 6% 27%,var(--soft),transparent 100%)}
 .split{display:grid;grid-template-columns:53% 47%;align-items:center;min-height:clamp(620px,calc(100svh - 84px),820px);padding-block:56px 76px}
 .pitch{position:relative;z-index:1;min-width:0}
 h1{font-size:clamp(3rem,5.75vw,5.35rem);line-height:1.06}
@@ -138,7 +142,7 @@ h3{font-size:15px;margin:8px 0 16px}
   .scene{width:min(100%,395px);margin:8px auto 0}
   .demo{padding:8px 12px 8px 16px;bottom:3%}
   .sound{mask-image:none}
-  .intro::before{background:radial-gradient(ellipse 70% 36% at 50% 76%,var(--haze),transparent)}
+  .hero-runway{background:radial-gradient(ellipse 78% 25% at 50% 75%,var(--haze),transparent 100%),radial-gradient(ellipse 83% 20% at 15% 20%,var(--soft),transparent 100%)}
   .showcase,.questions{grid-template-columns:minmax(0,1fr);gap:28px}
   .features h2{margin-bottom:16px}
   summary{padding:16px 0}

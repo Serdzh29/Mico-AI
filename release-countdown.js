@@ -20,10 +20,10 @@
     if (!animate || !old || typeof glyph.animate !== 'function') return;
     old.getAnimations().forEach(a => a.cancel());
     slot.prepend(old);
-    const options = {duration:340,easing:'cubic-bezier(.22,.75,.26,1)'};
-    const exit = old.animate([{transform:'none',opacity:1},{transform:'translateY(-70%)',opacity:0}], options);
+    const options = {duration:430,easing:'cubic-bezier(.20,.76,.24,1)'};
+    const exit = old.animate([{transform:'none',opacity:1},{transform:'translateY(-42%) scale(.94)',opacity:0,offset:.55},{transform:'translateY(-100%) scale(.94)',opacity:0}], options);
     exit.onfinish = () => old.remove();
-    glyph.animate([{transform:'translateY(72%)',opacity:0},{transform:'none',opacity:1}], options);
+    glyph.animate([{transform:'translateY(95%) scale(.95)',opacity:0},{transform:'translateY(14%) scale(.99)',opacity:1,offset:.68},{transform:'none',opacity:1}], options);
   }
   function render() {
     clearTimeout(pending);
