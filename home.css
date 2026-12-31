@@ -1,9 +1,9 @@
 :root {
   color-scheme:dark;
   --page:#101013; --surface:#19191d; --nav:#17171b; --panel:rgb(32 28 29 / 92%);
-  --text:#faf7f3; --muted:#b5b2b3; --fine:#a3a0a3; --line:#ffffff1c;
-  --peach:#ffbd8e; --cream:#ffdac0; --ink:#27170f; --heat:#ff925c; --blush:#ff9793;
-  --haze:rgb(231 116 72 / 18%); --soft:rgb(220 126 95 / 8%);
+  --text:#faf7f3; --muted:#b7b0aa; --fine:#a59d97; --line:#ffffff1c;
+  --peach:#ffbd8e; --cream:#ffdac0; --ink:#27170f; --heat:#ffad84; --blush:#ffd0ae;
+  --haze:rgb(255 189 142 / 18%); --soft:rgb(255 189 142 / 8%);
   --font:Manrope,"Segoe UI",sans-serif;
   --head:clamp(2.1rem,4.1vw,3.8rem);
   --gap:clamp(60px,8vw,122px);
@@ -234,7 +234,7 @@ h3{font-size:15px;margin:8px 0 16px}
 @media(max-width:1000px){html:not(.enhanced) .menu{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-.day-print{width:100%;padding:clamp(20px,3.1vw,40px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#232329,#19191e);display:grid;gap:2em}
+.day-print{width:100%;padding:clamp(20px,3.1vw,40px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#252222,#191818);display:grid;gap:2em}
 .day-print[hidden]{display:none}
 .day-label{font:700 10px/1.5 var(--font);text-transform:uppercase;color:var(--cream);letter-spacing:.1em}
 .day-print ol{list-style:none;margin:0;padding:0}
@@ -244,7 +244,7 @@ h3{font-size:15px;margin:8px 0 16px}
 /* Product guide shortcuts and release story. */
 .product-jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-block:0 clamp(28px,4vw,55px);border:1px solid var(--line);border-radius:22px;background:var(--line);overflow:hidden}
 .product-jump a{display:flex;align-items:center;gap:11px;min-width:0;padding:20px 14px;background:var(--surface);transition:background .25s, color .25s}
-.product-jump a:hover,.product-jump a:focus-visible{background:#282125;color:var(--peach)}
+.product-jump a:hover,.product-jump a:focus-visible{background:#282221;color:var(--peach)}
 .product-jump .pj-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:#ffbd8e13;color:var(--peach)}
 .product-jump b,.product-jump small{display:block;line-height:1.4;overflow-wrap:anywhere}
 .product-jump b{font-size:14px;font-weight:800}.product-jump small{color:var(--muted);font-size:11px;margin-top:3px}

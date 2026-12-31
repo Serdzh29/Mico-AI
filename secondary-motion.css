@@ -5,8 +5,8 @@
  html{scroll-behavior:smooth}
  body a,body button,body summary,body label[for="file"]{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.7,.25,1)}
  .yb-archive details>summary{transition:background-color .24s ease,color .24s ease}
- .yb-archive details>summary:hover,.yb-archive details>summary:focus-visible{background-color:#ffcca00b;color:#ffcca0}
- .yb-archive details[open]>summary{color:var(--yb-peach,#ffcca0)}
+ .yb-archive details>summary:hover,.yb-archive details>summary:focus-visible{background-color:#ffbd8e0b;color:#ffbd8e}
+ .yb-archive details[open]>summary{color:var(--yb-peach,#ffbd8e)}
  @media (hover:hover){
   .mg-card:hover{transform:translateY(-3px);box-shadow:0 12px 22px #0002}
   .mg-btn:hover,body .btn:hover,body label[for="file"]:hover{transform:translateY(-2px)}
