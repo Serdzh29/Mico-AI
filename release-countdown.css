@@ -26,6 +26,7 @@
 #rc-title{font-size:clamp(34px,3.75vw,54px);line-height:1.04;margin:8px 0 8px;white-space:nowrap;letter-spacing:-.052em}
 #rc-title em{font-variant-numeric:tabular-nums;color:var(--peach)}
 .rc-teaser{font:680 clamp(14px,1.55vw,18px)/1.35 var(--font);color:#f8eee7;letter-spacing:-.018em;text-wrap:pretty}
+.rc-mystery{font:550 clamp(12px,1.06vw,14px)/1.5 var(--font);color:var(--muted);margin-top:6px;text-wrap:pretty}
 .rc-copy time{display:block;margin-top:9px;font-size:clamp(11px,1vw,14px);color:var(--muted);letter-spacing:.005em}
 .rc-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;margin:0 0 10px;color:var(--muted);letter-spacing:.035em}
 .rc-releases{color:var(--peach);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
@@ -62,6 +63,7 @@
   .rc-kicker{font-size:9px}
   #rc-title{font-size:clamp(29px,8.5vw,36px);margin:7px 0 5px}
   .rc-teaser{font-size:13px}
+  .rc-mystery{font-size:11.5px;line-height:1.38;margin-top:4px}
   .rc-copy time{font-size:10.5px;margin-top:6px}
   .rc-caption{font-size:10px}
   .rc-units{gap:5px}

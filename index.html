@@ -4,18 +4,41 @@
 <head>
 <meta charset="utf-8"/>
 <script>
-/* A plain homepage URL opens the hero, not a previous scroll position. */
+/* Refresh opens the announcement at the top. A deliberate new URL with
+   a fragment and a back/forward history traversal keep their destinations. */
 (() => {
-  try { history.scrollRestoration = 'manual'; } catch {}
+  const type = performance.getEntriesByType?.('navigation')[0]?.type;
+  const legacy = performance.navigation?.type;
+  const reload = type === 'reload' || (!type && legacy === 1);
+  const traversal = type === 'back_forward' || (!type && legacy === 2);
+  if (traversal) return;
+  // Remove the previous section from this history entry before deferred
+  // navigation code and the browser's native fragment handling see it.
+  if (reload && location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   if (location.hash) return;
+  try { history.scrollRestoration = 'manual'; } catch {}
   const initial = new AbortController();
-  for (const type of ['pointerdown','touchstart','wheel','keydown'])
-    addEventListener(type, () => initial.abort(), {capture:true,passive:true,once:true,signal:initial.signal});
-  addEventListener('pageshow', event => {
-    if (!event.persisted && !initial.signal.aborted && !location.hash && scrollY !== 0)
-      scrollTo({top:0,behavior:'instant'});
+  function finish() {
+    if (initial.signal.aborted) return;
     initial.abort();
-  }, {once:true});
+    try { history.scrollRestoration = 'auto'; } catch {}
+  }
+  function top() {
+    if (!initial.signal.aborted && !location.hash && scrollY !== 0)
+      scrollTo({top:0,behavior:'instant'});
+  }
+  for (const event of ['pointerdown','touchstart','wheel','keydown','pagehide'])
+    addEventListener(event,finish,{capture:true,passive:true,once:true,signal:initial.signal});
+  top();
+  addEventListener('pageshow',event=>{
+    if (event.persisted) return finish();
+    top();
+    // Complete the initial reset after the browser's own history restoration
+    // and layout, without pulling the reader back after their first gesture.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{top();finish();}));
+  },{once:true,signal:initial.signal});
 })();
 </script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
@@ -54,7 +77,7 @@
 <link rel="stylesheet" href="feature-showcases.css?v=20261231-5">
 <link rel="stylesheet" href="examples.css?v=20261231-6">
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-4">
-<link rel="stylesheet" href="release-countdown.css?v=0901-2">
+<link rel="stylesheet" href="release-countdown.css?v=0901-3">
 <script defer src="mico-original.js?v=20261231-3"></script>
 <script defer src="home-motion.js?v=20261231-scroll6"></script>
 <script defer src="home.js?v=20261231-newyear"></script>
@@ -101,7 +124,8 @@
     <div class="rc-copy">
       <div class="rc-kicker"><span class="rc-signal" aria-hidden="true"></span><span data-en="Next release">Следующий релиз</span></div>
       <h2 id="rc-title">Mico <em>0901</em></h2>
-      <p class="rc-teaser" data-en="Mico has something in mind…">Mico кое-что задумал…</p>
+      <p class="rc-teaser" data-en="The final release with the old version numbering.">Последняя версия со старой нумерацией.</p>
+      <p class="rc-mystery" data-en="But more than the numbers will change. What is Mico planning? You’ll find out soon…">Но перемены коснутся не только цифр. Что задумал Mico? Скоро узнаете…</p>
       <time datetime="2027-01-09T20:00:00+03:00" data-en="9 January 2027 · 20:00 MSK">9 января 2027 · 20:00 МСК</time>
     </div>
     <div class="rc-clock">
