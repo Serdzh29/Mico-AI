@@ -255,3 +255,11 @@ h3{font-size:15px;margin:8px 0 16px}
 .release-features article{display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.release-features article span{font:700 11px/1.6 var(--font);color:var(--peach);padding-top:4px}.release-features h3{font-size:17px;line-height:1.4}.release-features p{font-size:14px;line-height:1.55;color:var(--muted);margin-top:4px}.release-more{display:flex;align-items:center;gap:10px;color:var(--cream);font-size:13px;font-weight:700;padding-top:16px}
 @media(max-width:1150px){.product-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.product-jump a{padding:17px 18px}}
 @media(max-width:760px){.release-feature-grid{grid-template-columns:1fr}.release-capture{padding:10px}.release-features article{gap:10px}.product-jump{margin-bottom:40px}.product-jump a{padding:14px 10px;gap:8px}.product-jump .pj-mark{width:31px;height:31px}.product-jump .pj-mark svg{width:18px;height:18px}.product-jump .pj-arrow{display:none}.product-jump b{font-size:12px}.product-jump small{font-size:10px}}
+
+/* The original character is a usable control only when its canvas is animated. */
+.mico-pet-target{position:absolute;display:block;width:60%;aspect-ratio:1;left:50%;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.mico-pet-target[hidden]{display:none}
+.mico-pet-target:focus-visible{outline:2px solid var(--peach);outline-offset:4px}
+.hero-pet{top:43%}
+.living-pet{top:54%}
+@media(prefers-reduced-motion:reduce){.mico-pet-target{display:none!important}}

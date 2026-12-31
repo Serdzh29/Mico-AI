@@ -65,27 +65,32 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = $('#mico')
+  const pet = $('[data-mico-pet="hero"]')
   let mico
   function motion() {
-    canvas.hidden = reduced.matches
+    canvas.hidden = true
+    $('.still').hidden = false
+    pet.hidden = true
     if (reduced.matches) {
-      if (mico) mico.visible = false
-    } else if (window.MicoLive) {
-      try {
-        mico ||= MicoLive.create(canvas, {mood:'happy',appear:false})
-        mico.resize()
-        const r=canvas.getBoundingClientRect()
-        mico.visible = r.bottom>0 && r.top<innerHeight
-        if (mico.visible) mico.start()
-      } catch { canvas.hidden = true }
+      mico?.setEnabled(false)
+      return
     }
-    $('.still').hidden = !!mico && !canvas.hidden
+    if (!window.MicoOriginal) return
+    try {
+      canvas.hidden = false
+      mico ||= MicoOriginal.create(canvas, {mood:'idle',ambient:true})
+      mico.setEnabled(true)
+      mico.resize()
+      $('.still').hidden = true
+      pet.hidden = false
+    } catch {
+      canvas.hidden = true
+      mico?.setEnabled(false)
+    }
   }
+  pet.addEventListener('click', () => mico?.pet())
   motion()
   reduced.addEventListener('change',motion)
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !reduced.matches && mico?.visible) mico.start()
-  })
 
   function enter(el, distance=7) {
     if (!el || reduced.matches || !el.animate) return

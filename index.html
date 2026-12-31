@@ -35,12 +35,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://micoai.ru/#site", "url": "https://micoai.ru/", "name": "Mico AI", "inLanguage": ["ru", "en"], "alternateName": "Мико"}, {"@type": "SoftwareApplication", "@id": "https://micoai.ru/#app", "name": "Mico AI", "applicationCategory": "UtilitiesApplication", "softwareVersion": "3012", "operatingSystem": "Windows 11", "description": "Mico AI — бесплатный ИИ-компаньон для Windows 11. Общайтесь голосом, находите файлы, распознавайте текст с экрана и готовьте документы. Для облачного ИИ нужен ваш ключ.", "url": "https://micoai.ru/", "downloadUrl": "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe", "image": "https://micoai.ru/release-images/2812/studio-home.png", "softwareRequirements": "Windows 11 x64", "memoryRequirements": "4 GB", "storageRequirements": "2 GB", "license": "https://micoai.ru/license.html", "isAccessibleForFree": true, "inLanguage": ["ru", "en"], "featureList": ["Живой ИИ-компаньон с эмоциями и голосом", "Голосовые звонки и память", "Mico Pilot и сценарии Windows", "Mico Cloud, анализ и веб-поиск с источниками", "Поиск файлов и база знаний", "Mico Lens — OCR и перевод", "Работа с документами и презентациями", "Субтитры, правка текста и буфер обмена", "Мой день и машина времени", "Диагностика ПК"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "url": "https://micoai.ru/license.html"}, "alternateName": "Мико", "sameAs": "https://github.com/Serdzh29/Mico-AI", "releaseNotes": "https://github.com/Serdzh29/Mico-AI/releases/tag/v3012", "screenshot": ["https://micoai.ru/release-images/3012/browser-2027.png", "https://micoai.ru/release-images/2812/studio-home.png", "https://micoai.ru/release-images/2812/voice-call.png", "https://micoai.ru/release-images/2812/tool-catalogue.png"], "mainEntityOfPage": {"@id": "https://micoai.ru/#homepage"}}, {"@type": "WebPage", "@id": "https://micoai.ru/#homepage", "url": "https://micoai.ru/", "name": "Бесплатный ИИ-помощник для Windows 11 | Mico AI", "isPartOf": {"@id": "https://micoai.ru/#site"}, "mainEntity": {"@id": "https://micoai.ru/#app"}, "inLanguage": ["ru", "en"]}]}</script>
 <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="type.css">
-<link rel="stylesheet" href="home.css?v=20261231-2">
-<link rel="stylesheet" href="feature-showcases.css?v=20261231-2">
+<link rel="stylesheet" href="home.css?v=20261231-3">
+<link rel="stylesheet" href="feature-showcases.css?v=20261231-3">
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-2">
-<script defer src="mico-live.js"></script>
-<script defer src="home.js?v=20261231-2"></script>
-<script defer src="feature-showcases.js?v=20261231-2"></script>
+<script defer src="mico-original.js?v=20261231-3"></script>
+<script defer src="home.js?v=20261231-3"></script>
+<script defer src="feature-showcases.js?v=20261231-3"></script>
 <script defer src="feature-catalog.js?v=20261231-2"></script>
 </head>
 <body id="hero">
@@ -84,11 +84,12 @@
         <p class="terms" data-en="The app is free for personal use. Cloud AI uses your own API key and your provider’s rates.">Приложение бесплатно для личного использования. Для облачного ИИ нужен ваш API-ключ; стоимость запросов зависит от провайдера.</p>
       </div>
       <div class="scene">
-        <div class="art" aria-hidden="true">
-          <svg class="sound" viewBox="0 0 960 400" fill="none"></svg>
-          <svg class="glint"><use href="#spark"/></svg><svg class="glint"><use href="#spark"/></svg><svg class="glint"><use href="#spark"/></svg>
+        <div class="art">
+          <svg class="sound" viewBox="0 0 960 400" fill="none" aria-hidden="true"></svg>
+          <svg class="glint" aria-hidden="true"><use href="#spark"/></svg><svg class="glint" aria-hidden="true"><use href="#spark"/></svg><svg class="glint" aria-hidden="true"><use href="#spark"/></svg>
           <img class="still" src="mico-still.png" width="545" height="545" alt="">
-          <canvas id="mico" width="520" height="520"></canvas>
+          <canvas id="mico" width="520" height="520" aria-hidden="true" hidden></canvas>
+          <button class="mico-pet-target hero-pet" type="button" data-mico-pet="hero" aria-label="Погладить Mico" data-aria-en="Pet Mico" hidden></button>
         </div>
         <div class="demo" aria-label="Интерактивный пример" data-aria-en="Interactive example">
           <div class="demo-copy" aria-live="polite" aria-atomic="true">
@@ -290,17 +291,24 @@
     <div class="fs-living-grid">
       <div class="fs-living-stage" aria-labelledby="fs-living-caption">
         <span class="fs-mini" id="fs-living-caption" data-en="Animated character">Анимированный персонаж</span>
-        <div class="fs-avatar-art" aria-hidden="true"><div class="fs-rings"></div><img id="fs-living-still" src="mico-still.png" width="545" height="545" alt=""><canvas id="fs-living-canvas" width="380" height="380" hidden></canvas></div>
+        <div class="fs-avatar-art"><div class="fs-rings" aria-hidden="true"></div><img id="fs-living-still" src="mico-still.png" width="545" height="545" alt=""><canvas id="fs-living-canvas" width="380" height="380" aria-hidden="true" hidden></canvas><button class="mico-pet-target living-pet" type="button" data-mico-pet="living" aria-label="Погладить Mico" data-aria-en="Pet Mico" hidden></button></div>
         <div class="fs-emotion-label"><strong>17</strong><span data-en="emotions · in the app">эмоций · в приложении</span></div>
         <div class="fs-emotion-controls" hidden role="group" aria-label="Попробуйте эмоции Mico" data-aria-en="Try Mico’s expressions">
-          <button type="button" data-fs-mood="happy" aria-pressed="true" data-en="Happy">Радость</button><button type="button" data-fs-mood="curious" aria-pressed="false" data-en="Curious">Любопытство</button><button type="button" data-fs-mood="thinking" aria-pressed="false" data-en="Thinking">Размышление</button><button type="button" data-fs-mood="proud" aria-pressed="false" data-en="Proud">Гордость</button>
+          <button type="button" data-fs-mood="idle" aria-pressed="true" data-en="Neutral">Спокойствие</button><button type="button" data-fs-mood="happy" aria-pressed="false" data-en="Happy">Радость</button><button type="button" data-fs-mood="curious" aria-pressed="false" data-en="Curious">Любопытство</button><button type="button" data-fs-mood="thinking" aria-pressed="false" data-en="Thinking">Размышление</button><button type="button" data-fs-mood="proud" aria-pressed="false" data-en="Proud">Гордость</button><button type="button" data-fs-mood="love" aria-pressed="false" data-en="Heart">Сердечко</button>
+        </div>
+        <div class="fs-color-controls" hidden role="group" aria-label="Цвет Mico" data-aria-en="Mico color">
+          <span data-en="Try a color">Попробуйте цвет</span>
+          <button type="button" aria-pressed="true" data-fs-color="#FFCFA3" style="--swatch:#ffcfa3" aria-label="Персиковый" data-aria-en="Peach"></button>
+          <button type="button" aria-pressed="false" data-fs-color="#AEE3C8" style="--swatch:#aee3c8" aria-label="Мятный" data-aria-en="Mint"></button>
+          <button type="button" aria-pressed="false" data-fs-color="#BFD6F7" style="--swatch:#bfd6f7" aria-label="Голубой" data-aria-en="Blue"></button>
+          <button type="button" aria-pressed="false" data-fs-color="#F6C0CA" style="--swatch:#f6c0ca" aria-label="Розовый" data-aria-en="Pink"></button>
         </div>
       </div>
       <div class="fs-living-cards">
         <article><div class="fs-living-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 3v18M16 7v10M20 10v4"/></svg></div><div><h3 data-en="6 voices and live calls">6 голосов и живые звонки</h3><p data-en="Choose a voice, talk aloud and read captions in the call. You can schedule a call with Mico for a specific time and topic.">Выберите голос, поговорите вслух и включите субтитры в звонке. Можно запланировать звонок с Mico на определённое время и тему.</p><div class="fs-voice-names"><span data-en="Orion">Орион</span><span data-en="Atlas">Атлас</span><span data-en="Titan">Титан</span><span data-en="Nova">Нова</span><span data-en="Lyra">Лира</span><span data-en="Aurora">Аврора</span></div></div></article>
         <article><div class="fs-living-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2M18 4l2 2M6 4 4 6"/></svg></div><div><h3 data-en="Initiative and reminders">Инициатива и напоминания</h3><p data-en="Configure how often Mico starts a conversation or reminds you about an unfinished discussion. Stay in control of notification settings.">Настройте, когда Mico может начать беседу или напомнить о незавершённом разговоре. Управляйте уведомлениями.</p></div></article>
         <article><div class="fs-living-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div><div><h3 data-en="Memory you control">Память под вашим контролем</h3><p data-en="Manage remembered facts and preferences. Disable their use without deleting them, or edit and remove the stored records yourself.">Управляйте сохранёнными фактами и предпочтениями. Отключите их использование без удаления или самостоятельно измените и удалите записи.</p><a class="fs-context-link" href="privacy.html" data-en="How data is handled">Как обрабатываются данные</a></div></article>
-        <article><div class="fs-living-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="15" r="4"/></svg></div><div><h3 data-en="Your style, your Mico">Ваш стиль, ваш Mico</h3><p data-en="Change the character's color and appearance. Pick a balanced, creative or precise conversation style depending on the task.">Измените цвет и внешний вид персонажа. Выберите сбалансированный, творческий или точный стиль общения в зависимости от задачи.</p><div class="fs-style-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></article>
+        <article><div class="fs-living-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="15" r="4"/></svg></div><div><h3 data-en="Your style, your Mico">Ваш стиль, ваш Mico</h3><p data-en="Change the character's color and appearance. Pick a balanced, creative or precise conversation style depending on the task.">Измените цвет и внешний вид персонажа. Выберите сбалансированный, творческий или точный стиль общения в зависимости от задачи.</p></div></article>
       </div>
     </div>
     <div class="fs-note"><div><strong data-en="Continue talking in the way you prefer.">Продолжайте беседу так, как удобно вам.</strong><p data-en="Voice calls depend on your connected provider, microphone and permissions.">Голосовые звонки зависят от подключённого провайдера, микрофона и разрешений.</p></div><a class="fs-link" href="guide-voice-assistant.html"><span data-en="Set up voice">Настроить голос</span><span aria-hidden="true">↗</span></a></div>

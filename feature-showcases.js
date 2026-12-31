@@ -71,45 +71,54 @@
   const canvas = document.getElementById('fs-living-canvas')
   const still = document.getElementById('fs-living-still')
   const controls = document.querySelector('.fs-emotion-controls')
-  if (!canvas || !still || !controls) return
+  const colors = document.querySelector('.fs-color-controls')
+  const pet = document.querySelector('[data-mico-pet="living"]')
+  if (!canvas || !still || !controls || !colors || !pet) return
   let mico
   const buttons = [...controls.querySelectorAll('[data-fs-mood]')]
+  const swatches = [...colors.querySelectorAll('[data-fs-color]')]
   function motion() {
     canvas.hidden = true
     controls.hidden = true
+    colors.hidden = true
+    pet.hidden = true
     still.hidden = false
     if (reduced.matches) {
-      if (mico) mico.visible = false
+      mico?.setEnabled(false)
       return
     }
-    if (!window.MicoLive) return
+    if (!window.MicoOriginal) return
     try {
       canvas.hidden = false
-      mico ||= window.MicoLive.create(canvas, { mood:'happy',appear:false })
+      mico ||= MicoOriginal.create(canvas, {mood:'idle',ambient:true})
+      mico.setEnabled(true)
       mico.resize()
-      const rect = canvas.getBoundingClientRect()
-      mico.visible = rect.bottom > 0 && rect.top < innerHeight
-      if (mico.visible) mico.start()
       still.hidden = true
       controls.hidden = false
+      colors.hidden = false
+      pet.hidden = false
     } catch {
       canvas.hidden = true
-      if (mico) mico.visible = false
+      mico?.setEnabled(false)
     }
   }
   buttons.forEach(button => button.addEventListener('click', () => {
     if (!mico || reduced.matches) return
     buttons.forEach(item => item.setAttribute('aria-pressed',String(item === button)))
     mico.setMood(button.dataset.fsMood)
-    if (mico.visible) mico.start()
   }))
+  swatches.forEach(button => button.addEventListener('click', () => {
+    if (!mico || reduced.matches) return
+    // The original renderer rolls its full silhouette, with the face vanishing
+    // behind the body for part of a turn rather than collapsing into a line.
+    swatches.forEach(item => item.setAttribute('aria-pressed',String(item === button)))
+    mico.spin(button.dataset.fsColor)
+  }))
+  pet.addEventListener('click', () => mico?.pet())
   // Reset an in-progress effect if reduced motion is changed while the page is open.
   reduced.addEventListener('change', () => {
     sections.forEach(section => section.querySelectorAll('*').forEach(el => activeAnimations.get(el)?.cancel()))
     motion()
-  })
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !reduced.matches && mico?.visible) mico.start()
   })
   motion()
 })()
