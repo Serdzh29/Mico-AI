@@ -3,6 +3,21 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
+<script>
+/* A plain homepage URL opens the hero, not a previous scroll position. */
+(() => {
+  try { history.scrollRestoration = 'manual'; } catch {}
+  if (location.hash) return;
+  const initial = new AbortController();
+  for (const type of ['pointerdown','touchstart','wheel','keydown'])
+    addEventListener(type, () => initial.abort(), {capture:true,passive:true,once:true,signal:initial.signal});
+  addEventListener('pageshow', event => {
+    if (!event.persisted && !initial.signal.aborted && !location.hash && scrollY !== 0)
+      scrollTo({top:0,behavior:'instant'});
+    initial.abort();
+  }, {once:true});
+})();
+</script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
@@ -41,10 +56,11 @@
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-4">
 <script defer src="mico-original.js?v=20261231-3"></script>
 <script defer src="home-motion.js?v=20261231-scroll6"></script>
-<script defer src="home.js?v=20261231-scroll6"></script>
+<script defer src="home.js?v=20261231-hero-snow"></script>
 <script defer src="feature-showcases.js?v=20261231-4"></script>
 <script defer src="examples.js?v=20261231-6"></script>
 <script defer src="feature-catalog.js?v=20261231-4"></script>
+<script id="micoSnowScript" defer src="mico-snow.js?v=20261231-snow"></script>
 </head>
 <body id="hero">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

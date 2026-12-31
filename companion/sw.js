@@ -1,5 +1,5 @@
-const cacheName = 'mico-companion-v4';
-const assets = ['./', './index.html', './icon-192.png', './icon-512.png', './manifest.webmanifest', './manifest.webmanifest?v=20261231-palette', '../secondary-motion.css?v=20261231-palette', '../secondary-motion.js?v=20261231'];
+const cacheName = 'mico-companion-v5';
+const assets = ['./', './index.html', './icon-192.png', './icon-512.png', './manifest.webmanifest', './manifest.webmanifest?v=20261231-palette', '../secondary-motion.css?v=20261231-palette', '../secondary-motion.js?v=20261231', '../mico-snow.js?v=20261231-snow'];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys

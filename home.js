@@ -247,7 +247,7 @@
   queueSpy(true)
   function navigate(hash,{animate=false,focus=false}={}){
     language.hash=hash
-    const target=targetFor(hash)
+    const target=targetFor(hash||'#hero')
     H?.endScroll()
     if(!target){locked=false;refresh();return}
     H?.settle()
