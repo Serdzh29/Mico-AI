@@ -54,9 +54,11 @@
 <link rel="stylesheet" href="feature-showcases.css?v=20261231-5">
 <link rel="stylesheet" href="examples.css?v=20261231-6">
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-4">
+<link rel="stylesheet" href="release-countdown.css?v=0901-1">
 <script defer src="mico-original.js?v=20261231-3"></script>
 <script defer src="home-motion.js?v=20261231-scroll6"></script>
 <script defer src="home.js?v=20261231-newyear"></script>
+<script defer src="release-countdown.js?v=0901-1"></script>
 <script defer src="feature-showcases.js?v=20261231-4"></script>
 <script defer src="examples.js?v=20261231-6"></script>
 <script defer src="feature-catalog.js?v=20261231-4"></script>
@@ -90,6 +92,29 @@
   </div>
 </header>
 <main id="main">
+  <section class="wrap release-countdown" id="release-0901" aria-labelledby="rc-title">
+    <div class="rc-art" aria-hidden="true">
+      <img class="rc-still" src="mico-still.png" width="180" height="180" alt="">
+      <canvas class="rc-mico" width="220" height="220" hidden></canvas>
+    </div>
+    <div class="rc-copy">
+      <div class="rc-kicker"><span class="rc-signal" aria-hidden="true"></span><span data-en="Next release">Следующий релиз</span></div>
+      <h2 id="rc-title">Mico <em>0901</em></h2>
+      <time datetime="2027-01-09T20:00:00+03:00" data-en="9 January 2027 · 20:00 MSK">9 января 2027 · 20:00 МСК</time>
+    </div>
+    <div class="rc-clock">
+      <div class="rc-caption"><span class="rc-status" data-en="Time to launch">До выхода версии</span><a class="rc-releases" href="https://github.com/Serdzh29/Mico-AI/releases" hidden data-en="Check releases →">Проверить релизы →</a></div>
+      <div class="rc-timer" role="timer" aria-live="off" aria-label="До запланированного выхода Mico 0901" data-aria-en="Time until the scheduled launch of Mico 0901">
+        <span class="rc-readable"></span>
+        <div class="rc-units" aria-hidden="true">
+        <div class="rc-unit"><span class="rc-number"><span class="rc-slot">–</span><span class="rc-slot">–</span></span><span class="rc-unit-label" data-en="Days">Дни</span></div>
+        <div class="rc-unit"><span class="rc-number"><span class="rc-slot">–</span><span class="rc-slot">–</span></span><span class="rc-unit-label" data-en="Hours">Часы</span></div>
+        <div class="rc-unit"><span class="rc-number"><span class="rc-slot">–</span><span class="rc-slot">–</span></span><span class="rc-unit-label" data-en="Minutes">Минуты</span></div>
+        <div class="rc-unit"><span class="rc-number"><span class="rc-slot">–</span><span class="rc-slot">–</span></span><span class="rc-unit-label" data-en="Seconds">Секунды</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="intro">
     <div class="wrap split">
       <div class="pitch">
