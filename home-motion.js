@@ -173,16 +173,120 @@
   reduced.addEventListener('change',()=>{if(reduced.matches)settle()})
   addEventListener('resize',()=>{for(const state of details.values())if(state.animation)finishDetail(state)},{passive:true})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)settle()})
-  function revealAll() {
-    const seen=new WeakSet(),els=document.querySelectorAll('.pitch .eyebrow,.pitch h1,.pitch > p:first-of-type,.pitch .cta,.section-no,.showcase h2,.shot,.fs-heading,.fs-interactive,.fs-routines,.fs-living-stage,.fs-living-cards,.fc-head,.fc-group-head,.release-grid,.questions h2,.final h2')
-    if (!('IntersectionObserver' in window)||reduced.matches) return
-    const observer=new IntersectionObserver(entries=>{
-      for(const e of entries){
-        if(!e.isIntersecting||seen.has(e.target))continue
-        seen.add(e.target);observer.unobserve(e.target);enter(e.target,9,.72)
-      }
-    },{threshold:.08})
-    els.forEach(el=>observer.observe(el))
+  // Animate only coarse, discrete wheel notches. Trackpad momentum, touch, keys,
+  // nested scrollers and zoom keep the platform's own behaviour.
+  const desktop = matchMedia('(hover: hover) and (pointer: fine)')
+  let movement=null, scrollFrame=0
+  const root=()=>document.scrollingElement||document.documentElement
+  const limit=()=>Math.max(0,root().scrollHeight-innerHeight)
+  const clampY=(n,max)=>Math.max(0,Math.min(max,n))
+  function endScroll(){
+    if(scrollFrame)cancelAnimationFrame(scrollFrame)
+    scrollFrame=0
+    const old=movement;movement=null
+    old?.end?.()
   }
-  window.HomeMotion={reduced,motionOK,play,cancel,enter,height,swap,initDetails,setDetail,revealAll,settle}
+  function toAnchor(el,animate,end) {
+    endScroll()
+    // An explicit pixel target keeps sticky-header clearance consistent in
+    // every engine. Never tween document position for reduced-motion visitors.
+    const margin=parseFloat(getComputedStyle(el).scrollMarginTop)||0
+    const dest=clampY(el.getBoundingClientRect().top+scrollY-margin,limit()),from=scrollY
+    if(!animate||reduced.matches||Math.abs(dest-from)<3){
+      scrollTo({top:dest,behavior:'instant'});end?.();return
+    }
+    const started=performance.now(),duration=Math.min(820,330+6.2*Math.sqrt(Math.abs(dest-from)))
+    const state=movement={kind:'anchor',last:from,end}
+    const tick=now=>{
+      if(movement!==state)return
+      if(Math.abs(scrollY-state.last)>3){endScroll();return}
+      const t=Math.max(0,Math.min(1,(now-started)/duration))
+      // Soft acceleration, a long deceleration; no motion after arrival.
+      const e=t*t*t*(10+t*(-15+6*t))
+      scrollTo({top:from+(dest-from)*e,behavior:'instant'});state.last=scrollY
+      if(t<1)scrollFrame=requestAnimationFrame(tick);else endScroll()
+    }
+    scrollFrame=requestAnimationFrame(tick)
+  }
+  function wheelTick(now){
+    const s=movement;if(s?.kind!=='wheel')return
+    if(Math.abs(scrollY-s.last)>3){endScroll();return}
+    const dt=Math.max(1,Math.min(64,now-s.time));s.time=now
+    const remaining=s.goal-s.at
+    s.at=Math.abs(remaining)<.8?s.goal:s.at+remaining*(1-Math.exp(-dt/77))
+    scrollTo({top:s.at,behavior:'instant'});s.last=scrollY
+    if(s.at===s.goal||Math.abs(s.last-s.at)>2){endScroll();return}
+    scrollFrame=requestAnimationFrame(wheelTick)
+  }
+  function nestedWheel(event){
+    for(const el of event.composedPath()){
+      if(el===document.body||el===document.documentElement)break
+      if(!(el instanceof Element))continue
+      if(el.matches('input,select,textarea,[contenteditable]:not([contenteditable="false"]),[role="slider"],[role="listbox"],[data-native-scroll]'))return true
+      if(el.scrollHeight>el.clientHeight+1&&/^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowY))return true
+    }
+    return false
+  }
+  let fineUntil=0
+  function handleWheel(e) {
+    const now=performance.now(),dy=e.deltaY
+    if(movement?.kind==='anchor')endScroll()
+    if(e.defaultPrevented||!e.cancelable||reduced.matches||!desktop.matches||
+      e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.deltaX!==0||!dy||e.deltaMode===2){endScroll();return}
+    // A short stream containing even one fractional/small value belongs to a
+    // precision device; do not intercept its occasional 100/120px samples.
+    const notch=e.deltaMode===1||(Number.isInteger(dy)&&Math.abs(dy)>=90&&
+      (Math.abs(dy)%100===0||Math.abs(dy)%120===0))
+    if(!notch){fineUntil=now+230;endScroll();return}
+    if(now<fineUntil||nestedWheel(e)){endScroll();return}
+    const pos=scrollY,amount=dy*(e.deltaMode===1?16:1),max=limit()
+    if((amount<0&&pos<=0)||(amount>0&&pos>=max-1)){endScroll();return}
+    e.preventDefault()
+    let s=movement
+    if(s?.kind!=='wheel'||Math.sign(s.goal-s.at)!==Math.sign(amount)||Math.abs(pos-s.last)>3){
+      endScroll();s=movement={kind:'wheel',at:pos,last:pos,goal:pos,time:now}
+    }
+    s.goal=clampY(s.goal+amount,max)
+    if(!scrollFrame)scrollFrame=requestAnimationFrame(wheelTick)
+  }
+  addEventListener('wheel',handleWheel,{passive:false})
+  addEventListener('touchstart',endScroll,{passive:true,capture:true})
+  addEventListener('pointerdown',endScroll,{passive:true,capture:true})
+  addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageDown','PageUp',' ','Home','End','Tab','Escape'].includes(e.key))endScroll()},{capture:true})
+  addEventListener('resize',endScroll,{passive:true})
+  addEventListener('pagehide',endScroll)
+  reduced.addEventListener('change',endScroll)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)endScroll()})
+
+  function revealAll() {
+    if(!('IntersectionObserver' in window))return
+    // All content is initially real, visible HTML. Only entering elements get
+    // finite animations: a disabled script, a missed event or a failed frame
+    // can never leave articles blank or offscreen.
+    const selector=[
+      '.pitch .eyebrow','.pitch h1','.pitch > p:first-of-type','.pitch .cta',
+      '.product-jump > a','.section-no','.showcase h2','.features > details','.shot',
+      '.fs-heading','.fs-interactive','.fs-routines','.fs-note','.fs-living-stage','.fs-living-cards > article',
+      '.fc-head','.fc-group-head','.fc-card','.release-grid','.release-capture','.release-features article',
+      '.questions h2','.questions details','.final h2','#guides .links > div','[data-scroll-reveal]'
+    ].join(',')
+    const io=new IntersectionObserver(entries=>{
+      const batch=new Map()
+      for(const e of entries){
+        if(!e.isIntersecting)continue
+        const el=e.target;io.unobserve(el)
+        const r=el.getBoundingClientRect()
+        if(reduced.matches||document.hidden||r.bottom<0||r.top>=innerHeight)continue
+        const key=el.parentElement,n=batch.get(key)||0
+        batch.set(key,n+1)
+        const figure=el.matches('.shot,.fs-interactive,.release-capture,.fs-living-stage')
+        const title=el.matches('h1,h2,.fs-heading,.fc-head,.fc-group-head,.section-no')
+        const dy=figure?26:title?27:19
+        const frames=[{opacity:figure?.36:.24,translate:'0 '+dy+'px'},{opacity:1,translate:'0 0'}]
+        play(el,'reveal',frames,{duration:figure?740:title?670:570,delay:Math.min(n,3)*54,fill:'backwards',easing:'cubic-bezier(.19,.75,.2,1)'})
+      }
+    },{rootMargin:'0px 0px -18px 0px',threshold:0})
+    document.querySelectorAll(selector).forEach(el=>io.observe(el))
+  }
+  window.HomeMotion={reduced,motionOK,play,cancel,enter,height,swap,initDetails,setDetail,revealAll,settle,toAnchor,endScroll}
 })()

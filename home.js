@@ -36,7 +36,7 @@
 
   const menu = $('.menu')
   const nav = $('#nav')
-  const mobile = matchMedia('(max-width: 880px)')
+  const mobile = matchMedia('(max-width: 1000px)')
   let menuOpen=false,menuAnimation=null,menuToken=0
   function setMenu(open,animate=true){
     open=!!(mobile.matches&&open)
@@ -199,10 +199,57 @@
     if(!id)return null
     return document.getElementById(aliases[id]||id)
   }
+  // One state drives the desktop navigation and the mobile menu. A clicked
+  // destination wins immediately; the reader's own next gesture releases it.
+  const navLinks=[...nav.querySelectorAll('a[href^="#"]')]
+  const areas=[
+    ['abilities','abilities'],['examples','examples'],['cloud-showcase','abilities'],
+    ['pilot-showcase','abilities'],['living-showcase','abilities'],['all-tools','all-tools'],
+    ['update','update'],['faq','faq'],['final',null],['guides','guides']
+  ].map(([id,key])=>({el:document.getElementById(id),key,y:0})).filter(x=>x.el)
+  let selected,locked=false,spyFrame=0,dirty=true,pageEnd=0,probe=0
+  function setActive(key){
+    if(selected===key)return
+    selected=key
+    for(const a of navLinks){
+      if(a.hash.slice(1)===key)a.setAttribute('aria-current','location')
+      else a.removeAttribute('aria-current')
+    }
+  }
+  function spy(){
+    spyFrame=0
+    if(dirty){
+      const y=scrollY
+      for(const a of areas)a.y=a.el.getBoundingClientRect().top+y
+      pageEnd=Math.max(0,document.documentElement.scrollHeight-innerHeight)
+      probe=Math.max(108,Math.min(225,innerHeight*.26))
+      dirty=false
+    }
+    if(locked)return
+    let key=null
+    if(pageEnd>0&&scrollY>=pageEnd-2)key='guides'
+    else for(const a of areas){if(a.y>scrollY+probe)break;key=a.key}
+    setActive(key)
+  }
+  function queueSpy(layout=false){
+    dirty=dirty||layout
+    if(!spyFrame)spyFrame=requestAnimationFrame(spy)
+  }
+  const refresh=()=>queueSpy(true)
+  addEventListener('scroll',()=>queueSpy(),{passive:true})
+  addEventListener('resize',refresh,{passive:true})
+  if('ResizeObserver' in window){
+    const ro=new ResizeObserver(refresh)
+    for(const el of [document.querySelector('main'),document.querySelector('.intro'),...areas.map(a=>a.el)])if(el)ro.observe(el)
+  }
+  document.fonts?.ready?.then(refresh)
+  document.addEventListener('mico:details-change',refresh)
+  queueSpy(true)
   function navigate(hash,{animate=false,focus=false}={}){
     language.hash=hash
     const target=targetFor(hash)
-    if(!target)return
+    H?.endScroll()
+    if(!target){locked=false;refresh();return}
     H?.settle()
     // Catalogue filtering and details expansion are synchronous for deep links.
     // Only one scroll is requested after the target has become visible.
@@ -213,7 +260,11 @@
       if(!focusTarget.matches('a,button,input,summary,[tabindex]'))focusTarget.tabIndex=-1
       focusTarget.focus({preventScroll:true})
     }
-    target.scrollIntoView({block:'start',behavior:animate&&!reduced.matches?'smooth':'instant'})
+    const area=areas.find(a=>a.el===target||a.el.contains(target))
+    locked=true;setActive(area?.key||null)
+    const arrived=()=>{locked=false;refresh()}
+    if(H?.toAnchor)H.toAnchor(target,animate,arrived)
+    else {target.scrollIntoView({block:'start',behavior:'instant'});arrived()}
   }
   let hashFrame=0
   function scheduleHash(){
@@ -233,6 +284,17 @@
     navigate(hash,{animate:true,focus:true})
   })
   window.addEventListener('hashchange',scheduleHash)
-  if(location.hash) scheduleHash()
+  if(location.hash){
+    scheduleHash()
+    // Browsers may apply their native fragment after deferred scripts have
+    // run. Some historical hashes also name a newer FAQ detail. Resolve the
+    // original destination after that initial jump, never after user input.
+    const initial=location.hash, early=new AbortController()
+    for(const type of ['pointerdown','wheel','touchstart','keydown'])addEventListener(type,()=>early.abort(),{passive:true,once:true,signal:early.signal})
+    addEventListener('pageshow',event=>{
+      if(!event.persisted&&!early.signal.aborted&&location.hash===initial)scheduleHash()
+      early.abort()
+    },{once:true})
+  }
 
 })()

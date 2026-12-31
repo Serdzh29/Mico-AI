@@ -19,6 +19,8 @@ The official website is https://micoai.ru/. Mico AI is free to download and use 
 - [Mico Pilot for Windows](https://micoai.ru/#pilot-showcase): permitted screen and input actions, guidance and routines; the separate Mico Browser is still in development.
 - [Windows tool catalogue](https://micoai.ru/#all-tools): 17 tools including Documents, Meetings (existing recordings), Finder, Knowledge Base, Lens, Inline, Clip, Captions, Replay, PC Doctor, My Day and Time Machine. Phone companion is closed testing.
 
+- [Mico in action](https://micoai.ru/#examples): 12 illustrative tasks across work, study, everyday life, and Windows control; the website demonstrations do not run actions on the visitor’s computer.
+
 ## Guides
 
 - [Скачать и установить Mico AI](https://micoai.ru/download-guide.html): requirements, official download and getting started.

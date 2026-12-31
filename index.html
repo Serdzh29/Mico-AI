@@ -35,13 +35,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://micoai.ru/#site", "url": "https://micoai.ru/", "name": "Mico AI", "inLanguage": ["ru", "en"], "alternateName": "Мико"}, {"@type": "SoftwareApplication", "@id": "https://micoai.ru/#app", "name": "Mico AI", "applicationCategory": "UtilitiesApplication", "softwareVersion": "3012", "operatingSystem": "Windows 11", "description": "Mico AI — бесплатный ИИ-компаньон для Windows 11. Общайтесь голосом, находите файлы, распознавайте текст с экрана и готовьте документы. Для облачного ИИ нужен ваш ключ.", "url": "https://micoai.ru/", "downloadUrl": "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe", "image": "https://micoai.ru/release-images/2812/studio-home.png", "softwareRequirements": "Windows 11 x64", "memoryRequirements": "4 GB", "storageRequirements": "2 GB", "license": "https://micoai.ru/license.html", "isAccessibleForFree": true, "inLanguage": ["ru", "en"], "featureList": ["Живой ИИ-компаньон с эмоциями и голосом", "Голосовые звонки и память", "Mico Pilot и сценарии Windows", "Mico Cloud, анализ и веб-поиск с источниками", "Поиск файлов и база знаний", "Mico Lens — OCR и перевод", "Работа с документами и презентациями", "Субтитры, правка текста и буфер обмена", "Мой день и машина времени", "Диагностика ПК"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "url": "https://micoai.ru/license.html"}, "alternateName": "Мико", "sameAs": "https://github.com/Serdzh29/Mico-AI", "releaseNotes": "https://github.com/Serdzh29/Mico-AI/releases/tag/v3012", "screenshot": ["https://micoai.ru/release-images/3012/browser-2027.png", "https://micoai.ru/release-images/2812/studio-home.png", "https://micoai.ru/release-images/2812/voice-call.png", "https://micoai.ru/release-images/2812/tool-catalogue.png"], "mainEntityOfPage": {"@id": "https://micoai.ru/#homepage"}}, {"@type": "WebPage", "@id": "https://micoai.ru/#homepage", "url": "https://micoai.ru/", "name": "Бесплатный ИИ-помощник для Windows 11 | Mico AI", "isPartOf": {"@id": "https://micoai.ru/#site"}, "mainEntity": {"@id": "https://micoai.ru/#app"}, "inLanguage": ["ru", "en"]}]}</script>
 <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="type.css">
-<link rel="stylesheet" href="home.css?v=20261231-5">
+<link rel="stylesheet" href="home.css?v=20261231-scroll6">
 <link rel="stylesheet" href="feature-showcases.css?v=20261231-5">
+<link rel="stylesheet" href="examples.css?v=20261231-6">
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-4">
 <script defer src="mico-original.js?v=20261231-3"></script>
-<script defer src="home-motion.js?v=20261231-4"></script>
-<script defer src="home.js?v=20261231-4"></script>
+<script defer src="home-motion.js?v=20261231-scroll6"></script>
+<script defer src="home.js?v=20261231-scroll6"></script>
 <script defer src="feature-showcases.js?v=20261231-4"></script>
+<script defer src="examples.js?v=20261231-6"></script>
 <script defer src="feature-catalog.js?v=20261231-4"></script>
 </head>
 <body id="hero">
@@ -56,6 +58,7 @@
     <a class="brand" href="#hero"><img src="favicon-64.png" width="38" height="38" alt="">Mico AI</a>
     <nav id="nav" aria-label="Основная навигация" data-aria-en="Main navigation">
       <a href="#abilities" data-en="Features">Возможности</a>
+      <a href="#examples" data-en="Examples">Примеры</a>
       <a href="#all-tools" data-en="Tools">Инструменты</a>
       <a href="#update" data-en="What’s new">Что нового</a>
       <a href="#guides" data-en="Guides">Инструкции</a>
@@ -162,6 +165,124 @@
       </div>
     </figure>
   </section>
+<section id="examples" class="wrap mx-examples" aria-labelledby="mx-title">
+  <div class="mx-heading" data-scroll-reveal>
+    <div class="mx-intro"><p class="mx-kicker"><span class="mx-mark" aria-hidden="true"></span><span data-en="12 scenarios · Mico 3012">12 сценариев · Mico 3012</span></p>
+    <h2 id="mx-title"><span data-en="Mico in action.">Mico на практике.</span></h2></div>
+    <p class="mx-lead" data-en="Choose a task to see the steps from request to result. These are interactive examples: the site never accesses your PC or runs commands.">Выберите задачу и посмотрите, как пройти путь от запроса до результата. Это интерактивные примеры: сайт не получает доступ к вашему ПК и не запускает команды.</p>
+  </div>
+  <div class="mx-desk" data-scroll-reveal>
+    <div class="mx-group-tabs" hidden role="tablist" aria-label="Категории примеров" data-aria-en="Example categories"><button type="button" id="mx-cat-work" role="tab" aria-controls="mx-group-work" aria-selected="true" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v11H4zM8 7V5h8v2M4 11c4 3 12 3 16 0m-8 .8v2"/></svg><span data-en="Work">Работа</span></button><button type="button" id="mx-cat-learn" role="tab" aria-controls="mx-group-learn" aria-selected="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-.5 6 0 9 2 3-2 6-2.5 9-2v13c-3-.5-6 0-9 2-3-2-6-2.5-9-2zM12 7v13"/></svg><span data-en="Study">Учёба</span></button><button type="button" id="mx-cat-day" role="tab" aria-controls="mx-group-day" aria-selected="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span data-en="Everyday">На каждый день</span></button><button type="button" id="mx-cat-windows" role="tab" aria-controls="mx-group-windows" aria-selected="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg><span data-en="Windows">Windows</span></button></div>
+    <div class="mx-group" id="mx-group-work">
+      <h3 class="mx-group-title" data-en="Work">Работа</h3>
+      <div class="mx-case-tabs" hidden role="tablist" aria-label="Примеры задач" data-aria-en="Task examples"><button type="button" id="mx-pick-minutes" role="tab" aria-controls="mx-scene-minutes" aria-selected="true" tabindex="0"><span class="mx-count" aria-hidden="true">01</span><span data-en="Meeting minutes">Протокол встречи</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-inline" role="tab" aria-controls="mx-scene-inline" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">02</span><span data-en="Polish an email">Правка письма</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-stock" role="tab" aria-controls="mx-scene-stock" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">03</span><span data-en="Notes to spreadsheet">Таблица из заметок</span><span class="mx-chevron" aria-hidden="true">↗</span></button></div>
+      <div class="mx-scenes">
+      <article class="mx-scene" id="mx-scene-minutes">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 01 / 12</span><span class="mx-condition" data-en="AI model required">Нужна модель ИИ</span></header>
+        <h4 data-en="Extract decisions and action items from a transcript.">Соберите решения и задачи из расшифровки.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“Katya will send the mock-up on Wednesday. Ilya will review the copy on Friday.”">«Катя пришлёт макет в среду, а Илья проверит текст в пятницу».</p></div>
+        <ol class="mx-steps"><li><span data-en="Add the existing transcript to Meetings.">Добавьте готовую расшифровку в «Встречи».</span></li><li><span data-en="Ask for commitments, names and deadlines.">Попросите выделить договорённости, имена и сроки.</span></li><li><span data-en="Check each task against the transcript before sharing.">Сверьте задачи с репликами перед отправкой команде.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Two action items">Две задачи</span><p data-en="Katya → mock-up by Wednesday. Ilya → copy review by Friday.">Катя → макет к среде. Илья → проверка текста к пятнице.</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-inline">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 02 / 12</span><span class="mx-condition" data-en="AI model required">Нужна модель ИИ</span></header>
+        <h4 data-en="Soften the tone without changing the meaning.">Смягчите фразу, не меняя смысл.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“You forgot to send the file. I need it today.”">«Вы забыли прислать файл. Жду сегодня».</p></div>
+        <ol class="mx-steps"><li><span data-en="Select the draft and open Inline.">Выделите черновик и откройте «Правку текста».</span></li><li><span data-en="Ask for a more polite version with the same deadline.">Попросите переписать его вежливее, сохранив срок.</span></li><li><span data-en="Read the suggestion and decide whether to replace the original.">Прочтите вариант и решите, заменять ли оригинал.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Suggested wording">Вариант письма</span><p data-en="“A quick reminder about the file. Could you send it today?”">«Напомню про файл. Сможете прислать его сегодня?»</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-stock">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 03 / 12</span><span class="mx-condition" data-en="AI model required">Нужна модель ИИ</span></header>
+        <h4 data-en="Turn a shopping list into a spreadsheet.">Превратите список закупок в таблицу.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“Notebooks: 4 at ₽120 each. Markers: 2 at ₽90 each.”">«Блокноты — 4 по 120 ₽, маркеры — 2 по 90 ₽».</p></div>
+        <ol class="mx-steps"><li><span data-en="Paste the list into Documents.">Передайте список в инструмент «Документы».</span></li><li><span data-en="Ask for Item, Quantity, Price and Subtotal columns.">Запросите столбцы «Товар», «Количество», «Цена» и «Сумма».</span></li><li><span data-en="Check the numbers and save the spreadsheet as XLSX.">Проверьте числа и сохраните таблицу в XLSX.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Spreadsheet preview">В таблице</span><p data-en="Notebooks: ₽480 · Markers: ₽180 · Total: ₽660">Блокноты: 480 ₽ · Маркеры: 180 ₽ · Всего: 660 ₽</p></div></div>
+      </article>
+      </div>
+    </div>
+<div class="mx-group" id="mx-group-learn">
+      <h3 class="mx-group-title" data-en="Study">Учёба</h3>
+      <div class="mx-case-tabs" hidden role="tablist" aria-label="Примеры задач" data-aria-en="Task examples"><button type="button" id="mx-pick-lens" role="tab" aria-controls="mx-scene-lens" aria-selected="true" tabindex="0"><span class="mx-count" aria-hidden="true">04</span><span data-en="Text from a picture">Текст с картинки</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-translate" role="tab" aria-controls="mx-scene-translate" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">05</span><span data-en="Translate in context">Перевод по смыслу</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-knowledge" role="tab" aria-controls="mx-scene-knowledge" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">06</span><span data-en="Search your notes">Поиск в конспектах</span><span class="mx-chevron" aria-hidden="true">↗</span></button></div>
+      <div class="mx-scenes">
+      <article class="mx-scene" id="mx-scene-lens">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 04 / 12</span><span class="mx-condition" data-en="On-device OCR">OCR на вашем ПК</span></header>
+        <h4 data-en="Copy a timetable that arrived as an image.">Скопируйте расписание, которое прислали картинкой.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="The image says “Lecture: room 312, 10:40”, but the text isn’t selectable.">«Лекция: аудитория 312, 10:40» есть на снимке, но не выделяется.</p></div>
+        <ol class="mx-steps"><li><span data-en="Open the picture and press Alt + Shift + L.">Откройте снимок и нажмите Alt + Shift + L.</span></li><li><span data-en="Select just the line you need in Mico Lens.">Выделите только нужную строку в Mico Lens.</span></li><li><span data-en="Check the recognized text and copy it.">Сверьте результат распознавания и скопируйте текст.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Recognized line">Распознанная строка</span><p data-en="Lecture: room 312, 10:40">Лекция: аудитория 312, 10:40</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-translate">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 05 / 12</span><span class="mx-condition" data-en="AI model required">Нужна модель ИИ</span></header>
+        <h4 data-en="Translate a phrase for your study notes.">Уточните перевод фразы для конспекта.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“The trial was called off.” What does “called off” mean here?">«The trial was called off». Как здесь перевести called off?</p></div>
+        <ol class="mx-steps"><li><span data-en="Paste the entire sentence into Translate, not just the two words.">Поместите всю фразу в «Перевод», а не только два слова.</span></li><li><span data-en="Choose English to Russian.">Выберите перевод с английского на русский.</span></li><li><span data-en="Ask for the meaning in context if you need an explanation.">При необходимости попросите пояснить значение с учётом контекста.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Translation preview">Перевод фрагмента</span><p data-en="«Испытание отменили». Here, “called off” means “cancelled”, not “called someone”.">«Испытание отменили». Здесь called off означает «отменили», а не «позвали».</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-knowledge">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 06 / 12</span><span class="mx-condition" data-en="Files you choose">Выбранные вами файлы</span></header>
+        <h4 data-en="Find a definition in your own course material.">Найдите определение в собственном учебном материале.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="Which of my notes explains the median?">В каком конспекте объясняется медиана?</p></div>
+        <ol class="mx-steps"><li><span data-en="Add the folder with your notes to Knowledge Base.">Добавьте папку с конспектами в «Базу знаний».</span></li><li><span data-en="Once the folder is indexed, search for “median”.">После индексации найдите слово «медиана».</span></li><li><span data-en="Open the matching excerpt and check the original file.">Откройте найденный фрагмент и проверьте его в исходном файле.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Excerpt from a note">Фрагмент из конспекта</span><p data-en="Statistics.txt → “The median divides an ordered dataset into two halves.”">Статистика.txt → «Медиана делит упорядоченный ряд на две равные части».</p></div></div>
+      </article>
+      </div>
+    </div>
+<div class="mx-group" id="mx-group-day">
+      <h3 class="mx-group-title" data-en="Everyday">На каждый день</h3>
+      <div class="mx-case-tabs" hidden role="tablist" aria-label="Примеры задач" data-aria-en="Task examples"><button type="button" id="mx-pick-clip" role="tab" aria-controls="mx-scene-clip" aria-selected="true" tabindex="0"><span class="mx-count" aria-hidden="true">07</span><span data-en="Find a clipboard item">Вернуть из буфера</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-dayview" role="tab" aria-controls="mx-scene-dayview" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">08</span><span data-en="Where your time went">Куда ушло время</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-timemachine" role="tab" aria-controls="mx-scene-timemachine" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">09</span><span data-en="Yesterday’s folder">Вчерашняя папка</span><span class="mx-chevron" aria-hidden="true">↗</span></button></div>
+      <div class="mx-scenes">
+      <article class="mx-scene" id="mx-scene-clip">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 07 / 12</span><span class="mx-condition" data-en="From local history">Из локальной истории</span></header>
+        <h4 data-en="Find a line you copied before your most recent clipboard item.">Найдите строку, которую вы скопировали перед последним фрагментом.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="You copied the event name over the venue address.">Адрес зала потерялся после копирования названия встречи.</p></div>
+        <ol class="mx-steps"><li><span data-en="Open Mico’s Clipboard history.">Откройте историю в «Буфере обмена» Mico.</span></li><li><span data-en="Find the text among the entries already stored.">Найдите нужный фрагмент среди сохранённых записей.</span></li><li><span data-en="Copy the address and paste it into your notes.">Скопируйте именно адрес и вставьте его в свои заметки.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Matching clipboard entry">Найденный фрагмент</span><p data-en="“Hall 2, courtyard entrance.”">«Зал 2, вход со двора».</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-dayview">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 08 / 12</span><span class="mx-condition" data-en="From local history">Из локальной истории</span></header>
+        <h4 data-en="See how you spent your day on the PC.">Посмотрите, чем был занят день за компьютером.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="Which apps did I use most today?">В каких программах я провёл больше всего времени?</p></div>
+        <ol class="mx-steps"><li><span data-en="Open My Day.">Откройте «Мой день».</span></li><li><span data-en="Choose a day that has locally recorded activity.">Выберите день, для которого есть локальная активность.</span></li><li><span data-en="Compare time spent in each app, not how many windows were open.">Сравните время по приложениям, а не число открытых окон.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Sample breakdown">Пример сводки</span><p data-en="Editor: 42 min · Browser: 25 min · PDF viewer: 12 min">Редактор: 42 мин · Браузер: 25 мин · Просмотр PDF: 12 мин</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-timemachine">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 09 / 12</span><span class="mx-condition" data-en="From local history">Из локальной истории</span></header>
+        <h4 data-en="Reopen the project folder you worked in yesterday.">Найдите папку проекта, в которой работали вчера.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="I don’t remember the name, but it was open yesterday afternoon.">Название не помню, но после обеда папка была открыта.</p></div>
+        <ol class="mx-steps"><li><span data-en="Open Time Machine and choose yesterday.">Откройте «Машину времени» и выберите вчерашний день.</span></li><li><span data-en="Browse the available window and folder history.">Просмотрите доступную историю окон и папок.</span></li><li><span data-en="Reopen the matching folder. Unsaved edits cannot be recovered.">Откройте найденную папку. Несохранённые правки не восстанавливаются.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Folder from history">Папка из истории</span><p data-en="Projects → Exhibition → Layouts">Проекты → Выставка → Макеты</p></div></div>
+      </article>
+      </div>
+    </div>
+<div class="mx-group" id="mx-group-windows">
+      <h3 class="mx-group-title" data-en="Windows">Windows</h3>
+      <div class="mx-case-tabs" hidden role="tablist" aria-label="Примеры задач" data-aria-en="Task examples"><button type="button" id="mx-pick-quiet" role="tab" aria-controls="mx-scene-quiet" aria-selected="true" tabindex="0"><span class="mx-count" aria-hidden="true">10</span><span data-en="Temporary volume">Тише на время</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-findpdf" role="tab" aria-controls="mx-scene-findpdf" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">11</span><span data-en="Find a large PDF">Найти большой PDF</span><span class="mx-chevron" aria-hidden="true">↗</span></button><button type="button" id="mx-pick-diagnostics" role="tab" aria-controls="mx-scene-diagnostics" aria-selected="false" tabindex="-1"><span class="mx-count" aria-hidden="true">12</span><span data-en="Disk check">Проверка диска</span><span class="mx-chevron" aria-hidden="true">↗</span></button></div>
+      <div class="mx-scenes">
+      <article class="mx-scene" id="mx-scene-quiet">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 10 / 12</span><span class="mx-condition" data-en="Timed command">Временная команда</span></header>
+        <h4 data-en="Lower the volume just for a conversation.">Убавьте громкость только на время разговора.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“Set volume to 25 for 10 minutes.”">«Громкость 25 на 10 минут».</p></div>
+        <ol class="mx-steps"><li><span data-en="Tell Mico the volume level and duration.">Отдайте команду Mico, указав уровень и длительность.</span></li><li><span data-en="The temporary level takes effect on a supported device.">На поддерживаемом устройстве применяется временный уровень.</span></li><li><span data-en="At the end of the timer, Mico restores the old level unless you changed it yourself.">По таймеру Mico вернёт прежний уровень, если вы не меняли его вручную.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Timed change">Изменение по таймеру</span><p data-en="60% → 25% for 10 min → 60%">60% → 25% на 10 мин → 60%</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-findpdf">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 11 / 12</span><span class="mx-condition" data-en="On-device search">Поиск на вашем ПК</span></header>
+        <h4 data-en="Find a downloaded PDF without remembering its name.">Найдите скачанный PDF без точного названия.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="I need a PDF over 10 MB from Downloads.">Нужен PDF больше 10 МБ из папки «Загрузки».</p></div>
+        <ol class="mx-steps"><li><span data-en="Open File Search.">Откройте инструмент «Поиск файлов».</span></li><li><span data-en="Narrow the search to Downloads, PDF files and the size you need.">Ограничьте поиск папкой «Загрузки», типом PDF и размером.</span></li><li><span data-en="Check the path and select the matching result.">Проверьте путь и выберите подходящий результат.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Example match">Пример совпадения</span><p data-en="Downloads / Atlas.pdf · 18 MB">Загрузки / Атлас.pdf · 18 МБ</p></div></div>
+      </article>
+<article class="mx-scene" id="mx-scene-diagnostics">
+        <header class="mx-scene-head"><span class="mx-index"><span data-en="Scenario">Сценарий</span> 12 / 12</span><span class="mx-condition" data-en="Read-only">Только чтение</span></header>
+        <h4 data-en="Check how much room is left on your drive.">Разберитесь, сколько места осталось на диске.</h4>
+        <div class="mx-prompt"><span class="mx-label" data-en="Starting point">Исходная задача</span><p data-en="“Check my PC.”">«Проверь мой ПК».</p></div>
+        <ol class="mx-steps"><li><span data-en="Open Diagnostics from chat or the tools catalog.">Вызовите «Диагностику» из чата или каталога инструментов.</span></li><li><span data-en="Read the available disk space.">Посмотрите данные о свободном месте.</span></li><li><span data-en="Decide whether to clean up. Diagnostics does not delete anything.">Решите сами, нужна ли очистка. Диагностика ничего не удаляет.</span></li></ol>
+        <div class="mx-receipt"><span aria-hidden="true" class="mx-check">✓</span><div><span class="mx-label" data-en="Example reading">Пример показания</span><p data-en="Drive C: 24 GB free. No changes made.">Диск C: свободно 24 ГБ. Изменений не внесено.</p></div></div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="wrap fs-section fs-cloud" id="cloud-showcase" aria-labelledby="fs-cloud-title">
     <div class="fs-heading">
       <div><div class="fs-kicker"><span class="fs-signal" aria-hidden="true"></span>Mico Cloud <span>· GigaChat</span></div>

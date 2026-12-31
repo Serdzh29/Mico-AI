@@ -296,3 +296,28 @@ nav.hm-menu-changing{overflow:hidden}
  .hm-managed summary,.hm-managed summary::after{transition:none!important}
  .hm-ghost{display:none!important}
 }
+
+/* The selected chapter follows both the menu and the reader's scroll. */
+#nav a{position:relative;border-radius:9px;white-space:nowrap}
+#nav a[aria-current="location"]{color:var(--peach);background:var(--soft);box-shadow:inset 0 0 0 1px rgb(255 189 142 / 15%)}
+#nav a::after{content:"";position:absolute;pointer-events:none;inset:auto calc(50% - 9px) 3px;height:2px;border-radius:5px;background:var(--peach);opacity:0;transform:scaleX(.3)}
+#nav a[aria-current="location"]::after{opacity:1;transform:scaleX(1)}
+@media(min-width:1001px){
+ #nav{gap:clamp(0px,.6vw,10px)}
+ #nav a{padding:8px clamp(5px,.7vw,12px) 10px}
+}
+@media(max-width:1000px){
+ #nav a::after{inset:calc(50% - 7px) auto auto 5px;width:2px;height:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #nav a::after{transition:opacity .18s ease,transform .27s cubic-bezier(.2,.75,.2,1)}
+}
+
+/* Enhanced links own their easing; avoid a second native animation on hash restoration. */
+html.enhanced:not(.lenis){scroll-behavior:auto}
+@media(max-width:1000px){
+ html:not(.enhanced) header{position:relative}
+ html:not(.enhanced) .bar{height:auto;padding-block:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ html:not(.enhanced) #nav{display:flex;grid-column:1/-1;grid-row:2;position:static;overflow-x:auto;gap:2px;padding:0;border:none;background:transparent}
+ html:not(.enhanced) #nav a{padding:7px 9px}
+}

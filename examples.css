@@ -1,0 +1,53 @@
+/* Mico in action: fully readable until controls are progressively enhanced. */
+.mx-examples{--mx-accent:var(--peach,#ffbd8e);--mx-line:var(--line,#ffffff1c);--mx-soft:var(--muted,#b7b0aa);--mx-paper:var(--surface,#19191d);margin-block:var(--gap,96px);scroll-margin-top:112px}
+.mx-examples [hidden]{display:none!important}
+.mx-heading{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:clamp(24px,6vw,100px);margin-bottom:clamp(19px,3vw,37px)}
+.mx-heading :is(h2,p),.mx-desk :is(h3,h4,p,ol){margin:0}
+.mx-kicker,.mx-index,.mx-label{font-size:.68rem;font-weight:800;letter-spacing:.095em;line-height:1.45;text-transform:uppercase}
+.mx-kicker{color:var(--mx-accent);display:flex;align-items:center;gap:.6rem}
+.mx-mark{width:1.6rem;height:2px;background:var(--mx-accent);border-radius:3px}
+.mx-heading h2{font-size:clamp(2.15rem,4.6vw,4.2rem);letter-spacing:-.058em;line-height:1.04;margin-top:.65rem;text-wrap:balance}
+.mx-lead{font-size:clamp(.94rem,1.2vw,1.05rem);line-height:1.65;color:var(--mx-soft);max-width:56ch}
+.mx-desk{position:relative;border:1px solid var(--mx-line);background:var(--mx-paper);border-radius:clamp(18px,2.2vw,28px);padding:clamp(15px,2.3vw,30px);isolation:isolate}
+.mx-group-title{font-size:1.6rem;margin-block:1rem!important}
+.mx-group-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 clamp(14px,2vw,22px);border-bottom:1px solid var(--mx-line)}
+.mx-examples button{font:inherit;cursor:pointer;touch-action:manipulation}
+.mx-group-tabs button,.mx-case-tabs button{color:var(--mx-soft);transition:background-color .22s,color .22s,border-color .22s}
+.mx-group-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;border:1px solid transparent;border-radius:99px;padding:8px 16px;background:transparent;font-size:.86rem;font-weight:700}
+.mx-group-tabs button svg{width:17px;height:17px;flex:none}
+.mx-group-tabs button[aria-selected=true]{color:var(--ink,#27170f);background:var(--mx-accent);border-color:var(--mx-accent)}
+.mx-group{margin-top:clamp(16px,2.2vw,28px)}
+.mx-ready .mx-group{display:grid;grid-template-columns:minmax(190px,.62fr) minmax(0,1.57fr);gap:clamp(16px,2.8vw,40px);align-items:start}
+.mx-ready .mx-group-title{display:none}
+.mx-case-tabs{display:grid;gap:6px}
+.mx-case-tabs button{display:flex;align-items:center;text-align:start;gap:12px;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;font-size:clamp(.83rem,1.1vw,.98rem);font-weight:700;line-height:1.35}
+.mx-count,.mx-index{font-variant-numeric:tabular-nums}
+.mx-count{font-size:.65rem;letter-spacing:.1em;color:var(--mx-soft)}
+.mx-case-tabs button[aria-selected=true]{color:var(--cream,#ffdac0);border-color:#ffbd8e4a;background:#ffbd8e0c}
+.mx-case-tabs button[aria-selected=true] .mx-count{color:var(--mx-accent)}
+.mx-chevron{margin-inline-start:auto;color:var(--mx-accent);opacity:0}
+.mx-case-tabs button[aria-selected=true] .mx-chevron{opacity:1}
+@media(hover:hover){.mx-desk button[aria-selected=false]:hover{color:var(--text,#faf7f3);background:#ffffff0a}}
+.mx-desk :is(button,[tabindex]):focus-visible{outline:2px solid var(--mx-accent);outline-offset:2px}
+.mx-scenes{min-width:0}
+.mx-scene{min-width:0;position:relative;padding:clamp(17px,2.4vw,32px);background:var(--page,#101013);border:1px solid var(--mx-line);border-radius:17px}
+.mx-scene+.mx-scene{margin-top:14px}
+.mx-ready .mx-scene{margin-top:0}
+.mx-scene-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.mx-index{color:var(--mx-accent);letter-spacing:.075em}
+.mx-condition{display:inline-flex;padding:4px 9px;border:1px solid var(--mx-line);border-radius:30px;color:var(--mx-soft);font-size:.66rem;line-height:1.35}
+.mx-scene h4{font-size:clamp(1.25rem,2.2vw,1.85rem);letter-spacing:-.04em;line-height:1.18;text-wrap:balance;max-width:37ch}
+.mx-prompt{margin:16px 0 15px;padding-inline-start:13px;border-inline-start:2px solid #ffbd8e77}
+.mx-label{display:block;color:var(--mx-soft);font-size:.61rem}
+.mx-prompt p,.mx-receipt p{font-size:clamp(.88rem,1.1vw,.99rem);line-height:1.52;margin-top:3px}
+.mx-steps{list-style:none;padding:0;counter-reset:mx-step}
+.mx-steps li{position:relative;display:grid;grid-template-columns:22px 1fr;align-items:baseline;gap:9px;padding:4px 0;color:var(--mx-soft);line-height:1.48;font-size:clamp(.81rem,1vw,.92rem);counter-increment:mx-step}
+.mx-steps li::before{content:counter(mx-step,decimal-leading-zero);font-size:.63rem;font-weight:750;font-variant-numeric:tabular-nums;text-align:center;color:#dec4b1}
+.mx-receipt{display:flex;gap:11px;align-items:flex-start;background:#ffbd8e0a;border:1px solid #ffbd8e29;border-radius:12px;padding:11px 13px;margin-top:16px}
+.mx-receipt .mx-label{color:var(--mx-accent)}
+.mx-check{display:grid;flex:none;place-items:center;margin-top:1px;width:20px;height:20px;border:1px solid #ffbd8e55;border-radius:50%;font-size:.75rem;color:var(--mx-accent)}
+@media(max-width:760px){.mx-heading{grid-template-columns:1fr;gap:12px}.mx-ready .mx-group{grid-template-columns:1fr;gap:13px}.mx-case-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mx-case-tabs button{align-content:start;align-items:start;flex-direction:column;justify-content:flex-start;height:100%;min-height:56px;gap:4px;padding:8px}.mx-chevron{display:none}.mx-count{font-size:.59rem}}
+@media(max-width:480px){.mx-group-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.mx-group-tabs button{min-height:42px;padding:6px 8px;justify-content:flex-start;font-size:.8rem}.mx-group-tabs button svg{width:16px;height:16px}.mx-case-tabs button{font-size:.74rem}.mx-desk{padding:13px}.mx-scene{padding:14px}.mx-scene-head{margin-bottom:11px}.mx-index{font-size:.62rem}.mx-label{font-size:.57rem}.mx-scene h4{font-size:1.23rem}.mx-receipt{padding:9px 10px}.mx-prompt{margin-block:13px}}
+@media(max-width:345px){.mx-condition{font-size:.58rem}.mx-case-tabs button{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){.mx-examples *{transition:none!important;animation:none!important}}
+@media print{.mx-group-tabs,.mx-case-tabs{display:none!important}.mx-desk :is(.mx-group,.mx-scene)[hidden],.mx-ready .mx-group,.mx-ready .mx-group-title{display:block!important}.mx-scene{break-inside:avoid}}
