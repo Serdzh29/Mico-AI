@@ -155,7 +155,7 @@
   })
   function openSection() {
     const id = location.hash.slice(1)
-    const aliases = {whatsnew:'update',beta:'update',yearbook:'year2026',year:'year2026',colors:'abilities',details:'abilities',app:'hero',site:'hero',pilot:'agent',features:'abilities',download:'final',tools:'ucmp'}
+    const aliases = {whatsnew:'update',beta:'update',yearbook:'year2026',year:'year2026',colors:'living-showcase',details:'all-tools',cloud:'cloud-showcase',agent:'pilot-showcase',ucmp:'all-tools',app:'hero',site:'hero',pilot:'pilot-showcase',features:'abilities',download:'final',tools:'all-tools'}
     const target = document.getElementById(aliases[id] || id)
     if (target?.matches('details')) target.open = true
     if (target && (Object.hasOwn(aliases,id) || target.matches('details'))) {

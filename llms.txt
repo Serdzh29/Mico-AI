@@ -12,6 +12,13 @@ The official website is https://micoai.ru/. Mico AI is free to download and use 
 - Mico Browser and its Mico Pilot browser agent remain in development, planned for 2027. In 3012 the browser button opens an announcement, not an operational browser. Mico for iPhone is in closed testing.
 - [Official README](https://github.com/Serdzh29/Mico-AI): detailed feature documentation and genuine interface screenshots.
 
+## Main capabilities on the homepage
+
+- [Living Mico](https://micoai.ru/#living-showcase): animated companion, conversational voice, character expressions and controlled memory.
+- [Mico Cloud](https://micoai.ru/#cloud-showcase): chat, analysis and web search with sources, using a configured provider and the user's own key.
+- [Mico Pilot for Windows](https://micoai.ru/#pilot-showcase): permitted screen and input actions, guidance and routines; the separate Mico Browser is still in development.
+- [Windows tool catalogue](https://micoai.ru/#all-tools): 17 tools including Documents, Meetings (existing recordings), Finder, Knowledge Base, Lens, Inline, Clip, Captions, Replay, PC Doctor, My Day and Time Machine. Phone companion is closed testing.
+
 ## Guides
 
 - [Скачать и установить Mico AI](https://micoai.ru/download-guide.html): requirements, official download and getting started.
