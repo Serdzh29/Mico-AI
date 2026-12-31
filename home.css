@@ -321,3 +321,23 @@ html.enhanced:not(.lenis){scroll-behavior:auto}
  html:not(.enhanced) #nav{display:flex;grid-column:1/-1;grid-row:2;position:static;overflow-x:auto;gap:2px;padding:0;border:none;background:transparent}
  html:not(.enhanced) #nav a{padding:7px 9px}
 }
+
+/* A New Year's letter in Mico's graphite and peach palette. */
+.newyear{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(18px,4vw,48px);padding:clamp(20px,3.5vw,44px);margin:0 auto clamp(50px,7vw,92px);border:1px solid #ffbd8e32;border-radius:28px;background:radial-gradient(ellipse at 12% 35%,#ffbd8e10,transparent 55%),var(--surface);overflow:hidden}
+.ny-art{position:relative;isolation:isolate;min-width:0;aspect-ratio:1;display:grid;place-items:center}
+.ny-art img,.ny-art canvas{width:90%;height:90%;object-fit:contain;position:absolute;inset:5%;z-index:2}
+.ny-art [hidden]{display:none!important}
+.ny-year{position:absolute;z-index:1;bottom:5%;font-size:clamp(55px,9vw,115px);font-weight:800;letter-spacing:-.07em;color:#ffbd8e24;line-height:1}
+.ny-ring{position:absolute;inset:9%;border:1px solid #ffbd8e24;border-radius:50%;transform:rotate(-25deg) scaleY(.86)}
+.ny-ring:after{content:"";position:absolute;inset:-7%;border:1px dashed #ffbd8e24;border-radius:50%}
+.ny-star{position:absolute;color:var(--peach);z-index:3;opacity:.85;font-size:22px}.ny-a{left:12%;top:23%}.ny-b{right:8%;top:34%;font-size:15px}
+.ny-letter{min-width:0}.ny-meta{color:var(--peach);margin-bottom:12px}
+.ny-letter h2{font-size:clamp(28px,3.6vw,47px);margin-bottom:15px}
+.ny-letter>p{font-size:clamp(14px,1.3vw,16px);line-height:1.68;color:var(--muted);margin-top:12px}
+.ny-letter .ny-signature{color:var(--cream);font-weight:700;margin-top:15px}
+.ny-development{padding:clamp(14px,2vw,19px);border:1px solid #ffbd8e30;background:#ffbd8e08;border-radius:16px;margin-top:21px;scroll-margin-top:var(--anchor)}
+.ny-status{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--peach);font-weight:800;margin-bottom:8px}
+.ny-status i{width:7px;height:7px;border-radius:50%;background:var(--peach);box-shadow:0 0 10px #ffbd8e60}
+.ny-development strong{display:block;font-size:16px;line-height:1.4}.ny-development p{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.6}
+.ny-development a,.release-development a{display:inline-block;margin-top:8px;color:var(--peach);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.newyear{grid-template-columns:1fr;gap:5px;border-radius:21px}.ny-art{max-width:250px;width:100%;margin:auto;aspect-ratio:1.12}.ny-art img,.ny-art canvas{height:auto;aspect-ratio:1;top:-3%;bottom:auto}.ny-year{bottom:2%}}

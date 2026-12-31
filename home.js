@@ -122,6 +122,30 @@
   motion()
   reduced.addEventListener('change',motion)
 
+  // Reuse the original mascot with a celebratory heart expression.
+  const holidayCanvas = $('#ny-mico'), holidayStill = $('#ny-still')
+  let holidayMico
+  function holidayMotion() {
+    if (!holidayCanvas || !holidayStill) return
+    holidayCanvas.hidden = true
+    holidayStill.hidden = false
+    holidayMico?.setEnabled(false)
+    if (reduced.matches || !window.MicoOriginal) return
+    try {
+      holidayCanvas.hidden = false
+      holidayMico ||= MicoOriginal.create(holidayCanvas, {mood:'love',ambient:false})
+      holidayMico.setEnabled(true)
+      holidayMico.resize()
+      holidayStill.hidden = true
+    } catch {
+      holidayMico?.setEnabled(false)
+      holidayCanvas.hidden = true
+      holidayStill.hidden = false
+    }
+  }
+  holidayMotion()
+  reduced.addEventListener('change',holidayMotion)
+
   function enter(el,distance=7){H?.enter(el,distance)}
   H?.revealAll()
   const examples = en ? [

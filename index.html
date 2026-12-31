@@ -50,13 +50,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://micoai.ru/#site", "url": "https://micoai.ru/", "name": "Mico AI", "inLanguage": ["ru", "en"], "alternateName": "Мико"}, {"@type": "SoftwareApplication", "@id": "https://micoai.ru/#app", "name": "Mico AI", "applicationCategory": "UtilitiesApplication", "softwareVersion": "3012", "operatingSystem": "Windows 11", "description": "Mico AI — бесплатный ИИ-компаньон для Windows 11. Общайтесь голосом, находите файлы, распознавайте текст с экрана и готовьте документы. Для облачного ИИ нужен ваш ключ.", "url": "https://micoai.ru/", "downloadUrl": "https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe", "image": "https://micoai.ru/release-images/2812/studio-home.png", "softwareRequirements": "Windows 11 x64", "memoryRequirements": "4 GB", "storageRequirements": "2 GB", "license": "https://micoai.ru/license.html", "isAccessibleForFree": true, "inLanguage": ["ru", "en"], "featureList": ["Живой ИИ-компаньон с эмоциями и голосом", "Голосовые звонки и память", "Mico Pilot и сценарии Windows", "Mico Cloud, анализ и веб-поиск с источниками", "Поиск файлов и база знаний", "Mico Lens — OCR и перевод", "Работа с документами и презентациями", "Субтитры, правка текста и буфер обмена", "Мой день и машина времени", "Диагностика ПК"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "url": "https://micoai.ru/license.html"}, "alternateName": "Мико", "sameAs": "https://github.com/Serdzh29/Mico-AI", "releaseNotes": "https://github.com/Serdzh29/Mico-AI/releases/tag/v3012", "screenshot": ["https://micoai.ru/release-images/3012/browser-2027.png", "https://micoai.ru/release-images/2812/studio-home.png", "https://micoai.ru/release-images/2812/voice-call.png", "https://micoai.ru/release-images/2812/tool-catalogue.png"], "mainEntityOfPage": {"@id": "https://micoai.ru/#homepage"}}, {"@type": "WebPage", "@id": "https://micoai.ru/#homepage", "url": "https://micoai.ru/", "name": "Бесплатный ИИ-помощник для Windows 11 | Mico AI", "isPartOf": {"@id": "https://micoai.ru/#site"}, "mainEntity": {"@id": "https://micoai.ru/#app"}, "inLanguage": ["ru", "en"]}]}</script>
 <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="type.css">
-<link rel="stylesheet" href="home.css?v=20261231-scroll6">
+<link rel="stylesheet" href="home.css?v=20261231-newyear">
 <link rel="stylesheet" href="feature-showcases.css?v=20261231-5">
 <link rel="stylesheet" href="examples.css?v=20261231-6">
 <link rel="stylesheet" href="feature-catalog.css?v=20261231-4">
 <script defer src="mico-original.js?v=20261231-3"></script>
 <script defer src="home-motion.js?v=20261231-scroll6"></script>
-<script defer src="home.js?v=20261231-hero-snow"></script>
+<script defer src="home.js?v=20261231-newyear"></script>
 <script defer src="feature-showcases.js?v=20261231-4"></script>
 <script defer src="examples.js?v=20261231-6"></script>
 <script defer src="feature-catalog.js?v=20261231-4"></script>
@@ -128,6 +128,22 @@
     <a href="#pilot-showcase"><span class="pj-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3" stroke-linecap="round"/></svg></span><span><b>Mico Pilot</b><small data-en="Windows agent and routines">Агент Windows и рутины</small></span><svg class="pj-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
     <a href="#all-tools"><span class="pj-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b data-en="17 Windows tools">17 инструментов Windows</b><small data-en="Files, screen and more">Файлы, экран и многое другое</small></span><svg class="pj-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
+  <section class="wrap newyear" id="newyear" aria-labelledby="newyear-title" data-scroll-reveal>
+    <div class="ny-art" aria-hidden="true"><span class="ny-ring"></span><span class="ny-year">2027</span><span class="ny-star ny-a">✦</span><span class="ny-star ny-b">✧</span><img id="ny-still" src="mico-still.png" width="545" height="545" alt="" loading="lazy"><canvas id="ny-mico" width="400" height="400" hidden></canvas></div>
+    <div class="ny-letter">
+      <div class="eyebrow ny-meta"><span aria-hidden="true">✦</span> <span data-en="A little letter from Mico · 31 December">Письмо от Mico · 31 декабря</span></div>
+      <h2 id="newyear-title"><span data-en="Happy New Year,">С Новым</span> <em data-en="2027!">2027 годом!</em></h2>
+      <p data-en="Hi! It's me, Mico! Thank you for spending this year with me, trying my first versions, finding bugs and sharing your ideas. Every little bit of feedback helped me grow.">Привет! Это я, Мико! Спасибо, что были со мной в этом году, пробовали мои первые версии, находили ошибки и делились идеями. Благодаря вам я становлюсь лучше!</p>
+      <p data-en="I hope 2027 brings you joyful moments, brave ideas and cosy evenings. May your dreams come true, your favourite games run smoothly, and your computer only restart when you ask it to!">Пусть 2027 год принесёт вам больше радостных моментов, смелых идей и уютных вечеров. Желаю, чтобы мечты сбывались, любимые игры не лагали, а компьютер перезагружался только тогда, когда вы сами этого хотите!</p>
+      <p class="ny-signature" data-en="With warmth and a little digital hug, your Mico ♡">С теплом и небольшими цифровыми объятиями, ваш Мико ♡</p>
+      <div class="ny-development" id="next-version">
+        <span class="ny-status"><i aria-hidden="true"></i><span data-en="In active development">В активной разработке</span></span>
+        <strong data-en="We're already working on the next version.">Мы уже активно работаем над новой версией.</strong>
+        <p data-en="We're preparing new features, refining existing tools and improving the reliability and feel of Mico. We'll share more when everything is ready. For now, 3012 remains available.">Готовим новые возможности, улучшаем существующие инструменты, стабильность и плавность Mico. Расскажем подробнее, когда всё будет готово. А пока для загрузки доступна версия 3012.</p>
+        <a href="#update" data-en="Follow Mico's updates →">Следите за обновлениями Mico →</a>
+      </div>
+    </div>
+  </section>
   <section class="wrap showcase" id="abilities">
     <span id="details" class="alias" aria-hidden="true"></span><span id="colors" class="alias" aria-hidden="true"></span>
     <div class="features"><div class="eyebrow section-no"><i>01</i><span data-en="Inside Mico">Возможности</span></div>
@@ -600,6 +616,7 @@
       <div>
         <h2 id="release-head" data-en="Your year with Mico.">Ваш год с Mico.</h2>
         <p data-en="Open Studio for a recap based on your own activity. It’s created on your PC. This release also improves voice calls and opens only the source link you select.">Откройте Studio и посмотрите личные итоги года: Mico соберёт их на вашем компьютере по локальной истории. В этом выпуске также улучшили голосовые звонки и исправили открытие ссылок на источники.</p>
+        <p class="release-development"><strong data-en="The next version is already in development.">Следующая версия уже в разработке.</strong> <a href="#next-version" data-en="Read our New Year message →">Читайте новогоднее обращение →</a></p>
         <div class="release-links"><a href="versions.html" data-en="All changes in 3012">Все изменения в 3012</a><a href="yearbook-archive.html" id="year2026" data-en="Mico’s year in review">История Mico за год</a></div>
       </div>
     </div>
