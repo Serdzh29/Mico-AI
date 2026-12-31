@@ -2,6 +2,7 @@
 
 <html lang="ru">
 <head>
+<base href="/"/>
 <meta charset="utf-8"/><base href="/"/><script>if(location.hostname==="serdzh29.github.io")document.querySelector("base").href="/Mico-AI/";</script><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title data-en="Page not found — Mico AI" data-ru="Страница не найдена — Mico AI">Страница не найдена — Mico AI</title>
 <meta content="#0b0908" name="theme-color"/><meta content="noindex, follow" name="robots"/>
@@ -139,10 +140,10 @@ main.nf{max-width:980px;min-height:calc(100svh - 150px);display:flex;flex-direct
 <a class="btn dl" href="https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe"><span class="ru">Скачать Mico</span><span class="en">Download Mico</span></a></div>
 <nav aria-label="Разделы" class="nf-links">
 <a href="./#cloud"><span class="ru">Mico Cloud</span><span class="en">Mico Cloud</span></a>
-<a href="./#agent"><span class="ru">Агент ПК и Mico Pilot Preview</span><span class="en">PC agent &amp; Mico Pilot Preview</span></a>
+<a href="./#agent"><span class="ru">Mico Pilot для Windows</span><span class="en">Mico Pilot for Windows</span></a>
 <a href="./#faq"><span class="ru">Вопросы и ответы</span><span class="en">FAQ</span></a>
 <a data-keep="versions.html" href="versions.html"><span class="ru">Все версии</span><span class="en">All versions</span></a>
-<a href="./#ucmp"><span class="ru">17 инструментов + iPhone</span><span class="en">17 tools + iPhone</span></a></nav>
+<a href="./#guides"><span class="ru">Руководства Mico</span><span class="en">Mico guides</span></a></nav>
 </main>
 <footer><span>© 2026 Mico AI</span><a data-keep="privacy.html" href="privacy.html"><span class="ru">Политика конфиденциальности</span><span class="en">Privacy policy</span></a><a data-keep="license.html" href="license.html"><span class="ru">Лицензия</span><span class="en">License</span></a><a data-keep="versions.html" href="versions.html"><span class="ru">Все версии</span><span class="en">All versions</span></a><a data-keep="./" href="./"><span class="ru">На главную</span><span class="en">Home</span></a></footer>
 <script>
@@ -163,7 +164,7 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
 
 var L=(q==="en"||q==="ru")?q:((navigator.language||"ru").slice(0,2)==="en"?"en":"ru");set(L);
 
-var dl=(window.MICOSITE&&MICOSITE.download)||"Mico.exe";document.querySelectorAll("a.dl").forEach(function(a){a.href=a.getAttribute("data-url")||dl});
+var dl=(window.MICOSITE&&MICOSITE.download)||"https://github.com/Serdzh29/Mico-AI/releases/latest/download/Mico.exe";document.querySelectorAll("a.dl").forEach(function(a){a.href=a.getAttribute("data-url")||dl});
 
 if(window.renderReleases)renderReleases(L,set)})();
 

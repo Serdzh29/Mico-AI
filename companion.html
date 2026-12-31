@@ -21,7 +21,7 @@ textarea{display:block;border:1px solid #ffffff24;background:#110c0966;color:inh
 <p id="status" role="status"></p><div id="messages"></div>
 <section><strong data-en="Note for your computer">Заметка для компьютера</strong>
 <textarea id="note" maxlength="50000"></textarea><button data-en="Save note" id="save">Сохранить заметку</button>
-<p data-en="Notes download as separate files. To continue in Mico, copy the text into a chat on your PC.">Скачанная заметка сохраняется отдельным файлом. Чтобы продолжить в Mico, скопируй текст в чат на ПК.</p></section>
+<p data-en="Notes download as separate files. To continue in Mico, copy the text into a chat on your PC.">Скачанная заметка сохраняется отдельным файлом. Чтобы продолжить в Mico, скопируйте текст в чат на ПК.</p></section>
 <small data-en="Files are processed in this tab. The downloaded JSON is not encrypted. No automatic sync.">Файлы обрабатываются в этой вкладке. Скачанный JSON не зашифрован. Автоматической синхронизации нет.</small>
 <script>
 const $=id=>document.getElementById(id)
@@ -39,7 +39,7 @@ $('file').onchange=async e=>{
  if(d.format!=='mico-2812'||!Array.isArray(d.messages))throw Error()
  const items=d.messages.slice(-100).map(row=>{
  const el=document.createElement('article'),who=document.createElement('b')
- who.textContent=row.role==='user'?(en?'You':'Ты'):'Mico';el.className=row.role==='user'?'user':'mico'
+ who.textContent=row.role==='user'?(en?'You':'Вы'):'Mico';el.className=row.role==='user'?'user':'mico'
  el.append(who,document.createTextNode(String(row.text)));return el})
  $('messages').replaceChildren(...items);$('status').textContent=file.name+' · '+items.length
  }catch{$('status').textContent=en?'Invalid chat file':'Не удалось прочитать чат'}

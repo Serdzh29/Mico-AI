@@ -1,61 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://micoai.ru/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://micoai.ru/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://micoai.ru/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://micoai.ru/privacy.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://micoai.ru/versions.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://micoai.ru/license.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://micoai.ru/yearbook-archive.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://micoai.ru/guide-windows-assistant.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/yearbook-archive.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://micoai.ru/guide-windows-assistant.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-windows-assistant.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-windows-assistant-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-windows-assistant.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-windows-assistant-en.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-windows-assistant-en.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-windows-assistant.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-windows-assistant-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-windows-assistant.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-lens.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-lens.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-lens.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-lens-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-lens.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-lens-en.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-lens-en.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-lens.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-lens-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-lens.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-voice-assistant.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-voice-assistant.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-voice-assistant.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-voice-assistant-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-voice-assistant.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-voice-assistant-en.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-voice-assistant-en.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-voice-assistant.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-voice-assistant-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-voice-assistant.html"/>
   </url>
-  <url><loc>https://micoai.ru/download-guide.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/download-guide.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/download-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/download-guide-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/download-guide.html"/>
   </url>
-  <url><loc>https://micoai.ru/download-guide-en.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/download-guide-en.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/download-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/download-guide-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/download-guide.html"/>
   </url>
-  <url><loc>https://micoai.ru/cloud-guide.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/cloud-guide.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/cloud-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/cloud-guide-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/cloud-guide.html"/>
   </url>
-  <url><loc>https://micoai.ru/cloud-guide-en.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/cloud-guide-en.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/cloud-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/cloud-guide-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/cloud-guide.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-documents.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-documents.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-documents.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-documents-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-documents.html"/>
@@ -65,7 +65,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-documents-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-documents.html"/>
   </url>
-  <url><loc>https://micoai.ru/guide-file-search.html</loc><lastmod>2026-12-30</lastmod>
+  <url><loc>https://micoai.ru/guide-file-search.html</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://micoai.ru/guide-file-search.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://micoai.ru/guide-file-search-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://micoai.ru/guide-file-search.html"/>

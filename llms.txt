@@ -2,7 +2,7 @@
 
 > Mico AI is an independent animated desktop AI companion for Windows 11 x64, developed by Serdzh29. It combines chat and voice with selected-screen OCR, file search, document workflows and permitted Windows actions. It is not Microsoft Copilot or the character named Mico in Microsoft's products.
 
-The official website is https://micoai.ru/. The application is free to download; third-party cloud model usage may incur provider charges and requires the user's own API key. Supported local tools can work without a cloud key. Data handling depends on the feature and configured provider.
+The official website is https://micoai.ru/. Mico AI is free to download and use for personal purposes, without a Mico subscription. Third-party cloud model usage requires the user's own API key and may incur provider charges. Supported local tools can work without a cloud key. Data handling depends on the feature and configured provider.
 
 ## Current version and availability
 
