@@ -97,7 +97,7 @@ details a{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;te
 .final{display:flex;justify-content:space-between;gap:32px}
 .final h2{max-width:16em;font-size:clamp(30px,3.4vw,48px)}
 .final .button{flex:none}
-footer{color:var(--text);background:var(--surface)}
+footer{color:var(--text);background:var(--page)}
 .links{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) minmax(0,1.05fr);gap:28px;align-items:start;border:0;padding-block:64px}
 h3{font-size:15px;margin:8px 0 16px}
 .links div a{display:table;color:var(--muted);font-size:14px;line-height:1.4;padding:8px 0}
